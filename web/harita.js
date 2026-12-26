@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırma haritası: bağımlılıksız WebGL2 zihin haritası
-import { EN } from './dil.js?v=30';
-import { katla, puanla, sirala, kimlikAra, doiOzet } from './arama.js?v=30';
+import { EN } from './dil.js?v=33';
+import { DUR, katla, puanla, sirala, kimlikAra, doiOzet } from './arama.js?v=33';
+import { agKur, yolBul, TURLER, ZAYIF } from './yol.js?v=33';
 const $ = s => document.querySelector(s), kok = document.documentElement;
 const KOYU = ['#4de0f5', '#f7cf74', '#58e294', '#ee79c4', '#9d7dfa', '#f68c85', '#b4ea66', '#6b9ff6'];
 const ACIK = ['#0a7f95', '#946200', '#11804a', '#b02a80', '#6b45d0', '#bd3f35', '#4f7d0a', '#2b61c4'];
@@ -43,7 +44,7 @@ const ayrinti = new Map();
 async function ayrintiAl(i) { const d = i / O.dilim | 0; if (!ayrinti.has(d)) { const s = al(`ayrinti/${d}.json`, 'json'); s.catch(() => ayrinti.delete(d)); ayrinti.set(d, s); } const a = (await ayrinti.get(d))[i % O.dilim]; if (/^(dergipark|zenodo|pubmed|doaj|crossref)/i.test(a.d)) a.d = ''; return a; }  // bunlar arşivdir, dergi adı değildir
 
 // ---------- durum ----------
-const s = { sekme: 'gorunum', sec: -1, ust: -1, sonuc: null, tum: null, sorgu: '', acik: new Set(ALAN.keys()), tur: 'hepsi', kurum: -1, bag: 'benzer', gor: 'ag', yazar: -1, y1: YMIN, y2: YMAX, sinir: 60 };
+const s = { sekme: 'gorunum', sec: -1, ust: -1, sonuc: null, tum: null, sorgu: '', acik: new Set(ALAN.keys()), tur: 'hepsi', yol: null, kurum: -1, bag: 'benzer', gor: 'ag', yazar: -1, y1: YMIN, y2: YMAX, sinir: 60 };
 let kayitli = new Set(); try { kayitli = new Set(JSON.parse(localStorage.getItem('harita-kayit') || '[]')); } catch { }
 const gecer = new Uint8Array(N);       // süzgeçten geçiyor mu
 const DURUM = new Float32Array(T);     // 0 gizli … 1 tam
@@ -93,7 +94,7 @@ function temaKur() {
   const r = RENK.map(rgb), d = new Float32Array(T * 3); for (let i = 0; i < T; i++) d.set(r[grupOf(i)], 3 * i);
   const yr = new Float32Array(YH.length * 3); YH.forEach(([a, b, t], q) => { for (let k = 0; k < 3; k++) yr[3 * q + k] = r[O.konu[a].g][k] * (1 - t) + r[O.konu[b].g][k] * t; }); yukle(yR, yr);
   yukle(bR, d); zemin = rgb(getComputedStyle(kok).getPropertyValue('--zemin').trim());
-  document.querySelectorAll('#alanlar .renk').forEach((e, g) => e.style.setProperty('--r', RENK[g])); listele(); if (!$('#kart').hidden) s.yazar >= 0 ? yazarAc(s.yazar) : kartYenile(); yilCiz(); ciz();
+  document.querySelectorAll('#alanlar .renk').forEach((e, g) => e.style.setProperty('--r', RENK[g])); listele(); if (!$('#kart').hidden) s.yazar >= 0 ? yazarAc(s.yazar) : s.sec < 0 && s.yol?.b >= 0 ? yolKart() : kartYenile(); yilCiz(); ciz();
 }
 
 // ---------- kamera ----------
@@ -130,11 +131,12 @@ function sonucSuz() { if (!s.tum) return; const l = s.tum.filter(i => gecer[i]);
 const benzer = i => [...KOM.subarray(8 * i, 8 * i + 8)].filter(j => gecer[j]);
 const atifli = i => [...new Set([...(kaynakca.get(i) || []), ...(atifAlan.get(i) || [])])].filter(j => gecer[j]);
 const komsular = i => i < N ? (s.bag === 'atif' ? atifli(i) : benzer(i)) : i < N + K ? uyeler[i - N] : [];
+const yolda = () => s.sec < 0 && s.yol?.l || null;   // ekranda gösterilen yol
 let vurgu = new Uint32Array(0);
 function boya() {
-  const odak = s.sec >= 0 ? s.sec : s.ust, son = s.sonuc && new Set(s.sonuc), yak = odak >= 0 ? new Set([odak, ...komsular(odak)]) : null;
-  if (yak && odak < N) yak.add(N + KONU[odak]);
-  for (let i = 0; i < N; i++) DURUM[i] = !gecer[i] ? 0 : yak ? (yak.has(i) ? 1 : son?.has(i) ? .45 : .1) : son ? (son.has(i) ? 1 : .09) : .82;
+  const yol = yolda(), odak = s.sec >= 0 ? s.sec : yol ? -1 : s.ust, son = !yol && s.sonuc ? new Set(s.sonuc) : null, yak = yol ? new Set(yol.map(x => x.i)) : odak >= 0 ? new Set([odak, ...komsular(odak)]) : null;
+  if (yak && odak >= 0 && odak < N) yak.add(N + KONU[odak]);
+  for (let i = 0; i < N; i++) DURUM[i] = !gecer[i] && !(yol && yak.has(i)) ? 0 : yak ? (yak.has(i) ? 1 : son?.has(i) ? .45 : .1) : son ? (son.has(i) ? 1 : .09) : .82;
   for (let h = 0; h < K; h++) DURUM[N + h] = !s.acik.has(O.konu[h].g) ? 0 : yak ? (yak.has(N + h) ? 1 : .12) : son ? .15 : 1;
   for (let a = 0; a < A; a++) DURUM[N + K + a] = yak || son ? .1 : .6;
   yukle(bD, DURUM, gl.DYNAMIC_DRAW);
@@ -152,11 +154,11 @@ function kare(t) {
   if (s.gor === 'liste') return; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const y = kam.z / z0, ox = kam.x - (kam.o[0] - G / 2) / kam.z, oy = kam.y - (kam.o[1] - Y / 2) / kam.z;
   const ort = p => { gl.useProgram(p.p); gl.uniform2f(p.kam, ox, oy); gl.uniform2f(p.boy, G, Y); gl.uniform1f(p.olc, kam.z); gl.uniform1f(p.ac, ac); };
-  ort(cizgi); gl.uniform1f(cizgi.say, Math.min(.42, (koyu ? .15 : .2) / YOG * y ** .45)); const odakli = s.sonuc || s.sec >= 0 || s.ust >= 0, gx = G / kam.z / 2, gy = Y / kam.z / 2;
+  ort(cizgi); gl.uniform1f(cizgi.say, Math.min(.42, (koyu ? .15 : .2) / YOG * y ** .45)); const odakli = s.sonuc || s.sec >= 0 || s.ust >= 0 || !!yolda(), gx = G / kam.z / 2, gy = Y / kam.z / 2;
   const gor = []; for (let h = 0; h < K; h++) { const r = O.konu[h].r * 1.6 + .01, i = N + h; if (Math.abs(P[2 * i] - ox) < gx + r && Math.abs(P[2 * i + 1] - oy) < gy + r) gor.push(h); }
   const parca = (tur, b, s_) => { for (let q = 0; q < gor.length;) { const x = b(gor[q]); let son = s_(gor[q]); while (++q < gor.length && b(gor[q]) === son) son = s_(gor[q]); if (son > x) gl.drawElements(tur, son - x, gl.UNSIGNED_INT, 4 * x); } };
   const atf = s.bag === 'atif', altin = koyu ? [1, .82, .4] : [.55, .33, 0]; gl.uniform4f(cizgi.tek, 0, 0, 0, 0);
-  if (atf && !(s.sonuc || s.sec >= 0) && !(hareket && cizgiMs > 25)) { gl.bindVertexArray(vaoA); gl.uniform4f(cizgi.tek, ...altin, 1); gl.uniform1f(cizgi.say, Math.min(.4, .11 * y ** .4)); gl.drawElements(gl.LINES, ATB.length, gl.UNSIGNED_INT, 0); gl.uniform4f(cizgi.tek, 0, 0, 0, 0); }
+  if (atf && !(s.sonuc || s.sec >= 0 || yolda()) && !(hareket && cizgiMs > 25)) { gl.bindVertexArray(vaoA); gl.uniform4f(cizgi.tek, ...altin, 1); gl.uniform1f(cizgi.say, Math.min(.4, .11 * y ** .4)); gl.drawElements(gl.LINES, ATB.length, gl.UNSIGNED_INT, 0); gl.uniform4f(cizgi.tek, 0, 0, 0, 0); }
   gl.bindVertexArray(vaoL); // uzaktan yalnız iskelet, ortada kayıt–konu bağları, yakında benzerlik bağları; ağır kartta hareket ederken çizgi yok
   const cizgiVar = !(hareket && cizgiMs > 25);
   const kume = s.gor === 'kume', pay = payi(y);
@@ -179,7 +181,7 @@ const YAZI = '"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif';
 const KUTU = ['#baslik', '#gorunumler', '#alanlar', '#kart', '#suzgec', '#yakinlik', '#panel'];   // harita yazıları bunların altına girmez
 function yaziCiz(y) {
   c2.setTransform(pr, 0, 0, pr, 0, 0); c2.clearRect(0, 0, G, Y); if (ac < .6) return;
-  const st = getComputedStyle(kok), renk = st.getPropertyValue('--yazi'), arka = st.getPropertyValue('--zemin'), dolu = KUTU.map(e => $(e)).filter(e => !e.hidden && e.offsetWidth).map(e => [e.offsetLeft - 4, e.offsetTop - 2, e.offsetLeft + e.offsetWidth + 4, e.offsetTop + e.offsetHeight + 2]), odak = s.sec >= 0 ? s.sec : s.ust;
+  const st = getComputedStyle(kok), renk = st.getPropertyValue('--yazi'), arka = st.getPropertyValue('--zemin'), dolu = KUTU.map(e => $(e)).filter(e => !e.hidden && e.offsetWidth).map(e => [e.offsetLeft - 4, e.offsetTop - 2, e.offsetLeft + e.offsetWidth + 4, e.offsetTop + e.offsetHeight + 2]), yol = yolda(), odak = s.sec >= 0 ? s.sec : yol ? -1 : s.ust;
   c2.textAlign = 'center'; c2.textBaseline = 'middle'; c2.lineJoin = 'round';
   const yazdir = (i, satir, px, kalin, alfa, dy, zorla) => {
     const [x, yy] = ekran(P[2 * i], P[2 * i + 1]); if (x < -80 || x > G + 80 || yy < -20 || yy > Y + 20) return;
@@ -189,11 +191,16 @@ function yaziCiz(y) {
     satir.forEach((a, q) => { const v = yy + dy + (q + .5) * px * 1.2; c2.strokeText(a, x, v); c2.fillText(a, x, v); });
   };
   const bol = (m, n = 30) => { const r = ['']; for (const w of m.split(' ')) { if ((r.at(-1) + ' ' + w).length > n && r.at(-1)) { if (r.length === 2) { r[1] += '…'; break; } r.push(w); } else r[r.length - 1] += (r.at(-1) ? ' ' : '') + w; } return r; };
-  const b = buyut(), sonuk = odak >= 0 ? .28 : s.sonuc ? .45 : 1;
+  const b = buyut(), sonuk = odak >= 0 || yol ? .28 : s.sonuc ? .45 : 1;
+  if (yol) {   // çizgi biçimi de bağın türünü söyler: düz atıf, noktalı ortak yazar, kesikli benzerlik
+    yol.slice(1).forEach((x, q) => { const [x1, y1] = ekran(P[2 * yol[q].i], P[2 * yol[q].i + 1]), [x2, y2] = ekran(P[2 * x.i], P[2 * x.i + 1]); c2.globalAlpha = 1; c2.lineCap = 'round'; c2.setLineDash({ atif: [], yazar: [1, 6], benzer: [8, 6] }[x.tur]); for (const [r, w] of [[arka, 6], [st.getPropertyValue('--bag-' + x.tur), 2.8]]) { c2.strokeStyle = r; c2.lineWidth = w; c2.beginPath(); c2.moveTo(x1, y1); c2.lineTo(x2, y2); c2.stroke(); } }); c2.setLineDash([]);
+    yol.forEach((x, q) => { const [x1, y1] = ekran(P[2 * x.i], P[2 * x.i + 1]); c2.fillStyle = RENK[GRUP[x.i]]; c2.strokeStyle = renk; c2.lineWidth = 2; c2.beginPath(); c2.arc(x1, y1, q && q < yol.length - 1 ? 5 : 8, 0, 7); c2.fill(); c2.stroke(); });
+    [0, yol.length - 1, ...yol.keys()].forEach((q, n) => { if (n < 2 || q && q < yol.length - 1) yazdir(yol[q].i, bol(`${q + 1}. ${B.b[yol[q].i]}`, mobil() ? 20 : 30), n < 2 ? 13.5 : 12, n < 2 ? 600 : 500, 1, 12, n < 2); });
+  }
   if (odak >= 0) { if (odak < N) { yazdir(odak, bol(B.b[odak]), 14, 600, 1, Math.max(9, BUY[odak] * b / 2 + 6) + 5, true); for (const j of komsular(odak)) yazdir(j, bol(B.b[j]), 12, 400, .95, BUY[j] * b / 2 + 3); } else yazdir(odak, [konuAd(odak - N)], 14, 600, 1, 10, true); }
   if (y < 3.2 && s.gor !== 'kume') { const px = mobil() ? 12 : Math.min(18, 12.5 + y * 2); O.ana.map((a, i) => i).sort((p, q) => O.ana[q].say - O.ana[p].say).forEach(i => yazdir(N + K + i, bol(O.ana[i].ad, 18), px, 650, sonuk * Math.min(1, (3.2 - y) * 2), -px)); }
   const kg = s.gor === 'kume'; if (y > 1.5 || kg) O.konu.map((k, i) => i).filter(i => s.acik.has(O.konu[i].g)).sort((p, q) => O.konu[q].say - O.konu[p].say).forEach(i => yazdir(N + i, O.konu[i].ad.slice(0, y > 3 ? 3 : 2).join(' · ').match(/.+/g) || [''], y > 3.2 ? 14 : 12.5, 550, sonuk * (kg ? 1 : Math.min(1, (y - 1.5) * 2)), BUY[N + i] * b * (kg ? .85 : .4) + 2));
-  if (kg) ; else if (y > 9 * YOG && odak < 0) { const g = gorunen(3000); g.sort((p, q) => ATIF[q] - ATIF[p]); for (const i of g) if (!s.sonuc || DURUM[i] === 1) yazdir(i, bol(B.b[i]), 12, 400, Math.min(.9, (y / YOG - 9) / 3), BUY[i] * b / 2 + 2); }
+  if (kg) ; else if (yol) ; else if (y > 9 * YOG && odak < 0) { const g = gorunen(3000); g.sort((p, q) => ATIF[q] - ATIF[p]); for (const i of g) if (!s.sonuc || DURUM[i] === 1) yazdir(i, bol(B.b[i]), 12, 400, Math.min(.9, (y / YOG - 9) / 3), BUY[i] * b / 2 + 2); }
   else if (s.sonuc && odak < 0) for (const i of s.sonuc.slice(0, y > 2.5 ? 40 : 5)) if (gecer[i]) yazdir(i, bol(B.b[i]), 12, 500, 1, BUY[i] * b / 2 + 2);
   if (s.sec >= 0) { const [x, v] = ekran(P[2 * s.sec], P[2 * s.sec + 1]), r = Math.max(9, BUY[s.sec] * b / 2 + 6); c2.globalAlpha = 1; c2.lineWidth = 2.5; c2.strokeStyle = renk; c2.beginPath(); c2.arc(x, v, r, 0, 7); c2.stroke(); }
   c2.globalAlpha = 1;
@@ -202,9 +209,9 @@ function yaziCiz(y) {
 // ---------- ızgara: imlecin altındaki ve görünen kayıtlar ----------
 const HU = .02, izg = new Map(); for (let i = 0; i < N + K; i++) { const k = Math.floor(P[2 * i] / HU) + ',' + Math.floor(P[2 * i + 1] / HU); (izg.get(k) || izg.set(k, []).get(k)).push(i); }
 function altinda(x, y, pay = 5) {
-  const [a, b] = dunya(x, y), r = 22 / kam.z, z = buyut(), gp = payi(kam.z / z0), od = s.sonuc || s.sec >= 0; let en = -1, eu = 1e9;
+  const [a, b] = dunya(x, y), r = 22 / kam.z, z = buyut(), gp = payi(kam.z / z0), yol = yolda(), od = s.sonuc || s.sec >= 0 || yol; let en = -1, eu = 1e9;
   for (let u = Math.floor((a - r) / HU); u <= Math.floor((a + r) / HU); u++) for (let v = Math.floor((b - r) / HU); v <= Math.floor((b + r) / HU); v++) for (const i of izg.get(u + ',' + v) || []) {
-    if (i < N ? !gecer[i] || s.gor === 'kume' || (SIRA[i] > gp && DURUM[i] < .3 + (od ? 0 : 1)) : !DURUM[i]) continue; const d = Math.hypot(P[2 * i] - a, P[2 * i + 1] - b) * kam.z - BUY[i] * z / 2 - (i < N ? 0 : 2); if (d < pay && d < eu) { eu = d; en = i; } }
+    if (i < N ? !(gecer[i] || yol?.some(x => x.i === i)) || s.gor === 'kume' || (SIRA[i] > gp && DURUM[i] < .3 + (od ? 0 : 1)) : !DURUM[i]) continue; const d = Math.hypot(P[2 * i] - a, P[2 * i + 1] - b) * kam.z - BUY[i] * z / 2 - (i < N ? 0 : 2); if (d < pay && d < eu) { eu = d; en = i; } }
   return en;
 }
 function gorunen(sinir = 1e9) {
@@ -280,13 +287,16 @@ function sec(i, gitsin) {
   if (gitsin && i < N) cevre(i); else if (gitsin) git(P[2 * i], P[2 * i + 1], z0 * .7 / O.konu[i - N].r); else if (mobil()) git(P[2 * i], P[2 * i + 1], kam.z, 400); adresYaz();
 }
 // kaydı ve komşularını birlikte göster (Obsidian'ın "yerel grafiği")
-function cevre(i) {
-  const a = [i, ...komsular(i).slice(0, 6)], x = a.map(j => P[2 * j]), y = a.map(j => P[2 * j + 1]), [x1, x2, y1, y2] = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)], b = orta();
-  const gen = mobil() ? G - 60 : G - 398 - PW() - 140, yuk = mobil() ? Math.max(120, (b[1] - 150) * 2) : Y - 230;
-  git((x1 + x2) / 2, (y1 + y2) / 2, Math.min(z0 * 12 * YOG, Math.max(200, gen) / (x2 - x1 + 1e-6), yuk / (y2 - y1 + 1e-6)));
+const cevre = i => sigdir([i, ...komsular(i).slice(0, 6)]);
+function sigdir(a, uclu) {   // uclu: uçlar da görünmeli, denetimlerin altına girmesin
+  const x = a.map(j => P[2 * j]), y = a.map(j => P[2 * j + 1]), [x1, x2, y1, y2] = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)], b = orta();
+  const gen = mobil() ? G - (uclu ? 130 : 60) : G - 398 - PW() - 140, yuk = mobil() ? uclu ? Math.max(50, (b[1] - 215) * 2) : Math.max(120, (b[1] - 150) * 2) : Y - 230;
+  git((x1 + x2) / 2, (y1 + y2) / 2, Math.min(z0 * 12 * YOG, Math.max(uclu ? 120 : 200, gen) / (x2 - x1 + 1e-6), yuk / (y2 - y1 + 1e-6)));
 }
 const listeIsaret = () => { if (s.sekme !== 'sayi') { const u = $('#icerik').scrollTop; listele(); $('#icerik').scrollTop = u; } };
-function kapat(bo = true) { s.sec = -1; if (s.yazar >= 0) { s.yazar = -1; } $('#kart').hidden = true; if (bo) { boya(); listeIsaret(); adresYaz(); if (donus >= 0) { ($(`#icerik [data-i="${donus}"]`) || cv).focus(); donus = -1; } } }
+function kapat(bo = true) {
+  if (s.yol?.b >= 0) { if (bo && (s.sec >= 0 || s.yazar >= 0)) { s.sec = s.yazar = donus = -1; yolKart(); boya(); listeIsaret(); adresYaz(); $('#kart').focus({ preventScroll: true }); return; } s.yol = null; }   // yoldan açılan kayıt kapanınca yola dönülür
+  s.sec = -1; if (s.yazar >= 0) { s.yazar = -1; } $('#kart').hidden = true; if (bo) { boya(); listeIsaret(); adresYaz(); if (donus >= 0) { ($(`#icerik [data-i="${donus}"]`) || cv).focus(); donus = -1; } } }
 const ustBolum = (g, m) => el('div', { className: 'ust', r: RENK[g] }, el('span', { className: 'renk' }), el('span', { textContent: m }), el('button', { type: 'button', className: 'duz', textContent: _('Kapat'), onclick: () => { const d = donus; kapat(); if (d < 0) cv.focus({ preventScroll: true }); } }));
 async function kartYenile() {
   const k = $('#kart'), i = s.sec; if (i < 0) return; k.hidden = false; k.scrollTop = 0;
@@ -308,7 +318,7 @@ async function kartYenile() {
       a?.d ? el('p', { className: 'soluk', textContent: a.d }) : null, el('p', { className: 'soluk', id: 'ozetp', textContent: a ? O.bilgi.ozetsiz ? _('Özeti burada yayımlamıyoruz. Özet ve tam metin için kaynağa gidin.') : a.o : _('Yükleniyor') }),
       a?.doi ? el('p', { className: 'not' }, 'DOI: ', el('a', { href: 'https://doi.org/' + encodeURI(a.doi), target: '_blank', rel: 'noopener noreferrer', textContent: a.doi })) : null,
       el('div', { className: 'is' }, a && /^https?:\/\//.test(a.u) ? el('a', { href: a.u, target: '_blank', rel: 'noopener noreferrer', textContent: _(/^https:\/\/openalex\.org\//.test(a.u) ? 'OpenAlex kaydını aç' : 'Kaynağa git') }) : null, kaydet,
-        a ? el('button', { type: 'button', textContent: _('Künyeyi kopyala'), onclick: async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(kunye(i, a)); b.textContent = _('Kopyalandı'); } catch { b.textContent = _('Kopyalanamadı'); } } }) : null, a ? aktarSec(() => [i]) : null),
+        a ? el('button', { type: 'button', textContent: _('Künyeyi kopyala'), onclick: async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(kunye(i, a)); b.textContent = _('Kopyalandı'); } catch { b.textContent = _('Kopyalanamadı'); } } }) : null, a ? aktarSec(() => [i]) : null, ...yolDugme(i)),
       ...(kay.length || alan.length || a ? [
         ...liste(_('Kaynakçasında olanlar'), a && (a.n == null ? _('Bu kaydın kaynakça bilgisi henüz indirilmedi.') : a.n ? _('Yayının kaynakçasından alınan gerçek atıf. Haritadakiler: {h}, toplam kaynak: {n}.', { h: kay.length, n: a.n }) : _('OpenAlex bu yayın için kaynakça bilgisi vermiyor.')), kay),
         ...(alan.length ? liste(_('Buna atıf yapanlar'), null, alan) : [])] : []),
@@ -319,12 +329,54 @@ async function kartYenile() {
   govde(null); try { const a = await ayrintiAl(i); if (s.sec !== i) return; govde(a); const ym = await yazarlar().catch(() => null); if (s.sec === i && ym) { const u = k.scrollTop; govde(a, ym); k.scrollTop = u; } } catch (h) { const o = $('#ozetp'); if (s.sec === i && o) o.textContent = _('Ayrıntılar yüklenemedi.'); console.error(h); }
 }
 
+// ---------- iki kayıt arasında yol ----------
+let YAG; const yolAg = () => YAG ||= Promise.all([hazirla(), yazarlar().catch(() => null)]).then(([, y]) => agKur({ n: N, kom: KOM, atb: ATB, yazar: y?.kayit, eser: y?.eser, anlam: ARAMA.anlam.d, boyut: O.boyut })).catch(h => { YAG = null; throw h; });
+const yolDugme = i => { const y = s.yol, d = (m, f, c = '') => el('button', { type: 'button', className: c, textContent: _(m), onclick: f }); return [y && y.b < 0 && y.a !== i ? d('Buraya yol bul', () => yolAc(y.a, i), 'ana') : null, y?.b >= 0 ? d('Yola dön', () => kapat()) : null, !y || y.b >= 0 ? d('Buradan yol bul', () => yolSec(i)) : null].filter(Boolean); };
+// başlangıç seçilir; bitiş kaydı açılana kadar arama kutusunun altında durur
+function yolSec(i) {
+  const c = $('#yolbar'); s.yol = i < 0 ? null : { a: i, b: -1 }; c.hidden = i < 0; if (i < 0) { if (s.sec >= 0) kartYenile(); return; }
+  c.replaceChildren(el('p', {}, el('b', { textContent: _('Yolun başlangıcı') }), B.b[i]), el('p', { textContent: _('Şimdi bitiş çalışmasını arayın veya haritadan açın, sonra “Buraya yol bul” düğmesine basın.') }), el('button', { type: 'button', textContent: _('Vazgeç'), onclick: () => { yolSec(-1); $('#sorgu').focus(); } }));
+  kapat(); if (!mobil()) $('#sorgu').focus();
+}
+async function yolAc(a, b, tur = new Set(TURLER), no = 0, gitsin = true) {
+  const bu = { a, b, tur, no, l: null, durum: 'Yol aranıyor' }, once = s.yol; s.yol = bu; s.sec = s.ust = s.yazar = donus = -1; $('#yolbar').hidden = true; if (s.gor !== 'ag') $('[data-gor=ag]').click(); if (mobil()) panelAc(false); yolKart(); boya(); listeIsaret();
+  try {
+    const G = await yolAg(); await new Promise(r => setTimeout(r, 30)); if (s.yol !== bu) return;
+    const gor = new Set(), kacin = new Set(); let l; for (let q = 0; q <= no; q++) { l = yolBul(G, a, b, tur, kacin); const k = l?.map(x => x.i).join(); if (!l || gor.has(k)) { if (q) { bildir(_('Başka yol bulunamadı.')); s.yol = once?.l ? once : null; if (s.yol) { yolKart(); boya(); adresYaz(); } else yolAc(a, b, tur); return; } break; } gor.add(k); l.slice(1, -1).forEach(x => kacin.add(x.i)); }
+    if (l) await Promise.all(l.slice(1).map(async (x, q) => { x.yad = x.yazar != null ? (await yazarlar()).yazar[x.yazar][0] : ''; if (x.tur === 'benzer') x.soz = await ortakSoz(l[q].i, x.i).catch(() => []); })); if (s.yol !== bu) return;
+    bu.l = l; bu.durum = l ? '' : 'Seçilen bağ türleriyle bu iki çalışma arasında yol yok.';
+  } catch (h) { console.error(h); if (s.yol !== bu) return; bu.durum = 'Yol verisi yüklenemedi. Yeniden deneyin.'; }
+  if (s.sec < 0) { yolKart(); $('#kart').focus({ preventScroll: true }); } boya(); if (bu.l && gitsin) sigdir(bu.l.map(x => x.i), true); adresYaz();
+}
+// iki kaydın başlık, anahtar sözcük ve özet parçasında ortak olan en seyrek sözcükler
+async function ortakSoz(i, j) {
+  const [a, b] = await Promise.all([i, j].map(async k => { const v = await ayrintiAl(k), m = new Map(); for (const w of [B.b[k], ...v.a, v.o || ''].join(' ').match(/\p{L}{4,}/gu) || []) { const x = katla(w).slice(0, 6); if (!DUR.has(katla(w)) && !m.has(x)) m.set(x, w); } return m; }));
+  const say = w => { let c = 0; for (const x of ARAMA.baslik) if (x.includes(' ' + w)) c++; return c; };
+  return [...a.keys()].filter(w => b.has(w)).slice(0, 12).map(w => [w, say(w)]).filter(x => x[1] < N * .04).sort((x, y) => x[1] - y[1]).slice(0, 3).map(x => a.get(x[0]));
+}
+function yolKart() {
+  const y = s.yol, k = $('#kart'), l = y.l, d = (m, f, o = {}) => el('button', { type: 'button', textContent: _(m), onclick: f, ...o }); k.hidden = false; k.scrollTop = 0;
+  const neden = (x, q) => {
+    const o = l[q].i, zay = x.guc < ZAYIF, p = (...c) => el('div', { className: 'bagi b-' + x.tur }, ...c.filter(Boolean).map((m, n) => el(n ? 'small' : 'b', { textContent: m })));
+    if (x.tur === 'atif') return p(_('Gerçek atıf'), _((kaynakca.get(o) || []).includes(x.i) ? 'Üstteki çalışma alttakini kaynak gösteriyor.' : 'Alttaki çalışma üsttekini kaynak gösteriyor.'));
+    if (x.tur === 'yazar') return p(_('Ortak yazar: {a}', { a: x.yad }), zay && _('Konuları uzak; aynı adlı iki kişi karışmış olabilir.'));
+    return p(_('Hesaplanan benzerlik'), x.soz?.length ? _('Ortak sözcükler: {s}', { s: x.soz.join(', ') }) : _('Başlık ve özetteki sözcükler benziyor.'), zay && _('Zayıf bağ.'));
+  };
+  const say = t => l.filter(x => x.tur === t).length, AD = { atif: 'Atıf', yazar: 'Ortak yazar', benzer: 'Benzerlik' };
+  k.replaceChildren(...[ustBolum(GRUP[y.a], _('Bağlantı yolu')), el('h2', { textContent: l ? _('{n} adımda bağlanıyor', { n: l.length - 1 }) : _(y.durum) }),
+    l ? el('p', { className: 'soluk', textContent: _('{a} gerçek atıf, {y} ortak yazar, {b} hesaplanan benzerlik', { a: say('atif'), y: say('yazar'), b: say('benzer') }) }) : null,
+    el('div', { className: 'is', role: 'group', 'aria-label': _('Kullanılacak bağlar') }, ...TURLER.map(t => d(AD[t], () => { const u = new Set(y.tur); u.delete(t) || u.add(t); if (u.size) yolAc(y.a, y.b, u); else bildir(_('En az bir bağ türü seçili kalmalı.')); }, { className: 'bagtur b-' + t, 'aria-pressed': y.tur.has(t) }))),
+    ...(l ? l.flatMap((x, q) => [q ? neden(x, q - 1) : null, oge(x.i)]) : [y.a, y.b].map(oge)),
+    l ? el('div', { className: 'is' }, d('Başka bir yol', () => yolAc(y.a, y.b, y.tur, y.no + 1)), y.no ? d('Önceki yol', () => yolAc(y.a, y.b, y.tur, y.no - 1)) : null, d('Bağlantıyı kopyala', async e => { const b = e.currentTarget; adresYaz(); try { await navigator.clipboard.writeText(location.href); b.textContent = _('Kopyalandı'); } catch { b.textContent = _('Kopyalanamadı'); } }), d('Yoldakileri kaydet', () => { l.forEach(x => kayitli.add(kimlikOf(x.i))); sakla(); if (s.sekme === 'kayit') listele(); bildir(_('Yoldaki kayıtlar listeye eklendi.')); })) : null,
+    el('p', { className: 'not', textContent: _('Yol bir okuma önerisidir, iki çalışmanın birbirini etkilediğini göstermez. Kaynakçalar eksik olduğu için atıf bağları seyrektir. Süzgeçler yola uygulanmaz.') })].filter(Boolean));
+}
+
 // ---------- yazar iş birliği ----------
 let ysoz; const yazarlar = () => ysoz ||= al('yazar.json', 'json').then(y => { y.eser = new Map(); y.kayit.forEach((l, i) => l.forEach(q => ekle(y.eser, q, i))); return y; }).catch(h => { ysoz = null; throw h; });
 async function yazarAc(q) {
   const Y_ = await yazarlar(), eser = [...new Set(Y_.eser.get(q) || [])], say = new Map(); for (const i of eser) for (const o of new Set(Y_.kayit[i])) if (o !== q) say.set(o, (say.get(o) || 0) + 1);
   const ort = [...say].sort((a, b) => b[1] - a[1]), [ad, , orcid] = Y_.yazar[q], k = $('#kart');
-  s.sec = s.ust = -1; s.yazar = q; s.sorgu = ad; $('#sorgu').value = ad; s.tum = eser; sonucSuz(); s.sinir = 60; s.sekme = 'sonuc'; sekmeIsaret();
+  s.sec = s.ust = -1; if (s.yol?.b >= 0) s.yol = null; s.yazar = q; s.sorgu = ad; $('#sorgu').value = ad; s.tum = eser; sonucSuz(); s.sinir = 60; s.sekme = 'sonuc'; sekmeIsaret();
   k.hidden = false; k.scrollTop = 0;
   k.replaceChildren(...[ustBolum(grupOf(eser[0]), _('Yazar')), el('h2', { textContent: ad }), el('p', { className: 'soluk', textContent: _('Haritada {n} çalışma, {o} ortak yazar', { n: tr.format(eser.length), o: tr.format(ort.length) }) }),
     /^[\dX-]{19}$/.test(orcid) ? el('p', { className: 'not' }, 'ORCID: ', el('a', { href: 'https://orcid.org/' + orcid, target: '_blank', rel: 'noopener noreferrer', textContent: orcid })) : null,
@@ -390,7 +442,7 @@ cv.addEventListener('pointerup', birak); cv.addEventListener('pointercancel', bi
 cv.addEventListener('wheel', e => { e.preventDefault(); yakin(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)), e.clientX, e.clientY); }, { passive: false });
 cv.addEventListener('dblclick', e => { const [a, b] = dunya(e.clientX, e.clientY); git(a, b, kam.z * 2.5, 400); });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (s.sec >= 0) kapat(); else if (s.yazar >= 0) kapat(); else if (s.sonuc) { $('#sorgu').value = ''; ara(''); } return; }
+  if (e.key === 'Escape') { if (s.sec >= 0) kapat(); else if (s.yazar >= 0 || s.yol?.b >= 0) kapat(); else if (s.yol) yolSec(-1); else if (s.sonuc) { $('#sorgu').value = ''; ara(''); } return; }
   if (/INPUT|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === '/') { e.preventDefault(); $('#sorgu').focus(); } else if (e.key === '+') yakin(1.4); else if (e.key === '-') yakin(1 / 1.4);
   else if (e.target === cv && e.key.startsWith('Arrow')) { const a = 80 / kam.z; kam.x += e.key === 'ArrowRight' ? a : e.key === 'ArrowLeft' ? -a : 0; kam.y += e.key === 'ArrowDown' ? a : e.key === 'ArrowUp' ? -a : 0; ciz(); durdu(); }
@@ -410,7 +462,7 @@ $('#temizle').onclick = () => { s.tur = 'hepsi'; s.kurum = -1; s.acik = new Set(
 document.querySelectorAll('[data-bag]').forEach(b => b.onclick = () => { s.bag = b.dataset.bag; basliklar(); document.querySelectorAll('[data-bag]').forEach(x => x.setAttribute('aria-pressed', x === b)); boya(); if (s.sec >= 0 && s.sec < N) cevre(s.sec); });
 $('#kurum').append(...O.kurum.map((k, i) => [k, i]).sort((a, b) => a[0].localeCompare(b[0], 'tr')).map(([k, i]) => el('option', { value: i, textContent: k }))); $('#kurum').onchange = e => { s.kurum = +e.target.value; suz(); };
 aktarKur($('#aktar'), kapsam); $('#dil').textContent = dil === 'en' ? 'Türkçe' : 'English'; $('#dil').onclick = () => { try { localStorage.setItem('harita-dil', dil === 'en' ? 'tr' : 'en'); } catch { } location.reload(); };
-$('#yontem').onclick = () => { const b = O.bilgi, f = n => tr.format(n || 0), k = $('#kart'); s.sec = -1; s.yazar = -1; boya(); k.hidden = false; k.scrollTop = 0;
+$('#yontem').onclick = () => { const b = O.bilgi, f = n => tr.format(n || 0), k = $('#kart'); s.sec = -1; s.yazar = -1; if (s.yol?.b >= 0) s.yol = null; boya(); k.hidden = false; k.scrollTop = 0;
   k.replaceChildren(ustBolum(0, _('Yöntem ve kaynaklar')), ...['Kayıtlar OpenAlex veri tabanından alındı (CC0 lisansı). Türkçe olarak işaretlenmiş, özeti bulunan tez ve makalelerden yıllara göre örneklendi; Türkiye’deki bütün yayınları kapsamaz.', 'İndirilen {i} kayıttan {y} yinelenen, {e} eksik ve {en} tümüyle İngilizce kayıt ayıklandı.', 'Benzerlik: başlık ve özetteki sözcüklerden hesaplanır (TF-IDF ve LSA). İki çalışmanın benzer görünmesi birinin ötekine atıf yaptığı anlamına gelmez.', 'Atıf: yayının OpenAlex’teki kaynakça listesidir. Yalnızca iki ucu da haritada olan atıflar çizilir. {k} kayıtta kaynakça alanı indirildi.', 'Konular: benzer kayıtlar otomatik kümelenir (k-ortalama), konu adları başlıklarda en ayırt edici sözcüklerdir. Büyük bölgelerin adlarını biz verdik.', 'Harita: sekiz alan ayrı adalara yerleştirildi. Adaların büyüklüğü kayıt sayısını gösterir; aralarındaki uzaklık okunaklılık içindir. Uzaktan her konunun en çok atıf alan kayıtları görünür, yakınlaştıkça hepsi gelir.', O.bilgi.ozetsiz ? 'Özetler yalnızca hesapta kullanıldı, bu sürümde yayımlanmaz. Her kayıt kaynağına bağlanır.' : 'Yalnızca kısa bir özet parçası gösterilir; tam metin kaynağındadır.', 'Hazırlayan: Yunus Yıldırım, yunusyildirim.net. Kod AGPL-3.0, belgeler CC BY 4.0.'].map(m => el('p', { textContent: _(m, { i: f(b.indirilen), y: f(b.yinelenen), e: f(b.eksik), en: f(b.ingilizce), k: f(b.kaynakcali) }) }))); if (mobil()) panelAc(false); };
 
 // ---------- yıllar ----------
@@ -426,7 +478,7 @@ let oyna = 0; const durdur = () => { clearInterval(oyna); oyna = 0; $('#oynat').
 $('#oynat').onclick = () => { if (oyna) return durdur(); y1.value = YMIN; if (+y2.value >= YMAX) y2.value = YMIN; $('#oynat').textContent = '❚❚'; $('#oynat').setAttribute('aria-label', _('Durdur')); yilDegis(); oyna = setInterval(() => { y2.value = +y2.value + 1; yilDegis(); if (+y2.value >= YMAX) durdur(); }, 220); };
 
 // ---------- adres ----------
-function adresYaz() { const p = new URLSearchParams({ k: [kam.x.toFixed(3), kam.y.toFixed(3), (kam.z / z0).toFixed(2)].join(',') }); if (s.sorgu) p.set('q', s.sorgu); if (s.sec >= 0) p.set('s', s.sec < N ? kimlikOf(s.sec) : 'k' + (s.sec - N)); try { history.replaceState(null, '', '#' + p); } catch { } }
+function adresYaz() { const p = new URLSearchParams({ k: [kam.x.toFixed(3), kam.y.toFixed(3), (kam.z / z0).toFixed(2)].join(',') }); if (s.sorgu) p.set('q', s.sorgu); if (s.yol?.b >= 0) p.set('y', [kimlikOf(s.yol.a), kimlikOf(s.yol.b), TURLER.filter(t => s.yol.tur.has(t)).map(t => t[0]).join(''), s.yol.no].join('.')); if (s.sec >= 0) p.set('s', s.sec < N ? kimlikOf(s.sec) : 'k' + (s.sec - N)); try { history.replaceState(null, '', '#' + p); } catch { } }
 const adr = new URLSearchParams(location.hash.slice(1));
 if (mobil()) panelAc(false);
 kam.o = orta(); suz(); temaKur(); boyutla(); const k0 = (adr.get('k') || '').split(',').map(Number);
@@ -435,5 +487,7 @@ $('#kunye').textContent = _('{n} Türkçe kayıt, {a} gerçek atıf bağı. Kayn
 addEventListener('resize', boyutla); $('#durum').hidden = true; listele();
 if (adr.get('q')) { $('#sorgu').value = adr.get('q'); await ara(adr.get('q')); } const s0 = adr.get('s') || '', i0 = kimlik.get(s0) ?? (/^k\d+$/.test(s0) && +s0.slice(1) < K ? N + +s0.slice(1) : -1); // 0.4.0 bağlantıları sıra numarası taşır; bu numara yalnızca o günkü veriyle geçerlidir
 const eski = /^\d+$/.test(s0), i1 = eski && N === 115583 && O.bilgi.alindi === '2026-12-26' && +s0 < N + K ? +s0 : i0;
+const y0 = (adr.get('y') || '').split('.'), y1_ = kimlik.get(y0[0]), y2_ = kimlik.get(y0[1]), yt = new Set(TURLER.filter(t => (y0[2] || '').includes(t[0])));
+if (y0.length > 1 && (y1_ == null || y2_ == null || y1_ === y2_)) bildir(_('Bağlantıdaki kayıt bu haritada yok.')); else if (y0.length > 1) await yolAc(y1_, y2_, yt.size ? yt : new Set(TURLER), Math.min(9, +y0[3] | 0), i1 < 0);
 if (i1 >= 0) sec(i1, true); else if (s0) bildir(_(eski ? 'Bu bağlantı eski bir sürümden; gösterdiği kayıt bulunamıyor. Çalışmayı başlığıyla arayın.' : 'Bağlantıdaki kayıt bu haritada yok.'));
 kok.dataset.hazir = '1';

@@ -8,7 +8,7 @@
 <meta name="author" content="Yunus Yıldırım">
 <title>Bilgi Atlası</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=30">
+<link rel="stylesheet" href="stil.css?v=33">
 </head>
 <body>
 <svg class="gizli" aria-hidden="true"><defs>
@@ -33,6 +33,7 @@
     <input id="sorgu" type="search" autocomplete="off" spellcheck="false" placeholder="Tez, makale, konu veya yazar ara" maxlength="200">
     <button type="submit">Ara</button>
   </form>
+  <div id="yolbar" role="status" hidden></div>
   <div class="tur" role="group" aria-label="Kayıt türü">
     <button type="button" data-tur="hepsi" aria-pressed="true">Tümü</button><button type="button" data-tur="tez" aria-pressed="false">Tezler</button><button type="button" data-tur="makale" aria-pressed="false">Makaleler</button>
   </div>
@@ -81,6 +82,6 @@
 </nav>
 <p id="durum" role="status">Harita yükleniyor</p>
 <div id="ipucu" hidden></div>
-<script src="harita.js?v=30" type="module"></script>
+<script src="harita.js?v=33" type="module"></script>
 </body>
 </html>

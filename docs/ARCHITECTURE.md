@@ -14,7 +14,7 @@ OpenAlex ──1-cek.py──> veri/*.json.gz ──2-hesapla.py──> web/veri
 | `kimlik.bin` | OpenAlex IDs, for saved records and links | at start |
 | `doi.bin` | 32-bit hashes of DOIs, checked against the full DOI | at the first DOI search |
 | `ayrinti/*.json` | excerpt, DOI, volume, keywords; 200 records per file | when a record opens |
-| `anlam.bin` | word and record vectors | at first search |
+| `anlam.bin` | word and record vectors | at first search or connection path |
 | `yazar.json` | author IDs, ORCID, authorship | when a record opens |
 
 The page has no dependencies and calls no third-party service. Text is inserted as text, never as HTML, and a content security policy allows only its own files.

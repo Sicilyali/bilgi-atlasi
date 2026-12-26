@@ -4,7 +4,7 @@
 const HARF = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
 export const katla = m => m.replace(/[Iİ]/g, 'i').toLowerCase().replace(/[çğıöşüâîû]/g, h => HARF[h]).normalize('NFKD').replace(/\p{M}/gu, '');
 // tek başına konu belirtmeyen sözcükler
-const DUR = new Set('ve veya ya da de ki ile icin bir bu olan olarak uzerine uzerinde uzerindeki arasinda arasindaki gore the of and in for to an with by from'.split(' '));
+export const DUR = new Set('ve veya ya da de ki ile icin bir bu olan olarak uzerine uzerinde uzerindeki arasinda arasindaki gore the of and in for to an with by from'.split(' '));
 export const sozcukler = m => { const l = katla(m).match(/[a-z0-9]{2,}/g) || [], k = l.filter(w => !DUR.has(w)); return k.length ? k : l; };
 
 // D: { n, baslik, yazar (katlanmış, başında boşluk), terim: Map, anlam: { buy, t, d }, boyut }

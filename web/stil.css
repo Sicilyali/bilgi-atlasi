@@ -63,6 +63,13 @@ body:has(#kart:not([hidden])) #alanlar{visibility:hidden}
 #kart .is a{background:var(--dolu);color:var(--dolu-yazi);border-radius:8px;padding:7px 14px;text-decoration:none;font-weight:600}
 #kart .not{color:var(--soluk);font-size:13px;margin:2px 0 6px}#kart .not a{color:var(--vurgu)}#kart .uyari{color:#fff;background:#b3261e;border-radius:6px;padding:4px 10px}
 #kart select{padding:6px 8px}
+:root{--bag-atif:#ffd166;--bag-yazar:#ff9ecf;--bag-benzer:#8cc4ff}[data-tema=acik]{--bag-atif:#8a5300;--bag-yazar:#a8246f;--bag-benzer:#1f5fa8}
+.bagi{margin:-2px 0 6px 21px;padding:5px 0 5px 14px;border-left:3px solid var(--b)}.bagi.b-yazar{border-left-style:dotted}.bagi.b-benzer{border-left-style:dashed}
+.bagi b{font-size:13px;font-weight:600;color:var(--b);display:block}.bagi small{font-size:13px;color:var(--soluk);display:block;overflow-wrap:anywhere}
+.b-atif{--b:var(--bag-atif)}.b-yazar{--b:var(--bag-yazar)}.b-benzer{--b:var(--bag-benzer)}
+#kart .bagtur{padding:5px 10px;font-size:13px;border-color:var(--cizgi);color:var(--soluk)}#kart .bagtur[aria-pressed=true]{border-color:var(--b);color:var(--yazi)}
+#kart .is .ana{background:var(--dolu);color:var(--dolu-yazi);font-weight:600}
+#yolbar{margin:0 14px 10px;padding:9px 12px;border:1px solid var(--vurgu);border-radius:9px;font-size:13.5px}#yolbar p{margin:0 0 6px}#yolbar b{display:block;color:var(--vurgu)}
 .ag{width:100%;display:block;margin:8px 0}.ag line{stroke:var(--vurgu);opacity:.6}.ag .zayif{stroke:var(--soluk);opacity:.35}.ag circle{fill:var(--vurgu);cursor:pointer}.ag .orta{fill:var(--yazi);cursor:default}.ag text{fill:var(--yazi);font-size:10.5px}
 #suzgec{position:fixed;left:calc(var(--p) + 20px);right:174px;bottom:14px;padding:8px;display:flex;gap:12px;align-items:center;background:var(--yuz);border:1px solid var(--cizgi);border-radius:11px}
 #kurum{width:170px;flex:0 1 170px;min-width:0;padding:8px 6px;font-size:14px}

@@ -6,6 +6,7 @@ Order: correctness first, then scale, then reach. The project is in beta.
 |---|---|
 | Title, topic, author and keyword search | done, also author and topic together |
 | DOI and OpenAlex ID lookup | done |
+| Connection path between two works | done, not yet judged by people |
 | Topic clusters, related works | done |
 | Co-author network | done per author; no whole-map view yet |
 | Institution filter, timeline, theme, phone layout | done |

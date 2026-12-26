@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 beta (2026-12-26)
+- **Connection path:** choose two works and see a chain between them on the map and in the card. Every step says whether it is a real citation, a shared author or computed similarity, and why. Link types can be switched off; other paths can be requested; a path has its own link and can be saved to the list.
+- `test/yol.mjs` checks every step of random paths against the raw data.
+
 ## 0.5.1 beta (2026-12-26)
 - Search: an author name and a topic can be typed together. Before, every word had to be in the title or every word in the author field.
 - Search: a DOI or an OpenAlex ID, also as a link, opens the exact record. Needs the new file `doi.bin`: run `2-hesapla.py metin`.

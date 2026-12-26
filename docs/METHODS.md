@@ -39,6 +39,27 @@ The queries are built from the records themselves, so this shows whether a known
 
 **Correction to 0.5.0.** The 0.5.0 notes gave 95% and 73% for the first two rows, against 86% and 27% for 0.4.0. Those came from queries that were partly used for tuning. The public test gives 94% and 67% for the same 0.5.0 code on 250 queries. The 0.4.0 values were not measured again.
 
+## Connection path
+Between two chosen works, the page looks for the cheapest chain (Dijkstra) over three kinds of link, which are always labelled and drawn differently:
+
+| Link | Source | Cost |
+|---|---|---|
+| Citation, either direction | reference lists in OpenAlex | 1 |
+| Shared author | same OpenAlex author ID | 1.2 or more; grows with the number of the author's works, and when the two texts are far apart |
+| Similarity | the eight nearest neighbours of each work | 1.4 + 3.5 × (1 − LSA cosine) |
+
+Works with many citation links cost more to pass through; otherwise most paths would run through a few methods papers. Author IDs with more than 150 works are skipped, because they are probably several people. A similarity or author link with cosine under 0.5 is marked in the card. "Another path" makes the works already used expensive and searches again. The costs were set by hand while looking at examples. The code is in `web/yol.js`.
+
+`node test/yol.mjs 70 <seed>` with seeds 11, 12 and 13, 210 random pairs:
+
+| Links used | Pairs with a path | Median steps |
+|---|---|---|
+| all | 210 (100%) | 7 |
+| citations and authors | 29 (14%) | 10 to 12 |
+| citations only | 13 (6%) | 9 to 13 |
+
+Every step was checked against the raw link data; none was wrong. This says nothing about how useful the paths are: with similarity links almost any two works can be joined, so a path alone is not evidence of a relation. In these runs about 60% of the steps were computed similarity.
+
 ## Spelling test
 Correctly written words were turned into capitals and restored, using spellings collected from the other half of the data.
 
