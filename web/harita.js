@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırma haritası: bağımlılıksız WebGL2 zihin haritası
-import { EN } from './dil.js?v=27';
+import { EN } from './dil.js?v=28';
 const $ = s => document.querySelector(s), kok = document.documentElement;
 const KOYU = ['#4de0f5', '#f7cf74', '#58e294', '#ee79c4', '#9d7dfa', '#f68c85', '#b4ea66', '#6b9ff6'];
 const ACIK = ['#0a7f95', '#946200', '#11804a', '#b02a80', '#6b45d0', '#bd3f35', '#4f7d0a', '#2b61c4'];

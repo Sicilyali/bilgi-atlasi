@@ -1,8 +1,11 @@
 # Bilgi Atlası
 
-[Türkçe kısa kılavuz](docs/BENIOKU.md)
+**English** · [Türkçe](README.tr.md)
 
-An interactive, Obsidian-style knowledge graph of Turkish-language theses and articles.
+> **Experimental / Beta.** Version 0.4.0. The map is a sample with known gaps, and its search and clusters have not been formally evaluated. Do not use it as the only source for a literature review or for measuring research output. See [known limitations](docs/LIMITATIONS.md).
+
+An interactive knowledge graph of Turkish-language theses and articles, built from open [OpenAlex](https://openalex.org) metadata.
+
 ![Map of Turkish theses and articles, grouped into eight fields](docs/img/harita-en.webp)
 
 *Topic view:*
@@ -11,11 +14,9 @@ An interactive, Obsidian-style knowledge graph of Turkish-language theses and ar
 
 Search a topic, see where it sits, and follow **real citations** and **text similarity** as two clearly separate kinds of link.
 
-> Status: 0.4.0, preparing the first public release. Runs on your own computer; there is no hosted version yet.
-
 ## What it does
 
-- Search by topic, title or author. English queries also reach Turkish records, through keywords, for records downloaded with the current script.
+- Search by topic, title or author. English queries also reach Turkish records through OpenAlex keywords.
 - Three views: network, topics and list.
 - WebGL map of precomputed coordinates, one island per field. From afar only the most cited records of each topic are drawn; the rest, with labels and links, appear as you zoom.
 - Two link modes: *Similarity* (computed from text) and *Citations* (from reference lists).
@@ -51,7 +52,7 @@ On Windows you can double-click `Haritayi-Ac.cmd` instead of the last command. D
 
 ## Data
 
-Metadata comes from [OpenAlex](https://openalex.org) (CC0). Full texts are never stored; the page shows a short excerpt and links to the source. The sample does not cover every publication in Türkiye.
+Metadata comes from [OpenAlex](https://openalex.org) (CC0). Full texts are never stored; the local page shows a short abstract excerpt and links to the source. The public web build contains no abstracts. The sample does not cover every publication in Türkiye.
 
 | Current build | |
 |---|---|
@@ -81,7 +82,7 @@ Yunus Yıldırım
 
 ## Citation
 
-Yıldırım, Yunus (2026). *Bilgi Atlası* (version 0.4.0) [Computer software]. https://github.com/Sicilyali/bilgi-atlasi
+Yıldırım, Yunus (2026). *Bilgi Atlası* (version 0.4.0) [Computer software, beta]. https://github.com/Sicilyali/bilgi-atlasi
 
 ```bibtex
 @software{yildirim2026bilgiatlasi,

@@ -1,21 +1,21 @@
 # Roadmap
 
-Order: correctness first, then scale, then reach. Anything paid or public needs the owner's approval.
+Order: correctness first, then scale, then reach. The project is in beta.
 
 | Feature | State |
 |---|---|
-| Title, topic, author and keyword search | done; keywords for newly downloaded records |
+| Title, topic, author and keyword search | done |
 | Topic clusters, related works | done |
 | Co-author network | done per author; no whole-map view yet |
 | Institution filter, timeline, theme, phone layout | done |
-| Citation network | done for downloaded reference lists |
+| Citation network | done, as far as OpenAlex has reference lists |
 | BibTeX, RIS, Markdown | done; imported into Zotero 11; Obsidian app not tested |
 | Turkish and English interface | done; topic keywords stay Turkish |
 | Loading only what is visible | partly: details load on demand, titles and points load at once |
 | Geographic view | data prepared, no screen yet |
 | Server, millions of records | postponed |
 
-## 1. Complete the 120k map (now)
+## 1. From beta to stable (now)
 - Open the Markdown export in Obsidian; try the page on a real phone and in Safari.
 - Build a small labelled query set and measure search quality.
 
@@ -31,8 +31,8 @@ Order: correctness first, then scale, then reach. Anything paid or public needs 
 - MapLibre with our own base map: output by institution, links between cities.
 
 ## 5. Publish
-- As a page under Projects on the owner's own site, not on a separate domain. The public build is static (83 MB, no abstracts), so no server is needed.
-- Licenses chosen: AGPL-3.0 and CC BY 4.0. Still needs approval: public repository, going live.
+- Source code: public since 0.4.0.
+- Web version: planned as a page under Projects on [yunusyildirim.net](https://yunusyildirim.net). The public build is static (83 MB, no abstracts), so no server is needed.
 
 ## Later
 - Millions of records from the OpenAlex snapshot, scheduled updates, other countries.

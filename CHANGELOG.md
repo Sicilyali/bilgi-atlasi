@@ -1,6 +1,7 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.4.0 beta (2026-12-26)
+- First public release, marked experimental / beta. README in English and Turkish.
 - Licenses: AGPL-3.0 for code, CC BY 4.0 for documentation; third-party material listed separately.
 - All records now have downloaded reference fields: 47,842 citation links, up from 43,822.
 - Public web build without abstracts (`4-web-surumu.py`), author details and `CITATION.cff`.

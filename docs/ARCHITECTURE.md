@@ -72,7 +72,7 @@ Docker Compose on one VDS: `web` (static files and TLS), `api` (FastAPI, read-on
 
 First estimate for about 4 million records, to be checked with a 1-million test: 4 cores, 16 GB RAM, 160 GB NVMe. Vectors 4M × 384 bytes ≈ 1.5 GB, plus index; records and text index ≈ 15 GB.
 
-Before that: rate limits, backups, updates, log retention, privacy text, and the owner's approval.
+Before that: rate limits, backups, updates, log retention, and a privacy text.
 
 ## Geographic view (prepared)
 `cografya/kurumlar.geojson` holds 508 institutions in Türkiye with city and coordinates (OpenAlex, CC0). MapLibre can read it directly. Still open: matching map institutions to these points by ROR instead of name, and a base map we may host ourselves.

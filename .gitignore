@@ -7,3 +7,4 @@ __pycache__/
 # Secrets never enter the repository
 .env
 !.env.example
+teslim/

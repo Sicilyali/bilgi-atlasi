@@ -1,6 +1,8 @@
 # Known limitations
 
-[Türkçe özeti](BENIOKU.md#bilinen-sınırlılıklar)
+[Türkçe özeti](../README.tr.md#bilinen-sınırlılıklar)
+
+Bilgi Atlası is **experimental / beta** software.
 
 ## Coverage
 - **It is a sample.** The map does not contain every Turkish thesis or article. A missing work or an empty search does not mean that nothing exists.
