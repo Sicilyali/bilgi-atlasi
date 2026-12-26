@@ -32,7 +32,7 @@ Bilgi Atlası is **experimental / beta** software.
 ## Tested and not tested (26 December 2026)
 | What | Result |
 |---|---|
-| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size |
+| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size; for 0.7.0 folders and notes were tested the same way |
 | Firefox 162, Windows | **0.4.0** tested, not repeated since: opening, three views, search, card, exports, saving, filters, wheel zoom, themes, both languages, phone size |
 | WebKit 27.2, the engine of Safari, on Windows | same steps passed with 0.4.0, not repeated since |
 | **Safari itself on macOS or iOS** | **not tested**; needs an Apple device. Trackpad pinch and touch may behave differently |
@@ -44,6 +44,7 @@ Bilgi Atlası is **experimental / beta** software.
 
 ## Software
 - A connection path is a reading suggestion, not proof of influence. Most steps are computed similarity; only 6% of random pairs are joined by citations alone. A shared author can be two people with the same name. No person has judged the paths.
+- Folders and notes are stored only in the browser. Clearing its data deletes them, and nothing is synchronised between devices. Save the list to a file as a backup. Exported files contain your notes; check them before sharing.
 - The first load is about 22 MB, and the first search adds about 15 MB. This design suits a few hundred thousand records at most.
 - WebGL 2 is required.
 - An export holds at most 500 records. In a Markdown export of many records, links point to notes that exist only if you exported those records too.

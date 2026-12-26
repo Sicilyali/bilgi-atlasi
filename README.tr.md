@@ -2,7 +2,7 @@
 
 [English](README.md) · **Türkçe**
 
-> **Deneysel / Beta.** Sürüm 0.6.0. Harita, bilinen eksikleri olan bir örneklemdir; araması ve kümeleri bilimsel olarak değerlendirilmedi. Literatür taramasında tek kaynak olarak ya da yayın performansı ölçmek için kullanmayın. Bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar).
+> **Deneysel / Beta.** Sürüm 0.7.0. Harita, bilinen eksikleri olan bir örneklemdir; araması ve kümeleri bilimsel olarak değerlendirilmedi. Literatür taramasında tek kaynak olarak ya da yayın performansı ölçmek için kullanmayın. Bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar).
 
 Türkçe tez ve makalelerin etkileşimli bilgi haritası. Açık [OpenAlex](https://openalex.org) künyelerinden üretilir.
 
@@ -27,7 +27,7 @@ Bir konu arayın, haritada nerede durduğunu görün, **gerçek atıfları** ve 
 - İki çalışma arasında bağlantı yolu; her adımın türü yazılır: gerçek atıf, ortak yazar veya hesaplanan benzerlik.
 - Yazarların iş birliği ağı, varsa ORCID bağlantısı.
 - Süzgeçler: alan, tez veya makale, kurum, yıl aralığı.
-- Yalnızca tarayıcıda tutulan kayıt listesi; dosyaya alınıp başka tarayıcıda yüklenebilir.
+- Yalnızca tarayıcıda tutulan, klasörlü ve notlu kayıt listesi; dosyaya alınıp başka tarayıcıda yüklenebilir.
 - BibTeX, RIS (Zotero) ve Markdown (Obsidian) olarak dışa aktarma.
 - Açık ve koyu tema, telefon düzeni, Türkçe ve İngilizce arayüz.
 
@@ -84,7 +84,7 @@ Tam liste (İngilizce): [LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Belgeler
 
-[Mimari](docs/ARCHITECTURE.md) · [Web sürümünü siteye ekleme](docs/HOSTING.md) · [Lisanslar](docs/LICENSING.md) · [Üçüncü taraf içerik](THIRD_PARTY.md) · [Sürüm notları](docs/RELEASE-0.6.0.md) · [Yol haritası](ROADMAP.md) · [Değişiklikler](CHANGELOG.md)
+[Mimari](docs/ARCHITECTURE.md) · [Web sürümünü siteye ekleme](docs/HOSTING.md) · [Lisanslar](docs/LICENSING.md) · [Üçüncü taraf içerik](THIRD_PARTY.md) · [Sürüm notları](docs/RELEASE-0.7.0.md) · [Yol haritası](ROADMAP.md) · [Değişiklikler](CHANGELOG.md)
 
 ## Lisans
 
@@ -106,6 +106,6 @@ Yunus Yıldırım
 
 ## Atıf
 
-Yıldırım, Yunus (2026). *Bilgi Atlası* (sürüm 0.6.0) [Bilgisayar yazılımı, beta]. https://github.com/Sicilyali/bilgi-atlasi
+Yıldırım, Yunus (2026). *Bilgi Atlası* (sürüm 0.7.0) [Bilgisayar yazılımı, beta]. https://github.com/Sicilyali/bilgi-atlasi
 
 BibTeX için [İngilizce README](README.md#citation), makinece okunur künye için [CITATION.cff](CITATION.cff). Veriyi kullanırken OpenAlex'e de atıf verin: [arXiv:2205.01833](https://doi.org/10.48550/arXiv.2205.01833).

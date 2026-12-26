@@ -12,6 +12,7 @@ Order: correctness first, then scale, then reach. The project is in beta.
 | Institution filter, timeline, theme, phone layout | done |
 | Citation network | done, as far as OpenAlex has reference lists |
 | Saved list as a file | done |
+| Folders and notes for saved works | done |
 | BibTeX, RIS, Markdown | done; imported into Zotero 11; Obsidian app not tested |
 | Turkish and English interface | done; topic keywords stay Turkish |
 | Loading only what is visible | partly: details load on demand, titles and points load at once |

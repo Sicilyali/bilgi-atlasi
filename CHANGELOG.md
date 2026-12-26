@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 beta (2026-12-26)
+- **Folders and notes:** a saved work can be in several folders and carry a note of up to 5,000 characters. Folders can be renamed and deleted; deleting a folder keeps its works.
+- The list file carries folders and notes. Loading a file only adds: if both sides have a note, both are kept. Files from 0.5.0 and later still load, and older pages read the works from new files.
+- Notes are written to BibTeX (`annote`), RIS (`N1`) and Markdown exports; the Markdown file of a single work also lists its folders.
+- Saved works that are not on the current map are counted instead of being hidden silently. Changes made in another tab appear at once.
+- `test/liste.mjs` tests the list without map data.
+
 ## 0.6.0 beta (2026-12-26)
 - **Connection path:** choose two works and see a chain between them on the map and in the card. Every step says whether it is a real citation, a shared author or computed similarity, and why. Link types can be switched off; other paths can be requested; a path has its own link and can be saved to the list.
 - `test/yol.mjs` checks every step of random paths against the raw data.

@@ -69,6 +69,11 @@ body:has(#kart:not([hidden])) #alanlar{visibility:hidden}
 .b-atif{--b:var(--bag-atif)}.b-yazar{--b:var(--bag-yazar)}.b-benzer{--b:var(--bag-benzer)}
 #kart .bagtur{padding:5px 10px;font-size:13px;border-color:var(--cizgi);color:var(--soluk)}#kart .bagtur[aria-pressed=true]{border-color:var(--b);color:var(--yazi)}
 #kart .is .ana{background:var(--dolu);color:var(--dolu-yazi);font-weight:600}
+.adkutu{display:flex;gap:6px;margin:0 0 10px;min-width:0}.is .adkutu{margin:0;flex:1 1 200px}.adkutu input{flex:1;min-width:0;background:var(--yuz2);border:1px solid var(--cizgi);border-radius:8px;padding:5px 9px;font-size:14px}.adkutu button{font-size:14px}
+.klasor{border-color:var(--cizgi);padding:4px 10px;font-size:13.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.klasor[aria-pressed=true]{background:var(--dolu);color:var(--dolu-yazi)}
+.kendi textarea{font:inherit;font-size:14px;color:inherit;width:100%;resize:vertical;min-height:72px;background:var(--yuz2);border:1px solid var(--cizgi);border-radius:8px;padding:8px 10px}.kendi .is{margin:6px 0 8px}.kendi .is:empty{display:none}
+.oge .notu{color:var(--yazi);border-left:2px solid var(--vurgu);padding-left:8px;margin-top:6px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+[data-gorunum=liste] .kayitust{grid-column:1/-1}
 #yolbar{margin:0 14px 10px;padding:9px 12px;border:1px solid var(--vurgu);border-radius:9px;font-size:13.5px}#yolbar p{margin:0 0 6px}#yolbar b{display:block;color:var(--vurgu)}
 .ag{width:100%;display:block;margin:8px 0}.ag line{stroke:var(--vurgu);opacity:.6}.ag .zayif{stroke:var(--soluk);opacity:.35}.ag circle{fill:var(--vurgu);cursor:pointer}.ag .orta{fill:var(--yazi);cursor:default}.ag text{fill:var(--yazi);font-size:10.5px}
 #suzgec{position:fixed;left:calc(var(--p) + 20px);right:174px;bottom:14px;padding:8px;display:flex;gap:12px;align-items:center;background:var(--yuz);border:1px solid var(--cizgi);border-radius:11px}
