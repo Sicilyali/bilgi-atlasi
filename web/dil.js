@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Arayüz metinleri: anahtar Türkçesi, değer İngilizcesi. Eksik metin Türkçe görünür.
 export const EN = {
+  'Konular Haritası': 'Topic map', 'Her düğüm, benzer çalışmaların oluşturduğu bir konudur': 'Each node is a topic made of similar works', 'Listeyi dosyaya al': 'Save list to a file', 'Dosyadan yükle': 'Load from a file', '{n} yeni kayıt eklendi.': '{n} new records added.', '{n} kayıt bu haritada yok.': '{n} records are not on this map.', 'Bu dosya bir Bilgi Atlası listesi değil.': 'This file is not a Bilgi Atlası list.',
   'Yükleniyor': 'Loading', 'Ayrıntılar yüklenemedi.': 'Could not load the details.', 'OpenAlex kaydını aç': 'Open OpenAlex record',
   'Özeti burada yayımlamıyoruz. Özet ve tam metin için kaynağa gidin.': 'We do not publish the abstract here. Open the source for the abstract and full text.',
   'Özetler yalnızca hesapta kullanıldı, bu sürümde yayımlanmaz. Her kayıt kaynağına bağlanır.': 'Abstracts were used only in the computation and are not published in this version. Every record links to its source.',

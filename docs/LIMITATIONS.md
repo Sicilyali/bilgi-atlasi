@@ -13,7 +13,7 @@ Bilgi Atlası is **experimental / beta** software.
 ## Data quality
 - Titles, authors, institutions and years come from OpenAlex and may be wrong or missing. Nothing is filled in by guessing.
 - Two people can be merged into one author, or one person split into several. Same-name authors are the usual case.
-- All-caps titles are re-cased automatically; some Latin or English words and foreign names get a wrong ı/i, also in exports. Check names before citing.
+- All-caps titles and names are re-cased automatically. Most ı/i are now restored from the usual spelling, but rare names and foreign words can still be wrong, also in exports. Names that OpenAlex itself writes without Turkish letters (Yilmaz) are left as they are. Check names before citing.
 - Different works with the same title are merged as duplicates.
 - The page shows retraction only when OpenAlex marks it. No record in this sample is marked, which does not prove that none was retracted.
 
@@ -26,23 +26,24 @@ Bilgi Atlası is **experimental / beta** software.
 - Topics are automatic clusters. Region names are written by hand and simplify what is inside.
 - The field of a record comes from its OpenAlex topic. Business, economics and psychology are counted under social sciences.
 - The distance between islands has no meaning, and a flat map always distorts some neighbours.
-- No formal evaluation of search or clusters has been done.
+- Search was only checked with an automatic known-record test ([methods](METHODS.md#search)); no person has judged the relevance of results. Clusters have not been evaluated.
+- Search looks at titles, authors and topic similarity. A query made only of words that occur in an abstract usually does not find that exact record.
 
 ## Tested and not tested (26 December 2026)
 | What | Result |
 |---|---|
-| Chromium-based browser, Windows | tested, desktop and phone size |
-| Firefox 162, Windows | tested: opening, three views, search, card, exports, saving, filters, wheel zoom, themes, both languages, phone size |
-| WebKit 27.2, the engine of Safari, on Windows | same steps passed |
+| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size |
+| Firefox 162, Windows | **0.4.0** tested, not repeated for 0.5.0: opening, three views, search, card, exports, saving, filters, wheel zoom, themes, both languages, phone size |
+| WebKit 27.2, the engine of Safari, on Windows | same steps passed with 0.4.0, not repeated for 0.5.0 |
 | **Safari itself on macOS or iOS** | **not tested**; needs an Apple device. Trackpad pinch and touch may behave differently |
 | **A real phone** | **not tested**; only a phone-sized window |
-| Zotero 11, RIS | 500 of 500 records imported with the right type, title and date |
+| Zotero 11, RIS (0.4.0 export; the format has not changed) | 500 of 500 records imported with the right type, title and date |
 | Zotero 11, BibTeX | 60 of 60 imported (first 60 of a 500-record file); the other 440 checked for structure only |
 | **Obsidian app** | **not tested**; front matter, link syntax and file names of the Markdown export were checked by script |
 | Screen readers | not tested |
 
 ## Software
-- The first load is about 21 MB, and the first search adds about 15 MB. This design suits a few hundred thousand records at most.
+- The first load is about 22 MB, and the first search adds about 15 MB. This design suits a few hundred thousand records at most.
 - WebGL 2 is required.
 - An export holds at most 500 records. In a Markdown export of many records, links point to notes that exist only if you exported those records too.
 - The map canvas is not readable by screen readers; the list view shows the same records.

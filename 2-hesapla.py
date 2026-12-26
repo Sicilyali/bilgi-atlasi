@@ -36,28 +36,62 @@ BAGLAC = set("ve ile için veya ya da de ki bir olan olarak göre üzerine ait t
 def dil(s):
     w = kucuk(s).split(); t = sum(x in TR for x in w); e = sum(x in EN for x in w)
     return "en" if e > t else "tr"
-def baslik_yaz(s, ozel=False):
+# Tümü büyük harfli yazımda I hem ı hem i olabilir. Aynı sözcüğün küçük harfli yazımlarından hangisi yaygınsa o seçilir;
+# metinde İ de geçiyorsa yazan ikisini ayırmıştır, o zaman I ancak kanıt çok güçlüyse i olur.
+# Adlarda en az üç örnek aranır, Ğ ve Ş de yazanın Türkçe klavye kullandığını gösterir; örnek yoksa ünlü uyumuna bakılır. Ölçümü: docs/METHODS.md
+HARF = re.compile(r"[^\W\d_]{2,}")
+yazim = {True: {}, False: {}}   # özel ad mı → {ı'sı i yapılmış sözcük: {yazım: sayı}}
+def yazim_say(c):
+    z = collections.defaultdict(collections.Counter)
+    for w, n in c.items():
+        if w[1:].islower() and ("ı" in (k := kucuk(w)) or "i" in k): z[k.replace("ı", "i")][k] += n
+    return z
+def noktala(w, metin, ozel):
+    k = kucuk(w); trk = re.search("[İĞŞ]" if ozel else "İ", metin); kat = 20 if trk else 3 if ozel else 1
+    if "I" not in w: return k
+    for z in (yazim[ozel], yazim[not ozel]):
+        c = z.get(k.replace("ı", "i"))
+        aday = [(n, x) for x, n in c.items() if len(x) == len(w) and all(a == "I" or kucuk(a) == b for a, b in zip(w, x))] if c else []
+        if sum(n for n, _ in aday) >= (3 if ozel else 1):
+            n, x = max(aday); return x if n > kat * c.get(k, 0) else k
+    ince = re.search("[eöü]", k) and not re.search("[aou]", k)
+    return k.replace("ı", "i") if "w" in k or ozel and not trk and ince else k
+def baslik_yaz(s, ozel=False, duz=False):
     harf = [c for c in s if c.isalpha()]
     if not harf or sum(c.isupper() for c in harf) < .7 * len(harf): return s
     en = dil(s) == "en" and not re.search("[ğışĞİŞ]", s)
-    k = s.lower() if en else kucuk(s)
+    k = s.lower() if en else kucuk(s if duz else HARF.sub(lambda m: noktala(m[0], s, ozel), s))
     p, ham = (re.split(r"([^\w'’]+)", x) for x in (k, s))
     return "".join(ham[i] if re.fullmatch("[IVX]{2,}", ham[i]) else w if i and not ozel and w in BAGLAC else buyukbas(w) if not en else w[:1].upper() + w[1:] for i, w in enumerate(p))
 
 UNI = {"Mi̇lli̇ Eği̇ti̇m Bakanliği": "Millî Eğitim Bakanlığı", "Milli Eğitim Bakanliği": "Millî Eğitim Bakanlığı", "Usak": "Uşak", "Bartin": "Bartın",
        "Cukurova": "Çukurova", "Inonu": "İnönü", "Ataturk": "Atatürk", "Yildiz": "Yıldız", "Istanbul": "İstanbul", "Izmir": "İzmir", "Uludag": "Uludağ", "AYBU": "Ankara Yıldırım Beyazıt Üniversitesi",
        "Technical": "Teknik", "Commerce": "Ticaret", "Fine Arts": "Güzel Sanatlar", "of Applied Sciences": "Uygulamalı Bilimler", "Health and Technology": "Sağlık ve Teknoloji", "Ministry of Health": "Sağlık Bakanlığı"}
+UNI |= {"Atilim": "Atılım", "Coruh": "Çoruh", "Eskisehir": "Eskişehir", "29 Mayis": "29 Mayıs", "Kutahya Saglik": "Kütahya Sağlık", "FSM Vakif": "Fatih Sultan Mehmet Vakıf", "Waqf": "Vakıf", "Middle East Technical": "Orta Doğu Teknik",
+        "Adana Science and Technology": "Adana Bilim ve Teknoloji", "University of Economics": "Ekonomi Üniversitesi", "TOBB University of Economics and Technology": "TOBB Ekonomi ve Teknoloji Üniversitesi", "University of Health Sciences": "Sağlık Bilimleri Üniversitesi",
+        "University of Turkish Aeronautical Association": "Türk Hava Kurumu Üniversitesi", "National Defence": "Milli Savunma", "Cappadocia": "Kapadokya", "Istinye": "İstinye", "Topkapi": "Topkapı", "Ibn Haldun": "İbn Haldun", "European University of Lefke": "Lefke Avrupa Üniversitesi", "University Hospital": "Üniversitesi Hastanesi"}
+def turkce(ad):
+    for a in sorted(UNI, key=len, reverse=True): ad = ad.replace(a, UNI[a])
+    ad = re.sub(r"[UÜ]niversit(y|esi)\b", "Üniversitesi", ad)
+    return re.sub(r"Üniversitesi (Uygulamalı Bilimler)", r"\1 Üniversitesi", ad)
+OZEL = {"Kyrgyz-Türkish Manas Üniversity": "Kırgızistan-Türkiye Manas Üniversitesi", "Muğla Sıtkı Koçman University": "Muğla Sıtkı Koçman Üniversitesi", "Istanbul Atlas University": "Atlas Üniversitesi",
+        "Istiklal University of Science and Technology": "Kahramanmaraş İstiklal Üniversitesi", "Ahmet Yesevi University": "Ahmet Yesevi Üniversitesi"}
+# Türkiye'deki kurumlar (3-kurum-konum.py): yalnızca bunların adı Türkçeleştirilir, yabancı kurumlar özgün adıyla kalır
+YER = {}
+for o in json.loads((KOK / "cografya" / "kurumlar.geojson").read_text(encoding="utf-8"))["features"]:
+    a = turkce(temiz(o["properties"]["ad"])); e = YER.get(katla(a), ""); YER[katla(a)] = max(a, e, key=lambda x: sum(c in "çğıöşüÇĞİÖŞÜâîû" for c in x))
 @functools.lru_cache(None)
 def kurum(ad):
-    ad = temiz(ad)
+    ad = temiz(ad); aves = re.search(r"\bAVES[Iİ]S", ad, re.I)
     if re.search(r"dergipark|zenodo|^issn|congress|kongre|pubmed|doaj|crossref|journal|dergi", ad, re.I): return ""
     m = re.search(r"\((.*(?:niversit|Fırat).*)\)", ad)
     if m: ad = m[1]
-    ad = re.sub(r"\s*[-–]?\s*AVES[Iİ]S.*$|/.*$|,? ?(Academic Data Management System|Institutional (Repository|Archive).*|Academic Open Archive.*|Research Information System|Kurumsal A.*|Açık Erişim.*|Rectorate)$", "", ad).strip()
-    for a, b in UNI.items(): ad = ad.replace(a, b)
-    ad = re.sub(r"Universit(y|esi)\b", "Üniversitesi", ad)
-    ad = re.sub(r"Üniversitesi (Uygulamalı Bilimler)", r"\1 Üniversitesi", ad)
-    return ad if re.search(r"niversite|Enstitü|Bakanl|Kurum|Hastane", ad) else ""
+    ad = re.sub(r"\s*[-–]?\s*AVES[Iİ]S.*$|/.*$|,? ?(Academic Data Management System|Institutional (Repository|Archive).*|Academic Open Archive.*|Open Access.*|Repository|Research Information System|Kurumsal A.*|Açık Erişim.*|Rectorate)$", "", ad, flags=re.I).strip()
+    t = turkce(ad); k = katla(t)
+    if ad in OZEL: ad = OZEL[ad]
+    elif k in YER: ad = YER[k]
+    elif aves or re.search(r"[UÜ]niversitesi|Enstitü|Bakanl|Kurum|Hastane", ad): ad = t
+    return ad if re.search(r"niversit|Enstitü|Bakanl|Kurum|Hastane", ad) else ""
 
 # sekiz bilim alanı; sıra web/harita.js içindeki ALAN ile aynıdır
 def alan_no(r):
@@ -74,6 +108,7 @@ def alan_no(r):
 yaz("ham kayıtlar okunuyor")
 kayit, gorulen, kim = [], {}, {}   # kim: OpenAlex kimliği → sıra (yinelenenler tutulan kayda bağlanır)
 sayac = collections.Counter()
+ham_soz = {True: collections.Counter(), False: collections.Counter()}
 dosya = {f.name.replace(".v2", ""): f for f in sorted((KOK / "veri").glob("kayit-*.json.gz"), key=lambda f: ".v2" in f.name)}   # v2 varsa o geçerli
 if not dosya: raise SystemExit("Ham veri yok. Önce 1-cek.py çalıştırın.")
 for f in (dosya[k] for k in sorted(dosya)):
@@ -84,18 +119,22 @@ for f in (dosya[k] for k in sorted(dosya)):
         es = next((gorulen[x] for x in (anahtar, doi) if x and x in gorulen), None)
         if es is not None: kim[r["id"]] = es; sayac["yinelenen"] += 1; continue
         if len(b) < 12 or len(re.findall(r"[^\W\d]", b)) < .6 * len(b) or not r["konu"]: sayac["eksik"] += 1; continue
-        ozet = temiz(r["ozet"])[:3000]
+        ozet = temiz(r["ozet"])[:3000]; ham_soz[False].update(HARF.findall(b)); ham_soz[False].update(HARF.findall(ozet[:1500]))
         if dil(b) == "en" and dil(ozet) == "en": sayac["ingilizce"] += 1; continue   # OpenAlex Türkçe demiş ama metin İngilizce
         url = r["doi"] or r["url"] or r["id"]
         if not re.match(r"https?://", url): url = r["id"]
         kim[r["id"]] = gorulen[anahtar] = len(kayit)
         if doi: gorulen[doi] = len(kayit)
         yk = r.get("yid") or [("", "")] * len(r["yazar"])
-        yz = [(baslik_yaz(temiz(y), True), *k) for (y, _), k in zip(r["yazar"], yk) if y]
-        yz = [y for y in yz if not re.search(r"danışman|üniversite|\bprof|\bdoçent|\bdoç\b|enstitü|\bdr\b", kucuk(y[0]))]; yazar = [y[0] for y in yz]
+        yz = [(temiz(y), *k) for (y, _), k in zip(r["yazar"], yk) if y]
+        yz = [y for y in yz if not re.search(r"danışman|üniversite|\bprof|\bdoçent|\bdoç\b|enstitü|\bdr\b", kucuk(y[0]))]; ham_soz[True].update(w for y in yz for w in HARF.findall(y[0]))
         kk = kurum(r["kaynak"]); kurs = list(dict.fromkeys(k for _, i in r["yazar"] for x in i if (k := kurum(x)))) or ([kk] if kk else []); kur = kurs[0] if kurs else ""
-        kayit.append(dict(b=baslik_yaz(b), o=ozet, y=yazar, yz=yz, k=kur, ks=kurs, id=r["id"].rsplit("/", 1)[-1], doi=doi, ref=r.get("atif"), anh=r.get("anahtar") or [], c=r.get("cilt") or {}, geri=r.get("geri", False), alindi=r.get("alindi", ""), d="" if kk or "AVES" in r["kaynak"].upper() else baslik_yaz(temiz(r["kaynak"])), u=url,
+        kayit.append(dict(b=b, o=ozet, yz=yz, k=kur, ks=kurs, id=r["id"].rsplit("/", 1)[-1], doi=doi, ref=r.get("atif"), anh=r.get("anahtar") or [], c=r.get("cilt") or {}, geri=r.get("geri", False), alindi=r.get("alindi", ""), d="" if kk or "AVES" in r["kaynak"].upper() else temiz(r["kaynak"]), u=url,
             yil=r["yil"], tez=r["tez"], at=r["at"], ac=r["acik"], alan=r["konu"][0], alt=r["konu"][1], konu=r["konu"][2]))
+yazim = {o: yazim_say(c) for o, c in ham_soz.items()}; del ham_soz
+for r in kayit:
+    r["h"] = baslik_yaz(r["b"], duz=True)   # hesap düz yazımla yapılır: yazım kuralı iyileşince kümeler ve elle verilen adlar yerinde kalsın
+    r["b"], r["d"] = baslik_yaz(r["b"]), baslik_yaz(r["d"]); r["yz"] = [(baslik_yaz(y[0], True), *y[1:]) for y in r["yz"]]; r["y"] = [y[0] for y in r["yz"]]
 N = len(kayit); sayac["haritada"] = N; yaz(N, "kayıt", dict(sayac))
 if "gruplar" in sys.argv:   # yalnızca alan renklerini yeniden uygula, sonra adalara yerleştir
     y = CIKTI / "ozet.json"; o = json.loads(y.read_text(encoding="utf-8")); d = bytearray((CIKTI / "dugum.bin").read_bytes())
@@ -104,6 +143,31 @@ if "gruplar" in sys.argv:   # yalnızca alan renklerini yeniden uygula, sonra ad
     for h, k in enumerate(o["konu"]): k["g"] = int(np.bincount(g[e == h], minlength=8).argmax())
     (CIKTI / "dugum.bin").write_bytes(d); y.write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); print(np.bincount(g))
     runpy.run_path(str(KOK / "adalar.py")); raise SystemExit
+# ---------- metin dosyaları: başlık, yazar, kurum, ayrıntı ----------
+kur = [k for k, _ in collections.Counter(k for r in kayit for k in r["ks"][:6]).most_common()]; ki = {k: i for i, k in enumerate(kur)}
+J = lambda ad, v: (CIKTI / ad).write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+def bin_yaz(ad, *d): (CIKTI / ad).write_bytes(b"".join(x.tobytes() for x in d))
+def kisalt(s, m=280): return s if len(s) <= m else s[:m].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+def metin_yaz():
+    bin_yaz("kimlik.bin", np.array([int(r["id"][1:]) for r in kayit], "<f8"))   # OpenAlex W numarası: kaydedilenler ve bağlantılar veri yenilenince de bozulmaz
+    J("baslik.json", dict(b=[r["b"] for r in kayit], y=["; ".join(r["y"][:3]) + (" ve diğerleri" if len(r["y"]) > 3 else "") for r in kayit], k=[[ki[k] for k in r["ks"][:6]] for r in kayit]))
+    # yazar tablosu: OpenAlex yazar kimliğiyle; kimliği olmayan yazar eşleştirilmez
+    yt, yi, ym = [], {}, []
+    for r in kayit:
+        s_ = []
+        for ad, kimlik, orcid in r["yz"]:
+            if not kimlik: continue
+            if kimlik not in yi: yi[kimlik] = len(yt); yt.append([ad, kimlik, orcid])
+            s_.append(yi[kimlik])
+        ym.append(s_)
+    J("yazar.json", dict(yazar=yt, kayit=ym))
+    for a in range(0, N, 200):
+        J(f"ayrinti/{a//200}.json", [dict(o=kisalt(re.sub(r"^(öz|özet|abstract)[\s:.]+", "", r["o"], flags=re.I)), u=r["u"], d=r["d"], y=r["y"][:12], i=r["id"], a=r["anh"], n=None if r["ref"] is None else len(r["ref"]), **({"doi": r["doi"]} if r["doi"] else {}),
+            c=[r["c"].get(x) or "" for x in ("volume", "issue", "first_page", "last_page")]) for r in kayit[a:a+200]])
+if "metin" in sys.argv:   # yalnızca metinleri yeniden yaz; yerleşim, konular ve benzerlik değişmez
+    o = json.loads((CIKTI / "ozet.json").read_text(encoding="utf-8")); eski = [r["i"] for q in range((o["n"] + 199) // 200) for r in json.loads((CIKTI / "ayrinti" / f"{q}.json").read_text(encoding="utf-8"))]
+    assert eski == [r["id"] for r in kayit], "veri değişmiş, tam hesap gerekir"
+    metin_yaz(); o["kurum"] = kur; J("ozet.json", o); yaz("metinler yazıldı"); raise SystemExit
 # gerçek atıflar: yalnızca iki ucu da haritada olanlar çizilebilir
 atif = sorted({(i, j) for i, r in enumerate(kayit) for x in r["ref"] or [] if (j := kim.get("https://openalex.org/" + x)) is not None and j != i})
 yaz(len(atif), "harita içi atıf;", sum(len(r["ref"] or []) for r in kayit), "toplam kaynakça kaydı;", sum(r["ref"] is not None for r in kayit), "kayıtta kaynakça alanı alındı")
@@ -130,11 +194,11 @@ def kelime(s):
 yuzey = collections.defaultdict(collections.Counter); belge = []; bkok = []
 for r in kayit:
     c = collections.Counter(); bk = []
-    en = dil(r["b"]) == "en"
-    for k, w in kelime(r["b"]):
+    en = dil(r["h"]) == "en"
+    for k, w in kelime(r["h"]):
         c[k] += 3; bk.append(k)
         if not en: yuzey[k][kucuk(w)] += 1 if w.isupper() else 20   # COVID → covıd yanlışı: büyük harfli yazım yalnızca başka örnek yoksa belirler
-    if not (dil(r["o"]) == "en" and dil(r["b"]) == "tr"):
+    if not (dil(r["o"]) == "en" and dil(r["h"]) == "tr"):
         for k, _ in kelime(r["o"][:2500]): c[k] += 1
     for k, _ in kelime(" ".join(r["anh"])): c[k] += 1
     c["§" + r["alan"]] = 3; c["§§" + r["alt"]] = 3; c["§§§" + r["konu"]] = 2
@@ -273,7 +337,6 @@ grup = np.array([alan_no(r) for r in kayit], np.uint8)
 cog = lambda ids: int(np.bincount(grup[ids], minlength=8).argmax())
 if CIKTI.exists(): shutil.rmtree(CIKTI)
 (CIKTI / "ayrinti").mkdir(parents=True)
-def bin_yaz(ad, *d): (CIKTI / ad).write_bytes(b"".join(x.tobytes() for x in d))
 bin_yaz("dugum.bin", P.astype("<f4"), kom[:, :8].astype("<u4"), etk.astype("<u2"), np.array([r["yil"] for r in kayit], "<u2"),
         np.array([min(r["at"], 65535) for r in kayit], "<u2"), grup, np.array([r["tez"] + 2 * r["ac"] + 4 * r["geri"] + 8 * (r["ref"] is not None) for r in kayit], np.uint8))
 at = np.array(atif, "<u4").reshape(-1, 2)
@@ -281,26 +344,10 @@ bin_yaz("atif.bin", at)
 kel = [i for i, k in enumerate(terim) if k[0] != "§"]; T = Vt[kel] * idf[kel, None]; T = T / np.abs(T).max(1, keepdims=True).clip(1e-9) 
 buy = np.abs(Vt[kel] * idf[kel, None]).max(1).astype("<f4")
 bin_yaz("anlam.bin", buy, np.round(T * 127).astype(np.int8), np.round(np.clip(Z / .5, -1, 1) * 127).astype(np.int8))
-kur = [k for k, _ in collections.Counter(k for r in kayit for k in r["ks"][:6]).most_common()]; ki = {k: i for i, k in enumerate(kur)}
-J = lambda ad, v: (CIKTI / ad).write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 J("ozet.json", dict(n=N, bilgi=dict(sayac, atif=len(atif), kaynakcali=sum(r["ref"] is not None for r in kayit), alindi=max(r["alindi"] for r in kayit), hesap=time.strftime("%Y-%m-%d")), konu=[dict(ad=hub_ad[h], ana=int(ana[h]), say=int(say[h]), r=round(float(R[h]), 4), g=cog(uye[h])) for h in range(KONU)],
     ana=[dict(ad=ana_ad[a][0], en=ana_ad[a][1], iz=ana_iz[a], say=int(say[ana == a].sum()), g=cog(np.concatenate([uye[h] for h in np.flatnonzero(ana == a)]))) for a in range(ANA)],
     konubag=sorted({tuple(sorted((h, int(x)))) for h in range(KONU) for x in hk[h, :2]}), kurum=kur, terim=[terim[i] for i in kel], boyut=BOYUT, dilim=200))
-J("baslik.json", dict(b=[r["b"] for r in kayit], y=["; ".join(r["y"][:3]) + (" ve diğerleri" if len(r["y"]) > 3 else "") for r in kayit], k=[[ki[k] for k in r["ks"][:6]] for r in kayit]))
-# yazar tablosu: OpenAlex yazar kimliğiyle; kimliği olmayan yazar eşleştirilmez
-yt, yi, ym = [], {}, []
-for r in kayit:
-    s_ = []
-    for ad, kimlik, orcid in r["yz"]:
-        if not kimlik: continue
-        if kimlik not in yi: yi[kimlik] = len(yt); yt.append([ad, kimlik, orcid])
-        s_.append(yi[kimlik])
-    ym.append(s_)
-J("yazar.json", dict(yazar=yt, kayit=ym))
-def kisalt(s, m=280): return s if len(s) <= m else s[:m].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
-for a in range(0, N, 200):
-    J(f"ayrinti/{a//200}.json", [dict(o=kisalt(re.sub(r"^(öz|özet|abstract)[\s:.]+", "", r["o"], flags=re.I)), u=r["u"], d=r["d"], y=r["y"][:12], i=r["id"], a=r["anh"], n=None if r["ref"] is None else len(r["ref"]), **({"doi": r["doi"]} if r["doi"] else {}),
-        c=[r["c"].get(x) or "" for x in ("volume", "issue", "first_page", "last_page")]) for r in kayit[a:a+200]])
+metin_yaz()
 yaz("yazıldı", sum(f.stat().st_size for f in CIKTI.rglob("*.*")) // 1000, "KB")
 runpy.run_path(str(KOK / "adalar.py"))
 print(collections.Counter(r["k"] for r in kayit).most_common(12)); print(hub_ad[:12])

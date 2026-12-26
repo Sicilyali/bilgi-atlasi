@@ -11,6 +11,7 @@ OpenAlex ──1-cek.py──> veri/*.json.gz ──2-hesapla.py──> web/veri
 | `dugum.bin` | coordinates, neighbours, topic, year, citations, flags | at start |
 | `baslik.json`, `ozet.json` | titles, authors, institutions; topics and regions | at start |
 | `atif.bin` | pairs of citing and cited records | at start |
+| `kimlik.bin` | OpenAlex IDs, for saved records and links | at start |
 | `ayrinti/*.json` | excerpt, DOI, volume, keywords; 200 records per file | when a record opens |
 | `anlam.bin` | word and record vectors | at first search |
 | `yazar.json` | author IDs, ORCID, authorship | when a record opens |
@@ -26,10 +27,10 @@ Clean install check: an empty folder, a new virtual environment and the same raw
 
 | What | Result |
 |---|---|
-| Computation | 11 min 18 s for the current data; 10 min 34 s and 17 min 18 s in earlier runs |
-| Peak memory of the computation | 4.4 GB for the current data, 4.9 GB earlier |
+| Computation | 10 min 34 s to 17 min 18 s in five runs; texts only, 2 min |
+| Peak memory of the computation | 4.4 to 5.1 GB |
 | Disk | local map 114 MB, public build without abstracts 83 MB |
-| Data loaded at start | 21.4 MB; about 9.5 MB if compressed |
+| Data loaded at start | 22.4 MB; about 9.5 MB if compressed |
 | Extra for the first search | 15.1 MB |
 | Start-up data load | about 0.5 s, from this computer |
 | Browser script memory | 87–126 MB |

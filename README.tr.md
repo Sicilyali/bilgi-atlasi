@@ -2,7 +2,7 @@
 
 [English](README.md) · **Türkçe**
 
-> **Deneysel / Beta.** Sürüm 0.4.0. Harita, bilinen eksikleri olan bir örneklemdir; araması ve kümeleri bilimsel olarak değerlendirilmedi. Literatür taramasında tek kaynak olarak ya da yayın performansı ölçmek için kullanmayın. Bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar).
+> **Deneysel / Beta.** Sürüm 0.5.0. Harita, bilinen eksikleri olan bir örneklemdir; araması ve kümeleri bilimsel olarak değerlendirilmedi. Literatür taramasında tek kaynak olarak ya da yayın performansı ölçmek için kullanmayın. Bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar).
 
 Türkçe tez ve makalelerin etkileşimli bilgi haritası. Açık [OpenAlex](https://openalex.org) künyelerinden üretilir.
 
@@ -22,7 +22,7 @@ Bir konu arayın, haritada nerede durduğunu görün, **gerçek atıfları** ve 
 - İki bağ türü: *Benzerlik* (metinden hesaplanır) ve *Atıf* (kaynakçalardan alınır).
 - Yazarların iş birliği ağı, varsa ORCID bağlantısı.
 - Süzgeçler: alan, tez veya makale, kurum, yıl aralığı.
-- Yalnızca tarayıcıda tutulan kayıt listesi.
+- Yalnızca tarayıcıda tutulan kayıt listesi; dosyaya alınıp başka tarayıcıda yüklenebilir.
 - BibTeX, RIS (Zotero) ve Markdown (Obsidian) olarak dışa aktarma.
 - Açık ve koyu tema, telefon düzeni, Türkçe ve İngilizce arayüz.
 
@@ -68,18 +68,18 @@ Ayrıntı (İngilizce): [METHODS.md](docs/METHODS.md).
 
 - **Harita bir örneklemdir**, Türkiye'deki bütün yayınları kapsamaz. Burada bulunmaması, çalışmanın olmadığı anlamına gelmez.
 - Tez ve makaleler bilerek yakın sayıda alındı; aralarındaki oran gerçek oran değildir.
-- Bilgiler OpenAlex'ten gelir, yanlış veya eksik olabilir. Aynı adlı yazarlar karışabilir, bazı adlarda ı/i yanlışı vardır.
+- Bilgiler OpenAlex'ten gelir, yanlış veya eksik olabilir. Aynı adlı yazarlar karışabilir, seyrek geçen bazı adlarda ı/i yanlışı kalabilir.
 - 115.583 kaydın yalnızca 79.700'ünde kaynakça listesi var. Atıf bağı görünmemesi, atıf olmadığı anlamına gelmez.
 - Benzerlik ortak sözcüklerden hesaplanır; nitelik, etki veya intihal ölçüsü değildir.
 - Adalar arasındaki uzaklığın anlamı yoktur, okunaklılık içindir.
-- Arama ve kümeler elle etiketlenmiş bir veriyle ölçülmedi.
+- Arama yalnızca otomatik bir sınamayla ölçüldü ([yöntem](docs/METHODS.md#search)); sonuçların ilgililiğini bir insan değerlendirmedi.
 - **Test edilmeyenler:** gerçek Safari, gerçek telefon, Obsidian uygulaması, ekran okuyucular.
 
 Tam liste (İngilizce): [LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Belgeler
 
-[Mimari](docs/ARCHITECTURE.md) · [Web sürümünü siteye ekleme](docs/HOSTING.md) · [Lisanslar](docs/LICENSING.md) · [Üçüncü taraf içerik](THIRD_PARTY.md) · [Sürüm notları](docs/RELEASE-0.4.0.md) · [Yol haritası](ROADMAP.md) · [Değişiklikler](CHANGELOG.md)
+[Mimari](docs/ARCHITECTURE.md) · [Web sürümünü siteye ekleme](docs/HOSTING.md) · [Lisanslar](docs/LICENSING.md) · [Üçüncü taraf içerik](THIRD_PARTY.md) · [Sürüm notları](docs/RELEASE-0.5.0.md) · [Yol haritası](ROADMAP.md) · [Değişiklikler](CHANGELOG.md)
 
 ## Lisans
 
@@ -101,6 +101,6 @@ Yunus Yıldırım
 
 ## Atıf
 
-Yıldırım, Yunus (2026). *Bilgi Atlası* (sürüm 0.4.0) [Bilgisayar yazılımı, beta]. https://github.com/Sicilyali/bilgi-atlasi
+Yıldırım, Yunus (2026). *Bilgi Atlası* (sürüm 0.5.0) [Bilgisayar yazılımı, beta]. https://github.com/Sicilyali/bilgi-atlasi
 
 BibTeX için [İngilizce README](README.md#citation), makinece okunur künye için [CITATION.cff](CITATION.cff). Veriyi kullanırken OpenAlex'e de atıf verin: [arXiv:2205.01833](https://doi.org/10.48550/arXiv.2205.01833).

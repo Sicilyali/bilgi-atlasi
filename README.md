@@ -2,7 +2,7 @@
 
 **English** · [Türkçe](README.tr.md)
 
-> **Experimental / Beta.** Version 0.4.0. The map is a sample with known gaps, and its search and clusters have not been formally evaluated. Do not use it as the only source for a literature review or for measuring research output. See [known limitations](docs/LIMITATIONS.md).
+> **Experimental / Beta.** Version 0.5.0. The map is a sample with known gaps, and its search and clusters have not been formally evaluated. Do not use it as the only source for a literature review or for measuring research output. See [known limitations](docs/LIMITATIONS.md).
 
 An interactive knowledge graph of Turkish-language theses and articles, built from open [OpenAlex](https://openalex.org) metadata.
 
@@ -22,7 +22,7 @@ Search a topic, see where it sits, and follow **real citations** and **text simi
 - Two link modes: *Similarity* (computed from text) and *Citations* (from reference lists).
 - Co-author network for each author, with ORCID links where OpenAlex has them.
 - Filters: field, thesis or article, institution, year range with playback.
-- Saved list, kept in the browser only.
+- Saved list, kept in the browser only; it can be saved to a file and loaded elsewhere.
 - Export to BibTeX, RIS (Zotero) and Markdown (Obsidian, with wikilinks).
 - Light and dark theme, phone layout.
 
@@ -47,7 +47,7 @@ On Windows you can double-click `Haritayi-Ac.cmd` instead of the last command. D
 - [Known limitations](docs/LIMITATIONS.md): read this before drawing conclusions from the map
 - [Licensing](docs/LICENSING.md) · [Third-party material](THIRD_PARTY.md)
 - [Public web build](docs/HOSTING.md): static files without abstracts
-- [Release notes 0.4.0](docs/RELEASE-0.4.0.md)
+- [Release notes 0.5.0](docs/RELEASE-0.5.0.md)
 - [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## Data
@@ -82,14 +82,14 @@ Yunus Yıldırım
 
 ## Citation
 
-Yıldırım, Yunus (2026). *Bilgi Atlası* (version 0.4.0) [Computer software, beta]. https://github.com/Sicilyali/bilgi-atlasi
+Yıldırım, Yunus (2026). *Bilgi Atlası* (version 0.5.0) [Computer software, beta]. https://github.com/Sicilyali/bilgi-atlasi
 
 ```bibtex
 @software{yildirim2026bilgiatlasi,
   author  = {Yıldırım, Yunus},
   title   = {{Bilgi Atlası}},
   year    = {2026},
-  version = {0.4.0},
+  version = {0.5.0},
   url     = {https://github.com/Sicilyali/bilgi-atlasi}
 }
 ```

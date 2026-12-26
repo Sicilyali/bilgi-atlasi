@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 beta (2026-12-26)
+- Better spelling: in all-caps names and titles, the letter I is read as ı or i from how the same word is usually written.
+- Institution names: foreign universities keep their own name ("Üniversitesi of Oxford" is gone), and double spellings of Turkish ones are merged.
+- `2-hesapla.py metin` rewrites only the texts, in about two minutes.
+- Better search: common words such as "ve" are ignored and rare title words count more. `test/arama.mjs` measures it.
+- Saved records and shared links use the OpenAlex ID, so they survive data updates. Old saved lists are converted; **links to a record made with 0.4.0 no longer open that record**.
+- The saved list can be written to a file and loaded in another browser.
+- Keyboard: opening a record moves the focus to its card, closing returns to the list; "Show more" keeps the place.
+- Fixed: the topic view had the title of the similarity view; percentages in English were written the Turkish way.
+
 ## 0.4.0 beta (2026-12-26)
 - First public release, marked experimental / beta. README in English and Turkish.
 - Licenses: AGPL-3.0 for code, CC BY 4.0 for documentation; third-party material listed separately.

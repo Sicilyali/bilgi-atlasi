@@ -59,7 +59,7 @@ body:has(#kart:not([hidden])) #alanlar{visibility:hidden}
 #kart h3{font-size:14px;font-weight:600;margin:16px 0 6px}
 #kart p{margin:6px 0;overflow-wrap:anywhere}#kart .soluk{color:var(--soluk);font-size:14px}
 #kart .yazar{background:none;border:0;padding:0;color:var(--vurgu);text-align:left}#kart .yazar:hover{text-decoration:underline}
-#kart .is{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.is{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}#icerik .is{margin:0 0 10px}
 #kart .is a{background:var(--dolu);color:var(--dolu-yazi);border-radius:8px;padding:7px 14px;text-decoration:none;font-weight:600}
 #kart .not{color:var(--soluk);font-size:13px;margin:2px 0 6px}#kart .not a{color:var(--vurgu)}#kart .uyari{color:#fff;background:#b3261e;border-radius:6px;padding:4px 10px}
 #kart select{padding:6px 8px}

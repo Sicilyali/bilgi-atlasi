@@ -6,7 +6,7 @@ OpenAlex records with `language:tr`, type `dissertation` or `article`, and an ab
 ## Cleaning
 - Duplicates: same OpenAlex ID, same DOI, or same normalised title. The first record is kept and citations to its copies are redirected to it. Different works with an identical title are merged by mistake.
 - Records without a usable title or topic are dropped, as are records whose title and abstract are both English.
-- All-caps titles and names are re-cased with Turkish rules. Missing values stay empty; nothing is filled in by guessing.
+- All-caps titles and names are re-cased with Turkish rules. A capital I can stand for ı or i, so the more common lower-case spelling of the same word in this data is used. If the text also contains İ, the writer told the two apart, and I becomes i only when that spelling is more than 20 times as common. Without evidence it stays ı. Names need at least three examples, and vowel harmony decides when there are none. Clustering still uses the plain Turkish rule, so the layout does not move when the spelling rule improves. Institutions in Türkiye get their Turkish name; foreign ones keep the name in OpenAlex. Missing values stay empty; nothing is filled in by guessing.
 
 ## Two kinds of link
 | | Similarity | Citation |
@@ -21,6 +21,31 @@ Citation *counts* shown in lists are OpenAlex totals from all works, not only th
 ## Similarity
 Words are folded to ASCII and cut to six letters (a common shortcut for Turkish suffixes), weighted by TF-IDF, and reduced to 96 dimensions with a randomised SVD (LSA). Neighbours use 0.5 × LSA cosine + 0.8 × cosine of a 1,024-column count-sketch of the words. No language model is used yet.
 
+## Search
+Score = LSA cosine between query and record + 1.4 × share of query words found in the title, where rare words weigh more + bonuses for an exact phrase and for an author name. Common words such as "ve" and "için" are ignored. The code is in `web/arama.js`.
+
+Known-record test on this data: a query is built from a record and we look at where that record appears.
+
+| Query | Queries | In first 10, 0.4.0 | In first 10, 0.5.0 |
+|---|---|---|---|
+| three title words | 250 | 86% | 95% |
+| two title words, connectives and one abstract word | 250 | 27% | 73% |
+| five words that are only in the abstract | 250 | 1% | 2% |
+
+The queries are built from the records themselves, so this shows whether a known work can be found again, not whether results are relevant. The 1.4 weight and the cut-off were chosen while looking at part of these same queries, so we also ran 100 new queries per type with `test/arama.mjs`: 97% and 68% for the first two rows.
+
+## Spelling test
+Correctly written words were turned into capitals and restored, using spellings collected from the other half of the data.
+
+| Wrong ı/i | Before | Now |
+|---|---|---|
+| Titles, capitals without İ (BILGI) | 22.2% | 3.4% |
+| Titles, correct Turkish capitals (BİLGİ) | 0.1% | 0.2% |
+| Names, capitals without İ | 32.9% | 19.1% |
+| Names, correct Turkish capitals | 0.9% | 0.7% |
+
+We estimate that about nine in ten all-caps titles and names were typed with correct Turkish capitals. Some of the "errors" in names are spellings such as Yilmaz in the source. The rule changed 1,524 titles and 263 author names on the map; a few of those names are now wrong where they were right before.
+
 ## Clusters and layout
 Spherical k-means gives 800 topics, then 28 regions over the topic centres. Topic names are the most distinctive title words. Region names are written by hand. Topics are placed by how strongly their records link to each other (a UMAP-like optimisation), pushed apart as discs, and records are arranged around their topic. Distance inside a topic is only a rough guide.
 
@@ -32,4 +57,4 @@ Authors are matched by OpenAlex author ID, which can merge or split people. All 
 ## Checks still missing
 See also [known limitations](LIMITATIONS.md).
 
-No formal evaluation of search or clusters has been done. Planned: a hand-labelled Turkish query set, and cluster stability across seeds.
+No person has judged search results or clusters. Planned: a hand-labelled Turkish query set, and cluster stability across seeds.
