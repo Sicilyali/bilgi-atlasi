@@ -7,10 +7,12 @@ Bilgi Atlası is an interactive map of Turkish-language theses and articles. It 
 ## What is new
 - **Search:** common words such as "ve" are ignored and rare title words count more.
 
-| Known-record test, 250 queries each | In first 10, 0.4.0 | In first 10, 0.5.0 |
-|---|---|---|
-| three title words | 86% | 95% |
-| two title words, connectives and one abstract word | 27% | 73% |
+| Known-record test, 250 queries each | In first 10, 0.5.0 |
+|---|---|
+| three title words | 94% |
+| two title words, connectives and one abstract word | 67% |
+
+> **Correction, 26 December 2026.** These notes first gave 95% and 73%, compared with 86% and 27% for 0.4.0. Those queries were partly used for tuning. The values above come from the public test, `test/arama.mjs`. The 0.4.0 values were not measured again, so the size of the improvement is uncertain. [Details](https://github.com/Sicilyali/bilgi-atlasi/blob/v0.5.1/docs/METHODS.md)
 
 - **Spelling:** wrong ı/i from all-caps sources is corrected in most cases. 1,524 titles and 263 author names changed.
 - **Institutions:** foreign universities keep their own name; double spellings of Turkish ones are merged.
@@ -45,7 +47,7 @@ Code AGPL-3.0, documentation CC BY 4.0. Data and the background image have their
 **Deneysel / Beta.** Daha iyi arama, daha doğru yazım, taşınabilen kayıt listesi.
 
 ## Yenilikler
-- **Arama:** "ve" gibi yaygın sözcükler sayılmıyor, başlıkta seyrek geçen sözcükler daha ağır basıyor. 250'şer sorguda aranan kaydın ilk 10'da çıkma oranı üç başlık sözcüğüyle %86'dan %95'e, iki başlık ve bir özet sözcüğüyle %27'den %73'e çıktı.
+- **Arama:** "ve" gibi yaygın sözcükler sayılmıyor, başlıkta seyrek geçen sözcükler daha ağır basıyor. 250'şer sorguda aranan kayıt, üç başlık sözcüğüyle %94, iki başlık ve bir özet sözcüğüyle %67 oranında ilk 10'da çıktı. **Düzeltme (26 Aralık 2026):** Bu notlarda önce %95 ve %73 yazıyordu, 0.4.0 için de %86 ve %27 verilmişti. O sorguların bir kısmı ayar yaparken de kullanılmıştı; yeni değerler herkese açık testten (`test/arama.mjs`) geliyor. 0.4.0 yeniden ölçülmedi, bu yüzden iyileşmenin büyüklüğü kesin değil. [Ayrıntılar](https://github.com/Sicilyali/bilgi-atlasi/blob/v0.5.1/docs/METHODS.md)
 - **Yazım:** Büyük harfli kaynaklardan gelen ı/i yanlışlarının çoğu düzeldi; 1.524 başlık ve 263 yazar adı değişti.
 - **Kurumlar:** Yabancı üniversiteler kendi adıyla görünür, Türkiye'dekilerin çift yazımları birleşti.
 - **Kaydedilenler:** Liste dosyaya alınıp başka tarayıcıda yüklenebilir. Artık OpenAlex kimliğiyle tutulur, veri güncellense de kaybolmaz. Eski listeler çevrilir.

@@ -22,17 +22,22 @@ Citation *counts* shown in lists are OpenAlex totals from all works, not only th
 Words are folded to ASCII and cut to six letters (a common shortcut for Turkish suffixes), weighted by TF-IDF, and reduced to 96 dimensions with a randomised SVD (LSA). Neighbours use 0.5 × LSA cosine + 0.8 × cosine of a 1,024-column count-sketch of the words. No language model is used yet.
 
 ## Search
-Score = LSA cosine between query and record + 1.4 × share of query words found in the title, where rare words weigh more + bonuses for an exact phrase and for an author name. Common words such as "ve" and "için" are ignored. The code is in `web/arama.js`.
+Score = LSA cosine between query and record + 1.4 × share of query words found in the title, where rare words weigh more + bonuses for an exact phrase and for an author name. When every query word is either in the title or a full word in the author field, the author words count too: 0.9 of their weight for two or more, 0.6 for one, because a surname such as Kaya ("rock") can also be a topic word. Common words such as "ve" and "için" are ignored. Equal scores keep the record order of the map. The code is in `web/arama.js`. A DOI or OpenAlex ID is looked up directly.
 
-Known-record test on this data: a query is built from a record and we look at where that record appears.
+Known-record test on this data: a query is built from a random record and we look at where that record appears.
 
-| Query | Queries | In first 10, 0.4.0 | In first 10, 0.5.0 |
-|---|---|---|---|
-| three title words | 250 | 86% | 95% |
-| two title words, connectives and one abstract word | 250 | 27% | 73% |
-| five words that are only in the abstract | 250 | 1% | 2% |
+| Query | In first 10 |
+|---|---|
+| three title words | 96% |
+| two title words, connectives and one abstract word | 69% |
+| author name and one title word | 97% (0.5.0: 11%) |
+| author surname and two title words | 94% (0.5.0: 64%) |
 
-The queries are built from the records themselves, so this shows whether a known work can be found again, not whether results are relevant. The 1.4 weight and the cut-off were chosen while looking at part of these same queries, so we also ran 100 new queries per type with `test/arama.mjs`: 97% and 68% for the first two rows.
+260 queries per type: `node test/arama.mjs 65 <seed>` with seeds 2026, 11, 12 and 13. The 0.5.0 values in brackets come from 250 queries with seed 2026. Results move by a few points between query sets. The weights for author words were chosen on seed 2026; the other three seeds alone give the same picture (96%, 70%, 97%, 95%).
+
+The queries are built from the records themselves, so this shows whether a known work can be found again, not whether results are relevant. Queries made only of abstract words usually do not find the exact record (2% in an earlier test).
+
+**Correction to 0.5.0.** The 0.5.0 notes gave 95% and 73% for the first two rows, against 86% and 27% for 0.4.0. Those came from queries that were partly used for tuning. The public test gives 94% and 67% for the same 0.5.0 code on 250 queries. The 0.4.0 values were not measured again.
 
 ## Spelling test
 Correctly written words were turned into capitals and restored, using spellings collected from the other half of the data.

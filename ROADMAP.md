@@ -4,7 +4,8 @@ Order: correctness first, then scale, then reach. The project is in beta.
 
 | Feature | State |
 |---|---|
-| Title, topic, author and keyword search | done |
+| Title, topic, author and keyword search | done, also author and topic together |
+| DOI and OpenAlex ID lookup | done |
 | Topic clusters, related works | done |
 | Co-author network | done per author; no whole-map view yet |
 | Institution filter, timeline, theme, phone layout | done |

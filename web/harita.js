@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırma haritası: bağımlılıksız WebGL2 zihin haritası
-import { EN } from './dil.js?v=29';
-import { katla, puanla } from './arama.js?v=29';
+import { EN } from './dil.js?v=30';
+import { katla, puanla, sirala, kimlikAra, doiOzet } from './arama.js?v=30';
 const $ = s => document.querySelector(s), kok = document.documentElement;
 const KOYU = ['#4de0f5', '#f7cf74', '#58e294', '#ee79c4', '#9d7dfa', '#f68c85', '#b4ea66', '#6b9ff6'];
 const ACIK = ['#0a7f95', '#946200', '#11804a', '#b02a80', '#6b45d0', '#bd3f35', '#4f7d0a', '#2b61c4'];
@@ -219,12 +219,18 @@ async function hazirla() {
   if (ARAMA) return; const b = await al('anlam.bin', 'arrayBuffer'), V = O.terim.length;
   ARAMA = { n: N, boyut: O.boyut, baslik: B.b.map(x => ' ' + katla(x)), yazar: B.y.map(x => ' ' + katla(x)), terim: new Map(O.terim.map((t, i) => [t, i])), anlam: { buy: new Float32Array(b, 0, V), t: new Int8Array(b, 4 * V, V * O.boyut), d: new Int8Array(b, 4 * V + V * O.boyut) } };
 }
+let DOI;
+async function kimlikBul(k) {   // DOI ya da OpenAlex numarası → kayıt
+  if (k.w) return kimlik.has(k.w) ? [kimlik.get(k.w)] : [];
+  DOI ||= new Uint32Array(await al('doi.bin', 'arrayBuffer')); const h = doiOzet(k.doi), l = []; for (let i = 0; i < N; i++) if (DOI[i] === h) l.push(i);
+  const a = await Promise.all(l.map(ayrintiAl)); return l.filter((_, j) => a[j].doi?.toLowerCase() === k.doi);
+}
 async function ara(m) {
   s.sorgu = m = m.trim(); if (!m) { s.sonuc = s.tum = null; s.sinir = 60; boya(); sekme('gorunum'); return; }
-  try { await hazirla(); } catch { bildir(_('Arama verisi yüklenemedi. Yeniden deneyin.')); return; }
+  let ids; const kb = s.kimlikle = kimlikAra(m);
+  try { if (kb) ids = await kimlikBul(kb); else await hazirla(); } catch { bildir(_('Arama verisi yüklenemedi. Yeniden deneyin.')); return; }
   if (s.sorgu !== m) return;
-  const puan = puanla(m, ARAMA);
-  const ids = [...puan.keys()].filter(i => puan[i] > .5).sort((a, b) => puan[b] - puan[a]);
+  ids ||= sirala(puanla(m, ARAMA));
   s.tum = ids; sonucSuz(); s.sinir = 60; kapat(false); $('#sira').value = 'ilgi'; sekme('sonuc'); boya(); if (ids.length) siga(ids.slice(0, 40));
 }
 
@@ -253,7 +259,7 @@ function listele() {
   const ic = $('#icerik'), l = kapsam(), sr = $('#sira').value; $('.arac label').hidden = s.sekme === 'sayi'; $('#aktar').hidden = s.sekme === 'sayi' || s.sekme === 'gorunum';
   $('#adet').textContent = s.sekme === 'sonuc' ? (s.sonuc ? _('{n} sonuç', { n: tr.format(s.adet) }) : '') : _('{n} kayıt', { n: tr.format(l.length) }) + (s.sekme === 'sayi' ? _(s.sonuc ? ', arama sonuçları' : ', görünen bölge') : '');
   if (s.sekme === 'sayi') return sayilar(ic, l);
-  if (!l.length) { ic.replaceChildren(el('p', { className: 'bos', textContent: s.sekme === 'kayit' ? _('Henüz kayıt yok. Bir çalışmayı açıp Kaydet düğmesine basın; liste yalnızca bu tarayıcıda durur.') : s.sekme === 'sonuc' ? (s.sonuc ? _('“{q}” için sonuç yok. Daha genel bir sözcük deneyin veya süzgeçleri açın.', { q: s.sorgu }) : _('Üstteki kutuya bir konu yazın. Örnek: kentsel ısı adası')) : _('Bu bölgede kayıt yok. Uzaklaşın veya süzgeçleri açın.') }), ...(s.sekme === 'kayit' ? [listeDugme()] : [])); return; }
+  if (!l.length) { ic.replaceChildren(el('p', { className: 'bos', textContent: s.sekme === 'kayit' ? _('Henüz kayıt yok. Bir çalışmayı açıp Kaydet düğmesine basın; liste yalnızca bu tarayıcıda durur.') : s.sekme === 'sonuc' ? (s.sonuc && s.kimlikle && !s.tum.length ? _('Bu numara haritada yok. Harita bir örneklemdir; çalışma yine de yayımlanmış olabilir.') : s.sonuc ? _('“{q}” için sonuç yok. Daha genel bir sözcük deneyin veya süzgeçleri açın.', { q: s.sorgu }) : _('Üstteki kutuya bir konu yazın. Örnek: kentsel ısı adası. Yazar adı ekleyebilir ya da doğrudan DOI yazabilirsiniz.')) : _('Bu bölgede kayıt yok. Uzaklaşın veya süzgeçleri açın.') }), ...(s.sekme === 'kayit' ? [listeDugme()] : [])); return; }
   if (sr === 'atif' || (sr === 'ilgi' && s.sekme === 'gorunum')) l.sort((a, b) => ATIF[b] - ATIF[a]); else if (sr === 'yeni') l.sort((a, b) => YIL[b] - YIL[a]); else if (sr === 'eski') l.sort((a, b) => YIL[a] - YIL[b]);
   ic.replaceChildren(...(s.sekme === 'kayit' ? [listeDugme()] : []), ...l.slice(0, s.sinir).map(oge), ...(l.length > s.sinir ? [el('button', { type: 'button', className: 'daha', textContent: _('Daha fazla göster'), onclick: e => { const q = s.sinir; s.sinir += 60; listele(); if (!e.detail) ic.querySelectorAll('.oge')[q]?.focus(); } })] : []));
 }
@@ -427,5 +433,7 @@ kam.o = orta(); suz(); temaKur(); boyutla(); const k0 = (adr.get('k') || '').spl
 kam.z = z0; if (k0.length === 3 && k0.every(Number.isFinite)) { kam.x = k0[0]; kam.y = k0[1]; kam.z = sinirla(k0[2] * z0); }
 $('#kunye').textContent = _('{n} Türkçe kayıt, {a} gerçek atıf bağı. Kaynak: OpenAlex (CC0), {t}', { n: tr.format(N), a: tr.format(O.bilgi.atif), t: new Date(O.bilgi.alindi).toLocaleDateString(dil) });
 addEventListener('resize', boyutla); $('#durum').hidden = true; listele();
-if (adr.get('q')) { $('#sorgu').value = adr.get('q'); await ara(adr.get('q')); } const s0 = adr.get('s') || '', i0 = kimlik.get(s0) ?? (/^k\d+$/.test(s0) && +s0.slice(1) < K ? N + +s0.slice(1) : -1); if (i0 >= 0) sec(i0, true);
+if (adr.get('q')) { $('#sorgu').value = adr.get('q'); await ara(adr.get('q')); } const s0 = adr.get('s') || '', i0 = kimlik.get(s0) ?? (/^k\d+$/.test(s0) && +s0.slice(1) < K ? N + +s0.slice(1) : -1); // 0.4.0 bağlantıları sıra numarası taşır; bu numara yalnızca o günkü veriyle geçerlidir
+const eski = /^\d+$/.test(s0), i1 = eski && N === 115583 && O.bilgi.alindi === '2026-12-26' && +s0 < N + K ? +s0 : i0;
+if (i1 >= 0) sec(i1, true); else if (s0) bildir(_(eski ? 'Bu bağlantı eski bir sürümden; gösterdiği kayıt bulunamıyor. Çalışmayı başlığıyla arayın.' : 'Bağlantıdaki kayıt bu haritada yok.'));
 kok.dataset.hazir = '1';

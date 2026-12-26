@@ -32,9 +32,9 @@ Bilgi Atlası is **experimental / beta** software.
 ## Tested and not tested (26 December 2026)
 | What | Result |
 |---|---|
-| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size |
-| Firefox 162, Windows | **0.4.0** tested, not repeated for 0.5.0: opening, three views, search, card, exports, saving, filters, wheel zoom, themes, both languages, phone size |
-| WebKit 27.2, the engine of Safari, on Windows | same steps passed with 0.4.0, not repeated for 0.5.0 |
+| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 only search, DOI lookup and links were tested again, on desktop |
+| Firefox 162, Windows | **0.4.0** tested, not repeated since: opening, three views, search, card, exports, saving, filters, wheel zoom, themes, both languages, phone size |
+| WebKit 27.2, the engine of Safari, on Windows | same steps passed with 0.4.0, not repeated since |
 | **Safari itself on macOS or iOS** | **not tested**; needs an Apple device. Trackpad pinch and touch may behave differently |
 | **A real phone** | **not tested**; only a phone-sized window |
 | Zotero 11, RIS (0.4.0 export; the format has not changed) | 500 of 500 records imported with the right type, title and date |

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 beta (2026-12-26)
+- Search: an author name and a topic can be typed together. Before, every word had to be in the title or every word in the author field.
+- Search: a DOI or an OpenAlex ID, also as a link, opens the exact record. Needs the new file `doi.bin`: run `2-hesapla.py metin`.
+- Old 0.4.0 record links open the right record while the map still uses the data of 26 December 2026; later they show a notice. Links to a record that is not on the map also show a notice.
+- Test: the page and `test/arama.mjs` now use the same ranking code. The test used to ignore ties; on 250 queries per type this did not change the results. Author queries were added, and the seed can be chosen.
+- **Correction:** the 73% published with 0.5.0 for mixed queries was measured on queries also used for tuning. Repeated with the public test, it is about 67 to 69%.
+
 ## 0.5.0 beta (2026-12-26)
 - Better spelling: in all-caps names and titles, the letter I is read as ı or i from how the same word is usually written.
 - Institution names: foreign universities keep their own name ("Üniversitesi of Oxford" is gone), and double spellings of Turkish ones are merged.

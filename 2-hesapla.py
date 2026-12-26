@@ -148,7 +148,12 @@ kur = [k for k, _ in collections.Counter(k for r in kayit for k in r["ks"][:6]).
 J = lambda ad, v: (CIKTI / ad).write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 def bin_yaz(ad, *d): (CIKTI / ad).write_bytes(b"".join(x.tobytes() for x in d))
 def kisalt(s, m=280): return s if len(s) <= m else s[:m].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+def doi_ozet(d):   # web/arama.js içindeki doiOzet ile aynı (FNV-1a)
+    h = 0x811c9dc5
+    for b in d.lower().encode(): h = (h ^ b) * 0x01000193 & 0xffffffff
+    return h
 def metin_yaz():
+    bin_yaz("doi.bin", np.array([doi_ozet(r["doi"]) if r["doi"] else 0 for r in kayit], "<u4"))   # DOI ile arama; tam DOI ayrinti dosyasından doğrulanır
     bin_yaz("kimlik.bin", np.array([int(r["id"][1:]) for r in kayit], "<f8"))   # OpenAlex W numarası: kaydedilenler ve bağlantılar veri yenilenince de bozulmaz
     J("baslik.json", dict(b=[r["b"] for r in kayit], y=["; ".join(r["y"][:3]) + (" ve diğerleri" if len(r["y"]) > 3 else "") for r in kayit], k=[[ki[k] for k in r["ks"][:6]] for r in kayit]))
     # yazar tablosu: OpenAlex yazar kimliğiyle; kimliği olmayan yazar eşleştirilmez
