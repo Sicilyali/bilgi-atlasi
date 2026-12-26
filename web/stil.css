@@ -1,3 +1,4 @@
+/* SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net> */
 /* SPDX-License-Identifier: AGPL-3.0-only */
 :root{--zemin:#031022;--yuz:#08152aee;--yuz2:#10233f;--ust:#1a3557;--cizgi:#2b4262;--yazi:#eef4fc;--soluk:#a3b4cc;--vurgu:#8cc4ff;--dolu:#3d6fa8;--dolu-yazi:#fff;--p:372px;color-scheme:dark;font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
 [data-tema=acik]{--zemin:#f1f5fa;--yuz:#fffffff2;--yuz2:#e9eff7;--ust:#dbe7f5;--cizgi:#c9d5e4;--yazi:#13233a;--soluk:#50627a;--vurgu:#1f5fa8;--dolu:#2f669f;color-scheme:light}
@@ -73,11 +74,12 @@ body:has(#kart:not([hidden])) #alanlar{visibility:hidden}
 .cift canvas{position:absolute;inset:0 8px 8px;width:calc(100% - 16px);height:24px}
 .cift input{position:absolute;left:0;right:0;bottom:0;width:100%;height:18px;margin:0;background:none;appearance:none;pointer-events:none}
 .cift input::-webkit-slider-runnable-track{height:2px;background:var(--cizgi)}
+.cift input::-moz-range-track{height:2px;background:var(--cizgi)}
 .cift input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--vurgu);border:2px solid var(--zemin);pointer-events:auto;cursor:ew-resize}
 .cift input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--vurgu);border:2px solid var(--zemin);pointer-events:auto}
 #yakinlik{position:fixed;right:14px;bottom:18px;display:flex;gap:8px}
 #yakinlik button{background:var(--yuz);border-color:var(--cizgi);width:44px;height:44px;padding:0;font-size:22px;line-height:1;display:grid;place-items:center}#yakinlik button:hover{background:var(--ust)}
-#durum{position:fixed;left:50%;top:45%;transform:translateX(-50%);background:var(--yuz);padding:8px 14px;border-radius:8px;margin:0;text-align:center;max-width:80vw;z-index:6}
+#durum{position:fixed;pointer-events:none;left:50%;top:45%;transform:translateX(-50%);background:var(--yuz);padding:8px 14px;border-radius:8px;margin:0;text-align:center;max-width:80vw;z-index:6}
 #ipucu{position:fixed;pointer-events:none;background:var(--yuz);border:1px solid var(--vurgu);border-radius:9px;padding:8px 12px;max-width:300px;font-size:14px;z-index:5}
 #ipucu small{color:var(--soluk);display:block}
 .cubuk{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:2px 8px;padding:4px 2px;font-size:13px}

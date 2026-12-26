@@ -1,6 +1,7 @@
 # Raw downloads and generated map data: rebuild with the two scripts
 veri/
 web/veri/
+yayin/
 __pycache__/
 .venv/
 # Secrets never enter the repository

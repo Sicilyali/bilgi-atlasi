@@ -24,10 +24,10 @@ Words are folded to ASCII and cut to six letters (a common shortcut for Turkish 
 ## Clusters and layout
 Spherical k-means gives 800 topics, then 28 regions over the topic centres. Topic names are the most distinctive title words. Region names are written by hand. Topics are placed by how strongly their records link to each other (a UMAP-like optimisation), pushed apart as discs, and records are arranged around their topic. Distance inside a topic is only a rough guide.
 
-Topics are then moved to eight islands, one per field (`adalar.py`). The field comes from the OpenAlex topic of the records. Topics keep their relative position inside an island. **Distance between islands has no meaning**; it only keeps the map readable. The curves between islands are the 420 strongest topic pairs from different fields, counted by similarity links between their records.
+Topics are then moved to eight islands, one per field (`adalar.py`). The field comes from the OpenAlex topic of the records. Topics keep their relative position inside an island. **Distance between islands has no meaning**; it only keeps the map readable. The curves between islands are the 420 strongest topic pairs from different fields, counted by similarity links between their records. The whole layout is mirrored, if needed, so that no island sits under the legend; mirroring does not change distances.
 
 ## Authors and institutions
-Authors are matched by OpenAlex author ID, which can merge or split people. Records downloaded before 26 December 2026 may lack IDs and references; the interface says so. For theses, an advisor listed as an author is removed when marked as such, otherwise not.
+Authors are matched by OpenAlex author ID, which can merge or split people. All records in the current build were downloaded on 26 December 2026 with IDs and reference fields. For theses, an advisor listed as an author is removed when marked as such, otherwise not.
 
 ## Checks still missing
 See also [known limitations](LIMITATIONS.md).

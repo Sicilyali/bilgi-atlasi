@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 # SPDX-License-Identifier: AGPL-3.0-only
 """Konuları sekiz bilim alanının adalarına yerleştirir (web/veri/ içindeki dugum.bin ve ozet.json).
 
@@ -50,6 +51,9 @@ for a in range(A):
 c = np.bincount((np.repeat(etk, 8) * K + etk[kom.ravel()]), minlength=K * K).reshape(K, K); c = c + c.T; c[g[:, None] == g[None]] = 0
 u, v = np.unravel_index(np.argsort(-np.triu(c), axis=None)[:420], c.shape); O["yay"] = [[int(a), int(b), int(c[a, b])] for a, b in zip(u, v) if c[a, b] > 1]
 for k, r in zip(O["konu"], R2): k["r"] = round(float(r), 5)
+# aynalama uzaklıkları değiştirmez: ekranın sağ üstündeki renk kutusunun altında en az kayıt kalan yön seçilir
+def ortulen(y): Q = P[:N] * y; e = np.abs(Q).max(0); return int(((Q[:, 0] > .52 * e[0]) & (Q[:, 1] < -.36 * e[1])).sum())
+yon = min(((a, b) for a in (1, -1) for b in (1, -1)), key=ortulen); P *= yon
 ham[:T * 8] = P.astype("<f4").tobytes()
 (VERI / "dugum.bin").write_bytes(ham); (VERI / "ozet.json").write_text(json.dumps(O, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("adalar bitti; genişlik, yükseklik", np.round(np.ptp(X, 0), 2), "yay", len(O["yay"]))

@@ -1,6 +1,11 @@
+// SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Arayüz metinleri: anahtar Türkçesi, değer İngilizcesi. Eksik metin Türkçe görünür.
 export const EN = {
+  'Yükleniyor': 'Loading', 'Ayrıntılar yüklenemedi.': 'Could not load the details.', 'OpenAlex kaydını aç': 'Open OpenAlex record',
+  'Özeti burada yayımlamıyoruz. Özet ve tam metin için kaynağa gidin.': 'We do not publish the abstract here. Open the source for the abstract and full text.',
+  'Özetler yalnızca hesapta kullanıldı, bu sürümde yayımlanmaz. Her kayıt kaynağına bağlanır.': 'Abstracts were used only in the computation and are not published in this version. Every record links to its source.',
+  'Hazırlayan: Yunus Yıldırım, yunusyildirim.net. Kod AGPL-3.0, belgeler CC BY 4.0.': 'Made by Yunus Yıldırım, yunusyildirim.net. Code AGPL-3.0, documentation CC BY 4.0.',
   'Bilgi Atlası': 'Bilgi Atlası', 'Türkçe akademik çalışmaların bağlantı ağı': 'A connection map of Turkish research', 'Tez, makale, konu veya yazar ara': 'Search title, topic or author',
   'Mühendislik': 'Engineering', 'Sosyal bilimler': 'Social sciences', 'Eğitim': 'Education', 'Sağlık': 'Health', 'Fen bilimleri': 'Natural sciences', 'Beşerî bilimler': 'Humanities', 'Tarım ve çevre': 'Agriculture and environment', 'Sanat ve tasarım': 'Art and design',
   'Çalışmaların Benzerlik Ağı': 'Similarity network', 'Çalışmaların Atıf Ağı': 'Citation network', 'Türkçe tez ve makalelerin konu temelli bağlantı haritası': 'Turkish theses and articles, linked by topic', 'Kaynakçalardan alınan gerçek atıflar': 'Real citations taken from reference lists',
@@ -19,7 +24,7 @@ export const EN = {
   'Bu bölgede kayıt yok. Uzaklaşın veya süzgeçleri açın.': 'No records here. Zoom out or loosen the filters.', 'Daha fazla göster': 'Show more', 'Sayılacak kayıt yok.': 'Nothing to count.',
   'ortanca yıl': 'median year', 'tez': 'theses', 'açık erişim': 'open access', 'Alanlar': 'Fields', 'Kurumlar': 'Institutions', 'Yıllar': 'Years', 'Konular': 'Topics',
   'Kapat': 'Close', 'Konu, {a}': 'Topic, {a}', '{n} kayıt, {t} tez, ortanca yıl {y}': '{n} records, {t} theses, median year {y}', 'Öne çıkanlar': 'Most cited', 'Komşu konular': 'Neighbouring topics',
-  'Kaydet': 'Save', 'Kaydedildi': 'Saved', 'Tarayıcı kaydetmeye izin vermiyor.': 'The browser does not allow saving.', 'Özet yükleniyor': 'Loading abstract', 'Özet yüklenemedi.': 'The abstract could not be loaded.', 'Kaynağa git': 'Open source', 'Künyeyi kopyala': 'Copy citation', 'Kopyalandı': 'Copied', 'Kopyalanamadı': 'Could not copy',
+  'Kaydet': 'Save', 'Kaydedildi': 'Saved', 'Tarayıcı kaydetmeye izin vermiyor.': 'The browser does not allow saving.', 'Kaynağa git': 'Open source', 'Künyeyi kopyala': 'Copy citation', 'Kopyalandı': 'Copied', 'Kopyalanamadı': 'Could not copy',
   'Kaynakçasında olanlar': 'In its reference list', 'Buna atıf yapanlar': 'Cited by', 'Benzer çalışmalar': 'Similar works', 'Metin benzerliğiyle hesaplandı, atıf ilişkisi değildir.': 'Computed from text similarity; these are not citations.',
   'Yayının kaynakçasından alınan gerçek atıf. Haritadakiler: {h}, toplam kaynak: {n}.': 'Real citations from the reference list. On this map: {h}, total references: {n}.', 'Bu kaydın kaynakça bilgisi henüz indirilmedi.': 'References for this record have not been downloaded yet.', 'OpenAlex bu yayın için kaynakça bilgisi vermiyor.': 'OpenAlex has no reference list for this record.',
   'Konusu': 'Topic', 'Anahtar sözcükler (OpenAlex)': 'Keywords (OpenAlex)', 'Geri çekilmiş yayın': 'Retracted publication', 'Yazar': 'Author', 'Haritada {n} çalışma, {o} ortak yazar': '{n} works on the map, {o} co-authors', 'Birlikte yazdıkları': 'Co-authors', 'Çalışmaları': 'Works', 'Ortak yazar bulunmadı.': 'No co-authors found.', '{n} ortak çalışma': '{n} joint works',

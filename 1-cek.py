@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 # SPDX-License-Identifier: AGPL-3.0-only
 """OpenAlex'ten (CC0) Türkçe tez ve makale örneği indirir → veri/kayit-*.json.gz
 

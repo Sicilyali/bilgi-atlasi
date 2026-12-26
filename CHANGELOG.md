@@ -2,6 +2,9 @@
 
 ## 0.4.0 (unreleased)
 - Licenses: AGPL-3.0 for code, CC BY 4.0 for documentation; third-party material listed separately.
+- All records now have downloaded reference fields: 47,842 citation links, up from 43,822.
+- Public web build without abstracts (`4-web-surumu.py`), author details and `CITATION.cff`.
+- Layout is mirrored so that the legend covers no island; the download message no longer blocks the mouse wheel.
 - Known limitations, release notes, `requirements.txt`, source link in the page.
 - Fixed: a first download with no allowance left stopped with an error trace; now it says what to do.
 - Fixed: wrong ı/i in topic names that usually appear in capitals, such as COVID.

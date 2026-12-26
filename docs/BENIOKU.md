@@ -22,9 +22,10 @@ Hesaptan sonra `ADSIZ` yazan bölgelerin adını `ana-adlar.json` dosyasına ekl
 - Bilgiler OpenAlex'ten gelir, yanlış veya eksik olabilir. Aynı adlı yazarlar karışabilir.
 - Kaynakça listeleri çoğu zaman eksiktir. Atıf bağı görünmemesi, atıf olmadığı anlamına gelmez.
 - Benzerlik ortak sözcüklerden hesaplanır; nitelik, etki veya intihal ölçüsü değildir.
+- Test edilmeyenler: gerçek Safari, gerçek telefon, Obsidian uygulaması. Firefox, WebKit (Safari'nin motoru) ve Zotero 11 denendi.
 - Adalar arasındaki uzaklığın anlamı yoktur, okunaklılık içindir.
 
 Tam liste İngilizcedir: [LIMITATIONS.md](LIMITATIONS.md).
 
-## Lisans ve iletişim
-Kod AGPL-3.0, belgeler CC BY 4.0. Veri ve görsellerin koşulları [THIRD_PARTY.md](../THIRD_PARTY.md) dosyasındadır. İletişim: yunus@yunusyildirim.net · [yunusyildirim.net](https://yunusyildirim.net)
+## Hazırlayan, lisans ve iletişim
+Telif hakkı (c) 2026 Yunus Yıldırım. Kod AGPL-3.0, belgeler CC BY 4.0. Akademik atıf için: [CITATION.cff](../CITATION.cff). Veri ve görsellerin koşulları [THIRD_PARTY.md](../THIRD_PARTY.md) dosyasındadır. İletişim: yunus@yunusyildirim.net · [yunusyildirim.net](https://yunusyildirim.net)

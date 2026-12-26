@@ -1,6 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırma haritası: bağımlılıksız WebGL2 zihin haritası
-import { EN } from './dil.js?v=25';
+import { EN } from './dil.js?v=27';
 const $ = s => document.querySelector(s), kok = document.documentElement;
 const KOYU = ['#4de0f5', '#f7cf74', '#58e294', '#ee79c4', '#9d7dfa', '#f68c85', '#b4ea66', '#6b9ff6'];
 const ACIK = ['#0a7f95', '#946200', '#11804a', '#b02a80', '#6b45d0', '#bd3f35', '#4f7d0a', '#2b61c4'];
@@ -292,9 +293,9 @@ async function kartYenile() {
     const kay = kaynakca.get(i) || [], alan = atifAlan.get(i) || [], yazar = y => { const k = ym?.kayit[i].find(q => ym.yazar[q][0] === y); return el('button', { type: 'button', className: 'yazar', textContent: y, onclick: () => k != null ? yazarAc(k) : ($('#sorgu').value = y, ara(y)) }); };
     k.replaceChildren(...[ustBolum(GRUP[i], altyazi(i)), el('h2', { textContent: B.b[i] }), BAYRAK[i] & 4 ? el('p', { className: 'uyari', textContent: _('Geri çekilmiş yayın') }) : null,
       a ? a.y.length ? el('p', {}, ...a.y.flatMap((y, q) => [q ? ', ' : '', yazar(y)])) : null : el('p', { textContent: B.y[i] }),
-      a?.d ? el('p', { className: 'soluk', textContent: a.d }) : null, el('p', { className: 'soluk', id: 'ozetp', textContent: a ? a.o : _('Özet yükleniyor') }),
+      a?.d ? el('p', { className: 'soluk', textContent: a.d }) : null, el('p', { className: 'soluk', id: 'ozetp', textContent: a ? O.bilgi.ozetsiz ? _('Özeti burada yayımlamıyoruz. Özet ve tam metin için kaynağa gidin.') : a.o : _('Yükleniyor') }),
       a?.doi ? el('p', { className: 'not' }, 'DOI: ', el('a', { href: 'https://doi.org/' + encodeURI(a.doi), target: '_blank', rel: 'noopener noreferrer', textContent: a.doi })) : null,
-      el('div', { className: 'is' }, a && /^https?:\/\//.test(a.u) ? el('a', { href: a.u, target: '_blank', rel: 'noopener noreferrer', textContent: _('Kaynağa git') }) : null, kaydet,
+      el('div', { className: 'is' }, a && /^https?:\/\//.test(a.u) ? el('a', { href: a.u, target: '_blank', rel: 'noopener noreferrer', textContent: _(/^https:\/\/openalex\.org\//.test(a.u) ? 'OpenAlex kaydını aç' : 'Kaynağa git') }) : null, kaydet,
         a ? el('button', { type: 'button', textContent: _('Künyeyi kopyala'), onclick: async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(kunye(i, a)); b.textContent = _('Kopyalandı'); } catch { b.textContent = _('Kopyalanamadı'); } } }) : null, a ? aktarSec(() => [i]) : null),
       ...(kay.length || alan.length || a ? [
         ...liste(_('Kaynakçasında olanlar'), a && (a.n == null ? _('Bu kaydın kaynakça bilgisi henüz indirilmedi.') : a.n ? _('Yayının kaynakçasından alınan gerçek atıf. Haritadakiler: {h}, toplam kaynak: {n}.', { h: kay.length, n: a.n }) : _('OpenAlex bu yayın için kaynakça bilgisi vermiyor.')), kay),
@@ -303,7 +304,7 @@ async function kartYenile() {
       a?.a.length ? el('h3', { textContent: _('Anahtar sözcükler (OpenAlex)') }) : null, a?.a.length ? el('p', { className: 'soluk', textContent: a.a.join(', ') }) : null,
       el('h3', { textContent: _('Konusu') }), el('button', { type: 'button', className: 'oge', r: RENK[O.konu[KONU[i]].g], onclick: () => sec(N + KONU[i], true) }, el('i'), el('span', { textContent: konuAd(KONU[i]) }))].flat().filter(Boolean));
   };
-  govde(null); try { const a = await ayrintiAl(i); if (s.sec !== i) return; govde(a); const ym = await yazarlar().catch(() => null); if (s.sec === i && ym) { const u = k.scrollTop; govde(a, ym); k.scrollTop = u; } } catch (h) { const o = $('#ozetp'); if (s.sec === i && o) o.textContent = _('Özet yüklenemedi.'); console.error(h); }
+  govde(null); try { const a = await ayrintiAl(i); if (s.sec !== i) return; govde(a); const ym = await yazarlar().catch(() => null); if (s.sec === i && ym) { const u = k.scrollTop; govde(a, ym); k.scrollTop = u; } } catch (h) { const o = $('#ozetp'); if (s.sec === i && o) o.textContent = _('Ayrıntılar yüklenemedi.'); console.error(h); }
 }
 
 // ---------- yazar iş birliği ----------
@@ -397,7 +398,7 @@ document.querySelectorAll('[data-bag]').forEach(b => b.onclick = () => { s.bag =
 $('#kurum').append(...O.kurum.map((k, i) => [k, i]).sort((a, b) => a[0].localeCompare(b[0], 'tr')).map(([k, i]) => el('option', { value: i, textContent: k }))); $('#kurum').onchange = e => { s.kurum = +e.target.value; suz(); };
 aktarKur($('#aktar'), kapsam); $('#dil').textContent = dil === 'en' ? 'Türkçe' : 'English'; $('#dil').onclick = () => { try { localStorage.setItem('harita-dil', dil === 'en' ? 'tr' : 'en'); } catch { } location.reload(); };
 $('#yontem').onclick = () => { const b = O.bilgi, f = n => tr.format(n || 0), k = $('#kart'); s.sec = -1; s.yazar = -1; boya(); k.hidden = false; k.scrollTop = 0;
-  k.replaceChildren(ustBolum(0, _('Yöntem ve kaynaklar')), ...['Kayıtlar OpenAlex veri tabanından alındı (CC0 lisansı). Türkçe olarak işaretlenmiş, özeti bulunan tez ve makalelerden yıllara göre örneklendi; Türkiye’deki bütün yayınları kapsamaz.', 'İndirilen {i} kayıttan {y} yinelenen, {e} eksik ve {en} tümüyle İngilizce kayıt ayıklandı.', 'Benzerlik: başlık ve özetteki sözcüklerden hesaplanır (TF-IDF ve LSA). İki çalışmanın benzer görünmesi birinin ötekine atıf yaptığı anlamına gelmez.', 'Atıf: yayının OpenAlex’teki kaynakça listesidir. Yalnızca iki ucu da haritada olan atıflar çizilir. {k} kayıtta kaynakça alanı indirildi.', 'Konular: benzer kayıtlar otomatik kümelenir (k-ortalama), konu adları başlıklarda en ayırt edici sözcüklerdir. Büyük bölgelerin adlarını biz verdik.', 'Harita: sekiz alan ayrı adalara yerleştirildi. Adaların büyüklüğü kayıt sayısını gösterir; aralarındaki uzaklık okunaklılık içindir. Uzaktan her konunun en çok atıf alan kayıtları görünür, yakınlaştıkça hepsi gelir.', 'Yalnızca kısa bir özet parçası gösterilir; tam metin kaynağındadır.'].map(m => el('p', { textContent: _(m, { i: f(b.indirilen), y: f(b.yinelenen), e: f(b.eksik), en: f(b.ingilizce), k: f(b.kaynakcali) }) }))); if (mobil()) panelAc(false); };
+  k.replaceChildren(ustBolum(0, _('Yöntem ve kaynaklar')), ...['Kayıtlar OpenAlex veri tabanından alındı (CC0 lisansı). Türkçe olarak işaretlenmiş, özeti bulunan tez ve makalelerden yıllara göre örneklendi; Türkiye’deki bütün yayınları kapsamaz.', 'İndirilen {i} kayıttan {y} yinelenen, {e} eksik ve {en} tümüyle İngilizce kayıt ayıklandı.', 'Benzerlik: başlık ve özetteki sözcüklerden hesaplanır (TF-IDF ve LSA). İki çalışmanın benzer görünmesi birinin ötekine atıf yaptığı anlamına gelmez.', 'Atıf: yayının OpenAlex’teki kaynakça listesidir. Yalnızca iki ucu da haritada olan atıflar çizilir. {k} kayıtta kaynakça alanı indirildi.', 'Konular: benzer kayıtlar otomatik kümelenir (k-ortalama), konu adları başlıklarda en ayırt edici sözcüklerdir. Büyük bölgelerin adlarını biz verdik.', 'Harita: sekiz alan ayrı adalara yerleştirildi. Adaların büyüklüğü kayıt sayısını gösterir; aralarındaki uzaklık okunaklılık içindir. Uzaktan her konunun en çok atıf alan kayıtları görünür, yakınlaştıkça hepsi gelir.', O.bilgi.ozetsiz ? 'Özetler yalnızca hesapta kullanıldı, bu sürümde yayımlanmaz. Her kayıt kaynağına bağlanır.' : 'Yalnızca kısa bir özet parçası gösterilir; tam metin kaynağındadır.', 'Hazırlayan: Yunus Yıldırım, yunusyildirim.net. Kod AGPL-3.0, belgeler CC BY 4.0.'].map(m => el('p', { textContent: _(m, { i: f(b.indirilen), y: f(b.yinelenen), e: f(b.eksik), en: f(b.ingilizce), k: f(b.kaynakcali) }) }))); if (mobil()) panelAc(false); };
 
 // ---------- yıllar ----------
 const y1 = $('#yil1'), y2 = $('#yil2'), HIST = new Float32Array(YMAX - YMIN + 1); for (let i = 0; i < N; i++) HIST[Math.max(0, YIL[i] - YMIN)]++; HIST[0] = HIST[1];

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use Bilgi Atlası, please cite it as below."
+type: software
+title: "Bilgi Atlası"
+abstract: "An interactive map of Turkish-language theses and articles, built from open OpenAlex metadata. Text similarity and real citations are shown as separate kinds of link."
+authors:
+  - family-names: "Yıldırım"
+    given-names: "Yunus"
+    email: "yunus@yunusyildirim.net"
+    website: "https://yunusyildirim.net"
+version: "0.4.0"
+license: AGPL-3.0-only
+url: "https://yunusyildirim.net"
+repository-code: "https://github.com/Sicilyali/bilgi-atlasi"
+keywords:
+  - bibliometrics
+  - citation network
+  - knowledge graph
+  - OpenAlex
+  - Turkish
+references:
+  - type: article
+    title: "OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts"
+    authors:
+      - family-names: "Priem"
+        given-names: "Jason"
+      - family-names: "Piwowar"
+        given-names: "Heather"
+      - family-names: "Orr"
+        given-names: "Richard"
+    year: 2022
+    doi: "10.48550/arXiv.2205.01833"

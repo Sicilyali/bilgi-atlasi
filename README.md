@@ -27,7 +27,7 @@ Search a topic, see where it sits, and follow **real citations** and **text simi
 
 ## Quick start
 
-Needs Python 3.11+ and a browser with WebGL 2. The repository holds no data; the first two commands build it.
+Needs Python 3.11+ and a browser with WebGL 2 (tested in Chromium, Firefox 162 and WebKit 27.2). The repository holds no data; the first two commands build it.
 
 ```
 python -m venv .venv
@@ -45,6 +45,7 @@ On Windows you can double-click `Haritayi-Ac.cmd` instead of the last command. D
 - [Methods](docs/METHODS.md): sampling, deduplication, clustering, limits
 - [Known limitations](docs/LIMITATIONS.md): read this before drawing conclusions from the map
 - [Licensing](docs/LICENSING.md) · [Third-party material](THIRD_PARTY.md)
+- [Public web build](docs/HOSTING.md): static files without abstracts
 - [Release notes 0.4.0](docs/RELEASE-0.4.0.md)
 - [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
@@ -56,14 +57,40 @@ Metadata comes from [OpenAlex](https://openalex.org) (CC0). Full texts are never
 |---|---|
 | Records on the map | 115,583 (59,335 theses, 56,248 articles) |
 | Downloaded before cleaning | 120,013 |
-| Real citation links | 43,822 |
-| Records with a downloaded reference field | 92,211 |
+| Real citation links between them | 47,842 |
+| Records with a reference list in OpenAlex | 79,700 |
 | Data date | 26 December 2026 |
 
 ## License
 
-Code: [AGPL-3.0](LICENSE). Documentation: [CC BY 4.0](LICENSE-docs). Data and images have their own terms: [THIRD_PARTY.md](THIRD_PARTY.md).
+Copyright (c) 2026 Yunus Yıldırım
 
-## Contact
+| Part | License |
+|---|---|
+| Code | [AGPL-3.0](LICENSE) |
+| Documentation and screenshots | [CC BY 4.0](LICENSE-docs) |
+| Data, abstracts and the background image | not covered by the two above; see [THIRD_PARTY.md](THIRD_PARTY.md) |
 
-[yunusyildirim.net](https://yunusyildirim.net) · yunus@yunusyildirim.net
+## Author
+
+Yunus Yıldırım
+
+- Website: https://yunusyildirim.net
+- Contact: yunus@yunusyildirim.net
+- GitHub: https://github.com/Sicilyali
+
+## Citation
+
+Yıldırım, Yunus (2026). *Bilgi Atlası* (version 0.4.0) [Computer software]. https://github.com/Sicilyali/bilgi-atlasi
+
+```bibtex
+@software{yildirim2026bilgiatlasi,
+  author  = {Yıldırım, Yunus},
+  title   = {{Bilgi Atlası}},
+  year    = {2026},
+  version = {0.4.0},
+  url     = {https://github.com/Sicilyali/bilgi-atlasi}
+}
+```
+
+The same record is in [CITATION.cff](CITATION.cff). Please also cite OpenAlex when you use the data: Priem, J., Piwowar, H., & Orr, R. (2022), [arXiv:2205.01833](https://doi.org/10.48550/arXiv.2205.01833).

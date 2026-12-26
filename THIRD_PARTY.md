@@ -11,7 +11,7 @@ Nothing in this file is covered by the project's own AGPL-3.0 or CC BY 4.0 licen
 | Full texts | belong to their owners | **no** | never downloaded |
 | DergiPark, YÖK Tez | no permission found for bulk harvesting | **no** | outgoing links only |
 
-If you host the generated `web/veri/` folder, you also publish the abstract excerpts. Check that this is acceptable where you are, and remove an excerpt when a rights holder asks.
+The public web build (`4-web-surumu.py`, output `yayin/`) contains **no abstracts**; every record links to its source instead. Do not host the local `web/` folder: its data includes the excerpts.
 
 ## Images
 | File | Origin | Terms |

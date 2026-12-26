@@ -22,13 +22,13 @@ The page has no dependencies and calls no third-party service. Text is inserted 
 ## Measurements (26 December 2026)
 115,583 records on an i5-12450H laptop with 16 GB RAM. One run each unless stated, local disk.
 
-Clean install check: an empty folder, a new virtual environment and the same raw downloads gave the same 115,583 records, 43,822 citations and topic sizes; the title, citation and author files were byte-identical.
+Clean install check: an empty folder, a new virtual environment and the same raw downloads gave the same records, citations and topic sizes as the main copy (made before the last data update); the title, citation and author files were byte-identical.
 
 | What | Result |
 |---|---|
-| Computation | 17 min 18 s in the first run, 10 min 34 s in a clean install |
-| Peak memory of the computation | 4.9 GB |
-| Disk | raw 277 MB, map 110 MB |
+| Computation | 11 min 18 s for the current data; 10 min 34 s and 17 min 18 s in earlier runs |
+| Peak memory of the computation | 4.4 GB for the current data, 4.9 GB earlier |
+| Disk | local map 114 MB, public build without abstracts 83 MB |
 | Data loaded at start | 21.4 MB; about 9.5 MB if compressed |
 | Extra for the first search | 15.1 MB |
 | Start-up data load | about 0.5 s, from this computer |
@@ -66,7 +66,7 @@ Titles and coordinates load at once, so the first load grows with the record cou
 WebGL stays: 115k points already work, and tiles remove the size limit.
 
 ## Server option (postponed: not built, not purchased)
-The current build is static (110 MB, largest file about 15 MB) and can be hosted as plain files. A server is needed only for millions of records.
+The public build is static (83 MB, largest file about 15 MB) and can be hosted as plain files. A server is needed only for millions of records.
 
 Docker Compose on one VDS: `web` (static files and TLS), `api` (FastAPI, read-only database user), `db` (PostgreSQL + pgvector, not reachable from outside). Heavy computation stays on the home computer; only results are uploaded.
 

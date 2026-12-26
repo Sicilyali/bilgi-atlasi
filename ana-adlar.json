@@ -1,30 +1,210 @@
 {
- "kentsel felsefe kent yönetim": ["Kent, Felsefe ve Yönetim", "Cities, Philosophy and Governance"],
- "ekonomik büyüme ülkeler vergi": ["Büyüme ve Kamu Maliyesi", "Growth and Public Finance"],
- "verim kalite yetiştirme koşulları": ["Tarım ve Hayvancılık", "Agriculture and Livestock"],
- "finansal ekonomik piyasa bankacılık": ["Finans ve Bankacılık", "Finance and Banking"],
- "hastalığı tedavi klinik cerrahi": ["Klinik Tıp", "Clinical Medicine"],
- "tasarım sistem algoritma tabanlı": ["Mühendislik ve Bilişim", "Engineering and Computing"],
- "sağlık sağlığı egzersiz hastalığı": ["Halk Sağlığı ve Spor", "Public Health and Sport"],
- "kadın cinsiyet kadınlar toplum": ["Kadın ve Toplumsal Cinsiyet", "Women and Gender"],
- "tefsir hadis islam rivayet": ["İlahiyat", "Islamic Studies"],
- "müzik müziği piyano eğitim": ["Müzik", "Music"],
- "deneysel kanser hücreli hücre": ["Hücre ve Deneysel Tıp", "Cell Biology and Experimental Medicine"],
- "medya sosyal gazete iletişim": ["Medya ve İletişim", "Media and Communication"],
- "hemşirelik bakım hastalığı düzeyleri": ["Hemşirelik ve Bakım", "Nursing and Care"],
- "öğretmen adaylarının matematik sınıf": ["Öğretmen Yetiştirme", "Teacher Training"],
- "sinema sanat sanatı tasarım": ["Sanat, Sinema ve Tasarım", "Art, Cinema and Design"],
- "öğretmen eğitim öğretim okul": ["Eğitim ve Okul", "Education and Schools"],
- "işletme yönetim örgütsel sektörü": ["İşletme ve Yönetim", "Business and Management"],
- "turizm tüketim pazarlama satın": ["Turizm ve Pazarlama", "Tourism and Marketing"],
- "hukuku sözleşme ceza hakları": ["Hukuk", "Law"],
- "sakarya sistem eğitim öğrenci": ["Karma Konular", "Mixed Topics"],
- "sosyal osmanlı yüzyıl toplum": ["Toplum ve Sosyal Tarih", "Society and Social History"],
- "bakteri direnç antibiyotik izole": ["Mikrobiyoloji", "Microbiology"],
- "edebiyat romanı şiirleri divanı": ["Edebiyat", "Literature"],
- "öğrenci sınıf başarı beceri": ["Öğrenme ve Başarı", "Learning and Achievement"],
- "çocukluk öğrenci psikolojik düzeyleri": ["Psikoloji", "Psychology"],
- "osmanlı politik devlet cumhuriyet": ["Siyaset ve Yakın Tarih", "Politics and Modern History"],
- "sentezi elektrik karakterizasyonu üretim": ["Kimya, Malzeme ve Enerji", "Chemistry, Materials and Energy"],
- "türkçe kültür anadolu tarihi": ["Dil, Kültür ve Arkeoloji", "Language, Culture and Archaeology"]
+ "kentsel felsefe kent yönetim": [
+  "Kent, Felsefe ve Yönetim",
+  "Cities, Philosophy and Governance"
+ ],
+ "ekonomik büyüme ülkeler vergi": [
+  "Büyüme ve Kamu Maliyesi",
+  "Growth and Public Finance"
+ ],
+ "verim kalite yetiştirme koşulları": [
+  "Tarım ve Hayvancılık",
+  "Agriculture and Livestock"
+ ],
+ "finansal ekonomik piyasa bankacılık": [
+  "Finans ve Bankacılık",
+  "Finance and Banking"
+ ],
+ "hastalığı tedavi klinik cerrahi": [
+  "Klinik Tıp",
+  "Clinical Medicine"
+ ],
+ "tasarım sistem algoritma tabanlı": [
+  "Mühendislik ve Bilişim",
+  "Engineering and Computing"
+ ],
+ "sağlık sağlığı egzersiz hastalığı": [
+  "Halk Sağlığı ve Spor",
+  "Public Health and Sport"
+ ],
+ "kadın cinsiyet kadınlar toplum": [
+  "Kadın ve Toplumsal Cinsiyet",
+  "Women and Gender"
+ ],
+ "tefsir hadis islam rivayet": [
+  "İlahiyat",
+  "Islamic Studies"
+ ],
+ "müzik müziği piyano eğitim": [
+  "Müzik",
+  "Music"
+ ],
+ "deneysel kanser hücreli hücre": [
+  "Hücre ve Deneysel Tıp",
+  "Cell Biology and Experimental Medicine"
+ ],
+ "medya sosyal gazete iletişim": [
+  "Medya ve İletişim",
+  "Media and Communication"
+ ],
+ "hemşirelik bakım hastalığı düzeyleri": [
+  "Hemşirelik ve Bakım",
+  "Nursing and Care"
+ ],
+ "öğretmen adaylarının matematik sınıf": [
+  "Öğretmen Yetiştirme",
+  "Teacher Training"
+ ],
+ "sinema sanat sanatı tasarım": [
+  "Sanat, Sinema ve Tasarım",
+  "Art, Cinema and Design"
+ ],
+ "öğretmen eğitim öğretim okul": [
+  "Eğitim ve Okul",
+  "Education and Schools"
+ ],
+ "işletme yönetim örgütsel sektörü": [
+  "İşletme ve Yönetim",
+  "Business and Management"
+ ],
+ "turizm tüketim pazarlama satın": [
+  "Turizm ve Pazarlama",
+  "Tourism and Marketing"
+ ],
+ "hukuku sözleşme ceza hakları": [
+  "Hukuk",
+  "Law"
+ ],
+ "sakarya sistem eğitim öğrenci": [
+  "Karma Konular",
+  "Mixed Topics"
+ ],
+ "sosyal osmanlı yüzyıl toplum": [
+  "Toplum ve Sosyal Tarih",
+  "Society and Social History"
+ ],
+ "bakteri direnç antibiyotik izole": [
+  "Mikrobiyoloji",
+  "Microbiology"
+ ],
+ "edebiyat romanı şiirleri divanı": [
+  "Edebiyat",
+  "Literature"
+ ],
+ "öğrenci sınıf başarı beceri": [
+  "Öğrenme ve Başarı",
+  "Learning and Achievement"
+ ],
+ "çocukluk öğrenci psikolojik düzeyleri": [
+  "Psikoloji",
+  "Psychology"
+ ],
+ "osmanlı politik devlet cumhuriyet": [
+  "Siyaset ve Yakın Tarih",
+  "Politics and Modern History"
+ ],
+ "sentezi elektrik karakterizasyonu üretim": [
+  "Kimya, Malzeme ve Enerji",
+  "Chemistry, Materials and Energy"
+ ],
+ "türkçe kültür anadolu tarihi": [
+  "Dil, Kültür ve Arkeoloji",
+  "Language, Culture and Archaeology"
+ ],
+ "hukuku sözleşme ceza kanunu": [
+  "Hukuk",
+  "Law"
+ ],
+ "tasarım sistem performans malzeme": [
+  "Mühendislik ve Tasarım",
+  "Engineering and Design"
+ ],
+ "hastalığı tedavi cerrahi klinik": [
+  "Klinik Tıp",
+  "Clinical Medicine"
+ ],
+ "giderimi havzası atık atıksu": [
+  "Su, Atık ve Yer Bilimleri",
+  "Water, Waste and Earth Sciences"
+ ],
+ "hemşirelik sağlık çalışan hastane": [
+  "Hemşirelik ve Sağlık Hizmetleri",
+  "Nursing and Health Services"
+ ],
+ "kentsel kent belediye yerel": [
+  "Kent ve Yerel Yönetim",
+  "Cities and Local Government"
+ ],
+ "ekonomik finansal ülkeler büyüme": [
+  "Ekonomi ve Finans",
+  "Economics and Finance"
+ ],
+ "eğitim öğretim öğrenci ders": [
+  "Eğitim Programları ve Öğretim",
+  "Curriculum and Teaching"
+ ],
+ "edebiyat romanı şiirleri şiirinde": [
+  "Edebiyat",
+  "Literature"
+ ],
+ "tefsir islam hadis rivayet": [
+  "İlahiyat",
+  "Islamic Studies"
+ ],
+ "kalite üretim gıda mikrobiyal": [
+  "Gıda ve Hayvancılık",
+  "Food and Livestock"
+ ],
+ "çocukluk çocuk öncesi okul": [
+  "Çocuk ve Okul Öncesi",
+  "Childhood and Preschool"
+ ],
+ "sosyal kültür toplum osmanlı": [
+  "Toplum ve Sosyal Tarih",
+  "Society and Social History"
+ ],
+ "türkçe yabancı öğretim çeviri": [
+  "Dil ve Çeviri",
+  "Language and Translation"
+ ],
+ "yapay algoritma tabanlı öğrenme": [
+  "Yapay Zekâ ve Veri",
+  "Artificial Intelligence and Data"
+ ],
+ "antioksidan hücre hücreli kanser": [
+  "Hücre ve Deneysel Tıp",
+  "Cell Biology and Experimental Medicine"
+ ],
+ "verim koşulları türleri yetiştirme": [
+  "Bitki ve Tarım",
+  "Plants and Agriculture"
+ ],
+ "sinema sanatı sanat felsefe": [
+  "Sanat, Sinema ve Felsefe",
+  "Art, Cinema and Philosophy"
+ ],
+ "işletme örgütsel yönetim sektörü": [
+  "İşletme ve Yönetim",
+  "Business and Management"
+ ],
+ "öğretmen adaylarının görüşleri okul": [
+  "Öğretmen Yetiştirme",
+  "Teacher Training"
+ ],
+ "egzersiz bireylerin yaşam kadınlar": [
+  "Halk Sağlığı ve Spor",
+  "Public Health and Sport"
+ ],
+ "tasarım mimari mimarlık kültür": [
+  "Mimarlık ve Arkeoloji",
+  "Architecture and Archaeology"
+ ],
+ "turizm turist destinasyon tourism": [
+  "Turizm",
+  "Tourism"
+ ],
+ "psikolojik öğrenci düzeyleri duygusal": [
+  "Psikoloji",
+  "Psychology"
+ ]
 }
