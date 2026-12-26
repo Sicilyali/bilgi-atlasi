@@ -20,11 +20,13 @@ The page has no dependencies and calls no third-party service. Text is inserted 
 **Level of detail.** From afar only the topic skeleton is drawn; then record-to-topic links; then similarity links. Records and links are sorted by topic, so topics outside the screen are skipped. If lines take longer than 25 ms on a machine, they are hidden while the map moves.
 
 ## Measurements (26 December 2026)
-115,583 records on an i5-12450H laptop with 16 GB RAM. One run each, local disk.
+115,583 records on an i5-12450H laptop with 16 GB RAM. One run each unless stated, local disk.
+
+Clean install check: an empty folder, a new virtual environment and the same raw downloads gave the same 115,583 records, 43,822 citations and topic sizes; the title, citation and author files were byte-identical.
 
 | What | Result |
 |---|---|
-| Computation | 17 min 18 s (topics and neighbours 8.6 min, layout 2.1 min) |
+| Computation | 17 min 18 s in the first run, 10 min 34 s in a clean install |
 | Peak memory of the computation | 4.9 GB |
 | Disk | raw 277 MB, map 110 MB |
 | Data loaded at start | 21.4 MB; about 9.5 MB if compressed |

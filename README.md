@@ -3,11 +3,15 @@
 [Türkçe kısa kılavuz](docs/BENIOKU.md)
 
 An interactive, Obsidian-style knowledge graph of Turkish-language theses and articles.
-![Map of 115,583 Turkish theses and articles, grouped into eight fields](docs/img/harita.webp)
+![Map of Turkish theses and articles, grouped into eight fields](docs/img/harita-en.webp)
+
+*Topic view:*
+
+![The 800 topics and the links between them](docs/img/konular-en.webp)
 
 Search a topic, see where it sits, and follow **real citations** and **text similarity** as two clearly separate kinds of link.
 
-> Status: working local prototype. Not deployed. Interface in Turkish and English.
+> Status: 0.4.0, preparing the first public release. Runs on your own computer; there is no hosted version yet.
 
 ## What it does
 
@@ -23,26 +27,43 @@ Search a topic, see where it sits, and follow **real citations** and **text simi
 
 ## Quick start
 
-Windows: double-click `Haritayi-Ac.cmd` once the data has been built.
-Otherwise see [docs/INSTALL.md](docs/INSTALL.md).
+Needs Python 3.11+ and a browser with WebGL 2. The repository holds no data; the first two commands build it.
 
 ```
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt   # Linux/macOS: .venv/bin/python
 python -I -X utf8 1-cek.py          # download a sample from OpenAlex
-python -I -X utf8 2-hesapla.py      # similarity, topics, layout (needs numpy)
+.venv/Scripts/python -I -X utf8 2-hesapla.py      # similarity, topics, layout; 10 to 17 minutes
 python -I -X utf8 ac.py             # serve on 127.0.0.1:8793 only
 ```
+
+On Windows you can double-click `Haritayi-Ac.cmd` instead of the last command. Details: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md): current design, measurements, and the path to millions of records
 - [Methods](docs/METHODS.md): sampling, deduplication, clustering, limits
-- [Licensing](docs/LICENSING.md): data terms and options for the code
+- [Known limitations](docs/LIMITATIONS.md): read this before drawing conclusions from the map
+- [Licensing](docs/LICENSING.md) · [Third-party material](THIRD_PARTY.md)
+- [Release notes 0.4.0](docs/RELEASE-0.4.0.md)
 - [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## Data
 
 Metadata comes from [OpenAlex](https://openalex.org) (CC0). Full texts are never stored; the page shows a short excerpt and links to the source. The sample does not cover every publication in Türkiye.
 
+| Current build | |
+|---|---|
+| Records on the map | 115,583 (59,335 theses, 56,248 articles) |
+| Downloaded before cleaning | 120,013 |
+| Real citation links | 43,822 |
+| Records with a downloaded reference field | 92,211 |
+| Data date | 26 December 2026 |
+
 ## License
 
-Not chosen yet; until a LICENSE file is added, all rights are reserved. See [docs/LICENSING.md](docs/LICENSING.md).
+Code: [AGPL-3.0](LICENSE). Documentation: [CC BY 4.0](LICENSE-docs). Data and images have their own terms: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Contact
+
+[yunusyildirim.net](https://yunusyildirim.net) · yunus@yunusyildirim.net

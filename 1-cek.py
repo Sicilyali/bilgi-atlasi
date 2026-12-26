@@ -1,6 +1,7 @@
-"""OpenAlex'ten (CC0) Türkçe tez ve makale örneği indirir → arastirma/veri/kayit-*.json.gz
+# SPDX-License-Identifier: AGPL-3.0-only
+"""OpenAlex'ten (CC0) Türkçe tez ve makale örneği indirir → veri/kayit-*.json.gz
 
-Kullanım: python -I -X utf8 arastirma/1-cek.py [tür başına kayıt, varsayılan 60000]
+Kullanım: python -I -X utf8 1-cek.py [tür başına kayıt, varsayılan 60000]
 Yıllara gerçek ağırlıklarıyla dağıtılır. Yarıda kalırsa yeniden çalıştırın, kaldığı yerden sürer.
 Yaklaşık 700 istek; anahtarsız günlük hak 1000'dir. Hak biterse ertesi gün yeniden çalıştırın. OPENALEX_ANAHTAR ortam değişkeni varsa kullanılır; anahtar asla dosyaya yazılmaz.
 """
@@ -68,11 +69,16 @@ def sayfa(is_):
     return len(d)
 
 
+def hak_yok(): raise SystemExit('OpenAlex günlük hakkı bitti. Yarın aynı komutu yeniden çalıştırın; inen sayfalar korunur.')
+
+
 isler = []
+VERI.mkdir(exist_ok=True)
 for tur in ("dissertation", "article"):
     pl = VERI / f"plan-{tur}-{ADET}.json"
     if not pl.exists():
-        g = iste(filter=f"language:tr,type:{tur},has_abstract:true", group_by="publication_year")["group_by"]
+        try: g = iste(filter=f"language:tr,type:{tur},has_abstract:true", group_by="publication_year")["group_by"]
+        except HakBitti: hak_yok()
         pl.write_text(json.dumps({x["key"]: x["count"] for x in g if x["key"].isdigit()}))
     say = json.loads(pl.read_text()); top = sum(say.values())
     print(tur, top, "kayıttan örnek", flush=True)

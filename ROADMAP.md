@@ -33,7 +33,7 @@ Order: correctness first, then scale, then reach. Anything paid or public needs 
 
 ## 5. Publish
 - As a page under Projects on the owner's own site, not on a separate domain. The current 110 MB build is static, so no server is needed.
-- Needs approval: license, public repository, going live.
+- Licenses chosen: AGPL-3.0 and CC BY 4.0. Still needs approval: public repository, going live.
 
 ## Later
 - Millions of records from the OpenAlex snapshot, scheduled updates, other countries.

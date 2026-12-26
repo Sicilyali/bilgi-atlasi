@@ -1,10 +1,10 @@
 # Installation
 
-Requirements: Python 3.11+, numpy, a browser with WebGL 2. No account, database or GPU is needed.
+Requirements: Python 3.11+, NumPy, a browser with WebGL 2, about 5 GB of free memory for the full computation. No account, database or GPU is needed.
 
 ```
 python -m venv .venv
-.venv/Scripts/python -m pip install numpy      # Linux/macOS: .venv/bin/python
+.venv/Scripts/python -m pip install -r requirements.txt      # Linux/macOS: .venv/bin/python
 python -I -X utf8 1-cek.py 60000               # records per type; default 60000
 .venv/Scripts/python -I -X utf8 2-hesapla.py
 python -I -X utf8 ac.py

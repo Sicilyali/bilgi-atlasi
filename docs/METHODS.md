@@ -30,4 +30,6 @@ Topics are then moved to eight islands, one per field (`adalar.py`). The field c
 Authors are matched by OpenAlex author ID, which can merge or split people. Records downloaded before 26 December 2026 may lack IDs and references; the interface says so. For theses, an advisor listed as an author is removed when marked as such, otherwise not.
 
 ## Checks still missing
+See also [known limitations](LIMITATIONS.md).
+
 No formal evaluation of search or clusters has been done. Planned: a hand-labelled Turkish query set, and cluster stability across seeds.

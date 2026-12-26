@@ -1,4 +1,5 @@
-"""Ham kayıtlardan zihin haritasını hesaplar → arastirma/web/veri/
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Ham kayıtlardan zihin haritasını hesaplar → web/veri/
 
 Metin → TF-IDF → LSA (rastgele SVD) → k-ortalama konular → UMAP benzeri yerleşim. Yalnızca numpy kullanır.
 Kullanım: .venv/Scripts/python -I -X utf8 2-hesapla.py
@@ -73,6 +74,7 @@ yaz("ham kayıtlar okunuyor")
 kayit, gorulen, kim = [], {}, {}   # kim: OpenAlex kimliği → sıra (yinelenenler tutulan kayda bağlanır)
 sayac = collections.Counter()
 dosya = {f.name.replace(".v2", ""): f for f in sorted((KOK / "veri").glob("kayit-*.json.gz"), key=lambda f: ".v2" in f.name)}   # v2 varsa o geçerli
+if not dosya: raise SystemExit("Ham veri yok. Önce 1-cek.py çalıştırın.")
 for f in (dosya[k] for k in sorted(dosya)):
     for r in json.loads(gzip.open(f).read()):
         b = temiz(r["title"]); anahtar = re.sub(r"\W", "", katla(b))
@@ -130,7 +132,7 @@ for r in kayit:
     en = dil(r["b"]) == "en"
     for k, w in kelime(r["b"]):
         c[k] += 3; bk.append(k)
-        if not en: yuzey[k][kucuk(w)] += 1
+        if not en: yuzey[k][kucuk(w)] += 1 if w.isupper() else 20   # COVID → covıd yanlışı: büyük harfli yazım yalnızca başka örnek yoksa belirler
     if not (dil(r["o"]) == "en" and dil(r["b"]) == "tr"):
         for k, _ in kelime(r["o"][:2500]): c[k] += 1
     for k, _ in kelime(" ".join(r["anh"])): c[k] += 1

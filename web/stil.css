@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 :root{--zemin:#031022;--yuz:#08152aee;--yuz2:#10233f;--ust:#1a3557;--cizgi:#2b4262;--yazi:#eef4fc;--soluk:#a3b4cc;--vurgu:#8cc4ff;--dolu:#3d6fa8;--dolu-yazi:#fff;--p:372px;color-scheme:dark;font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
 [data-tema=acik]{--zemin:#f1f5fa;--yuz:#fffffff2;--yuz2:#e9eff7;--ust:#dbe7f5;--cizgi:#c9d5e4;--yazi:#13233a;--soluk:#50627a;--vurgu:#1f5fa8;--dolu:#2f669f;color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -42,7 +43,7 @@ select{background:var(--yuz2);border:1px solid var(--cizgi);border-radius:7px;pa
 .bos{color:var(--soluk);padding:10px 2px}
 .daha{width:100%}
 #panel footer{border-top:1px solid var(--cizgi);padding:8px 16px 10px;color:var(--soluk);font-size:12px}#panel footer p{margin:0}
-#panel footer button{background:none;border:0;padding:2px 0;margin-right:16px;color:var(--vurgu);font-size:12.5px}#panel footer button:hover{text-decoration:underline}
+#panel footer :is(button,a){background:none;border:0;padding:2px 0;margin-right:14px;color:var(--vurgu);font-size:12.5px;text-decoration:none}#panel footer :is(button,a):hover{text-decoration:underline}
 #baslik{position:fixed;left:calc(var(--p) + 24px);top:14px;pointer-events:none}#baslik::before{content:"";position:absolute;inset:-14px -60px -12px -24px;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--zemin) 85%,transparent) 65%,transparent)}#baslik h2{margin:0;font-size:22px;line-height:1.2;font-weight:650;letter-spacing:-.01em}#baslik p{margin:2px 0 0;color:var(--soluk);font-size:14px}
 #gorunumler{position:fixed;right:14px;top:14px;background:var(--yuz)}#gorunumler button{display:flex;align-items:center;gap:8px;padding:7px 14px}
 #alanlar{position:fixed;right:14px;top:72px;display:grid;gap:1px;padding:8px;background:var(--yuz);border:1px solid var(--cizgi);border-radius:10px}

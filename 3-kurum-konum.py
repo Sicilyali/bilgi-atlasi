@@ -1,7 +1,8 @@
-"""Türkiye'deki kurumların şehir ve koordinatlarını OpenAlex'ten (CC0) alır → arastirma/cografya/kurumlar.geojson
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Türkiye'deki kurumların şehir ve koordinatlarını OpenAlex'ten (CC0) alır → cografya/kurumlar.geojson
 
 İleride MapLibre ile yapılacak coğrafi görünümün altyapısı. Birkaç istek yeter.
-Kullanım: python -I -X utf8 arastirma/3-kurum-konum.py
+Kullanım: python -I -X utf8 3-kurum-konum.py
 """
 import json, os, pathlib, time, urllib.parse, urllib.request
 

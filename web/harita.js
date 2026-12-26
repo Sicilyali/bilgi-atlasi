@@ -1,5 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 // Araştırma haritası: bağımlılıksız WebGL2 zihin haritası
-import { EN } from './dil.js?v=22';
+import { EN } from './dil.js?v=25';
 const $ = s => document.querySelector(s), kok = document.documentElement;
 const KOYU = ['#4de0f5', '#f7cf74', '#58e294', '#ee79c4', '#9d7dfa', '#f68c85', '#b4ea66', '#6b9ff6'];
 const ACIK = ['#0a7f95', '#946200', '#11804a', '#b02a80', '#6b45d0', '#bd3f35', '#4f7d0a', '#2b61c4'];
@@ -347,7 +348,7 @@ async function aktar(tur, ids) {
   if (!ids.length) return bildir(_('Dışa aktarılacak kayıt yok.')); const n = Math.min(500, ids.length);
   try {
     const l = await Promise.all(ids.slice(0, n).map(async i => [i, await ayrintiAl(i)])), u = URL.createObjectURL(new Blob([BICIM[tur](l)], { type: 'text/plain;charset=utf-8' }));
-    const a = el('a', { href: u, download: (n === 1 ? dosyaAd(B.b[ids[0]]) : 'arastirma-haritasi') + '.' + tur }); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); bildir(_(n < ids.length ? 'İlk {n} kayıt indirildi.' : '{n} kayıt indirildi.', { n }));
+    const a = el('a', { href: u, download: (n === 1 ? dosyaAd(B.b[ids[0]]) : 'bilgi-atlasi') + '.' + tur }); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); bildir(_(n < ids.length ? 'İlk {n} kayıt indirildi.' : '{n} kayıt indirildi.', { n }));
   } catch (h) { console.error(h); bildir(_('Dışa aktarılamadı. Yeniden deneyin.')); }
 }
 const aktarKur = (e, ids) => { e.setAttribute('aria-label', _('Dışa aktar')); e.replaceChildren(...[['', _('Dışa aktar')], ['bib', 'BibTeX'], ['ris', 'RIS (Zotero)'], ['md', 'Markdown (Obsidian)']].map(([v, t]) => el('option', { value: v, textContent: t }))); e.onchange = () => { const t = e.value; e.value = ''; if (t) aktar(t, ids()); }; return e; };

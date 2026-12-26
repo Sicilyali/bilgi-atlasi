@@ -1,9 +1,10 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 // Arayüz metinleri: anahtar Türkçesi, değer İngilizcesi. Eksik metin Türkçe görünür.
 export const EN = {
-  'Bilgi Atlası': 'Bilgi Atlası', 'Türkçe akademik çalışmaların bağlantı ağı': 'A connection map of Turkish research', 'Tez, makale, konu veya yazar ara': 'Search thesis, article, topic or author',
+  'Bilgi Atlası': 'Bilgi Atlası', 'Türkçe akademik çalışmaların bağlantı ağı': 'A connection map of Turkish research', 'Tez, makale, konu veya yazar ara': 'Search title, topic or author',
   'Mühendislik': 'Engineering', 'Sosyal bilimler': 'Social sciences', 'Eğitim': 'Education', 'Sağlık': 'Health', 'Fen bilimleri': 'Natural sciences', 'Beşerî bilimler': 'Humanities', 'Tarım ve çevre': 'Agriculture and environment', 'Sanat ve tasarım': 'Art and design',
   'Çalışmaların Benzerlik Ağı': 'Similarity network', 'Çalışmaların Atıf Ağı': 'Citation network', 'Türkçe tez ve makalelerin konu temelli bağlantı haritası': 'Turkish theses and articles, linked by topic', 'Kaynakçalardan alınan gerçek atıflar': 'Real citations taken from reference lists',
-  'Görünüm': 'View', 'Ağ': 'Network', 'Liste': 'List', 'Süzgeçleri temizle': 'Clear filters',
+  'Kaynak kod': 'Source code', 'Görünüm': 'View', 'Ağ': 'Network', 'Liste': 'List', 'Süzgeçleri temizle': 'Clear filters',
   'Harita: sekiz alan ayrı adalara yerleştirildi. Adaların büyüklüğü kayıt sayısını gösterir; aralarındaki uzaklık okunaklılık içindir. Uzaktan her konunun en çok atıf alan kayıtları görünür, yakınlaştıkça hepsi gelir.': 'Map: the eight fields are placed on separate islands. Island size shows the number of records; the distance between islands is only for readability. From afar you see the most cited records of each topic; the rest appear as you zoom in.',
   'Araştırma Haritası': 'Research Map', 'Araştırma Haritası (taslak)': 'Research Map (draft)', 'Konu, başlık veya yazar': 'Topic, title or author', 'Konu, başlık veya yazar ara': 'Search topic, title or author', 'Ara': 'Search',
   'Görünümde': 'In view', 'Sonuçlar': 'Results', 'Kaydedilen': 'Saved', 'Sayılar': 'Figures', 'Sırala': 'Sort', 'İlgi': 'Relevance', 'Atıf': 'Citations', 'En yeni': 'Newest', 'En eski': 'Oldest',
@@ -25,7 +26,7 @@ export const EN = {
   'Yazarlar OpenAlex kimliğiyle eşleştirilir; aynı adlı kişiler karışmış olabilir.': 'Authors are matched by OpenAlex ID; people with the same name may be mixed up.',
   'Harita verisi yüklenemedi. Bağlantınızı denetleyip sayfayı yenileyin.': 'The map data could not be loaded. Check your connection and reload.', 'Arama verisi yüklenemedi. Yeniden deneyin.': 'Search data could not be loaded. Try again.', 'Tarayıcınız WebGL 2 desteklemiyor. Güncel bir tarayıcıyla deneyin.': 'Your browser does not support WebGL 2. Try an up-to-date browser.',
   'Dışa aktarılacak kayıt yok.': 'Nothing to export.', '{n} kayıt indirildi.': '{n} records exported.', 'İlk {n} kayıt indirildi.': 'First {n} records exported.', 'Dışa aktarılamadı. Yeniden deneyin.': 'Export failed. Try again.', 've diğerleri': 'and others',
-  '{n} Türkçe kayıt, {a} gerçek atıf bağı. Kaynak: OpenAlex (CC0), {t}': '{n} Turkish-language records, {a} real citation links. Source: OpenAlex (CC0), {t}', 'Nasıl hesaplandı?': 'How is it computed?',
+  '{n} Türkçe kayıt, {a} gerçek atıf bağı. Kaynak: OpenAlex (CC0), {t}': '{n} Turkish-language records, {a} real citation links. Source: OpenAlex (CC0), {t}', 'Nasıl hesaplandı?': 'Methods',
   'Yöntem ve kaynaklar': 'Methods and sources',
   'Kayıtlar OpenAlex veri tabanından alındı (CC0 lisansı). Türkçe olarak işaretlenmiş, özeti bulunan tez ve makalelerden yıllara göre örneklendi; Türkiye’deki bütün yayınları kapsamaz.': 'Records come from OpenAlex (CC0). They are sampled by year from theses and articles marked as Turkish that have an abstract; this is not every publication in Türkiye.',
   'İndirilen {i} kayıttan {y} yinelenen, {e} eksik ve {en} tümüyle İngilizce kayıt ayıklandı.': 'Of {i} downloaded records, {y} duplicates, {e} incomplete and {en} fully English records were removed.',

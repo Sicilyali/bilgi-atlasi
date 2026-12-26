@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Konuları sekiz bilim alanının adalarına yerleştirir (web/veri/ içindeki dugum.bin ve ozet.json).
 
 2-hesapla.py sonunda kendiliğinden çalışır. Tek başına da çalışır: .venv/Scripts/python -I -X utf8 adalar.py

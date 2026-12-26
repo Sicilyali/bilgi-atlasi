@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Haritayı yalnızca bu bilgisayarda açar (127.0.0.1). İnternete açılmaz."""
 import functools, http.server, pathlib, sys, urllib.request, webbrowser
 
