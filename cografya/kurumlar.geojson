@@ -1,0 +1,9151 @@
+{
+"type": "FeatureCollection",
+"kaynak": "OpenAlex (CC0)",
+"alindi": "2026-12-26",
+"features": [
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I66514158",
+"ror": "04kwvgz42",
+"ad": "Hacettepe University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 93972
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I201799495",
+"ror": "014weej12",
+"ad": "Middle East Technical University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 86467
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I149218525",
+"ror": "01wntqw50",
+"ad": "Ankara University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 83636
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I67581229",
+"ror": "03a5qrr21",
+"ad": "Istanbul University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 82903
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I48912391",
+"ror": "059636586",
+"ad": "Istanbul Technical University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 76742
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I95634034",
+"ror": "054xkpr46",
+"ad": "Gazi University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 71605
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I74897591",
+"ror": "02kswqa67",
+"ad": "Marmara University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 70805
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210128276",
+"ror": "03k7bde87",
+"ad": "Sağlık Bilimleri Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 64605
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+41.27694,
+39.90861
+]
+},
+"properties": {
+"id": "I64134780",
+"ror": "03je5c526",
+"ad": "Atatürk University",
+"tur": "education",
+"sehir": "Erzurum",
+"yayin": 59241
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I41641357",
+"ror": "02eaafc18",
+"ad": "Ege University",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 54566
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I193615760",
+"ror": "00dbd8b73",
+"ad": "Dokuz Eylül University",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 51771
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.48528,
+38.73222
+]
+},
+"properties": {
+"id": "I87673952",
+"ror": "047g8vk19",
+"ad": "Erciyes University",
+"tur": "education",
+"sehir": "Kayseri",
+"yayin": 49938
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4101805",
+"ror": "0547yzj13",
+"ad": "Yıldız Technical University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 44154
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.22321,
+38.67431
+]
+},
+"properties": {
+"id": "I143396566",
+"ror": "05teb7b63",
+"ad": "Fırat University",
+"tur": "education",
+"sehir": "Elâzığ",
+"yayin": 43409
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.32531,
+36.98615
+]
+},
+"properties": {
+"id": "I55931168",
+"ror": "05wxkj555",
+"ad": "Cukurova University",
+"tur": "education",
+"sehir": "Adana",
+"yayin": 42697
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.48464,
+37.87135
+]
+},
+"properties": {
+"id": "I137996928",
+"ror": "045hgzm75",
+"ad": "Selçuk University",
+"tur": "education",
+"sehir": "Konya",
+"yayin": 42288
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.3361,
+41.27976
+]
+},
+"properties": {
+"id": "I227306068",
+"ror": "028k5qw24",
+"ad": "Ondokuz Mayıs University",
+"tur": "education",
+"sehir": "Samsun",
+"yayin": 40305
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.06013,
+40.19559
+]
+},
+"properties": {
+"id": "I131835042",
+"ror": "03tg3eb07",
+"ad": "Bursa Uludağ Üni̇versi̇tesi̇",
+"tur": "education",
+"sehir": "Bursa",
+"yayin": 38392
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.69556,
+36.90812
+]
+},
+"properties": {
+"id": "I197907453",
+"ror": "01m59r132",
+"ad": "Akdeniz University",
+"tur": "education",
+"sehir": "Antalya",
+"yayin": 37112
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.55222,
+37.76444
+]
+},
+"properties": {
+"id": "I175124709",
+"ror": "04fjtte88",
+"ad": "Süleyman Demirel Üniversitesi",
+"tur": "education",
+"sehir": "Isparta",
+"yayin": 36213
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.72694,
+41.005
+]
+},
+"properties": {
+"id": "I162720556",
+"ror": "03z8fyr40",
+"ad": "Karadeniz Technical University",
+"tur": "education",
+"sehir": "Trabzon",
+"yayin": 34740
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.31667,
+38.35018
+]
+},
+"properties": {
+"id": "I20126385",
+"ror": "04asck240",
+"ad": "Inonu University",
+"tur": "education",
+"sehir": "Malatya",
+"yayin": 32506
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.92928,
+40.76499
+]
+},
+"properties": {
+"id": "I51826884",
+"ror": "0411seq30",
+"ad": "Kocaeli Üniversitesi",
+"tur": "education",
+"sehir": "İzmit",
+"yayin": 31470
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405392",
+"ror": "03z9tma90",
+"ad": "Boğaziçi University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 30908
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.52056,
+39.77667
+]
+},
+"properties": {
+"id": "I51209816",
+"ror": "01dzjez04",
+"ad": "Eskişehir Osmangazi University",
+"tur": "education",
+"sehir": "Eskişehir",
+"yayin": 30542
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.40333,
+40.78056
+]
+},
+"properties": {
+"id": "I103703290",
+"ror": "04ttnw109",
+"ad": "Sakarya University",
+"tur": "education",
+"sehir": "Adapazarı",
+"yayin": 30162
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+43.38323,
+38.49457
+]
+},
+"properties": {
+"id": "I118567650",
+"ror": "041jyzp61",
+"ad": "Van Yüzüncü Yıl Üniversitesi",
+"tur": "education",
+"sehir": "Van",
+"yayin": 29678
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210112471",
+"ror": "01dzn5f42",
+"ad": "Istanbul University-Cerrahpaşa",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 29113
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.01611,
+39.74833
+]
+},
+"properties": {
+"id": "I12700597",
+"ror": "04f81fm77",
+"ad": "Sivas Cumhuriyet Üniversitesi",
+"tur": "education",
+"sehir": "Sivas",
+"yayin": 29078
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+26.41271,
+40.15552
+]
+},
+"properties": {
+"id": "I115953327",
+"ror": "05rsv8p09",
+"ad": "Çanakkale Onsekiz Mart Üniversitesi",
+"tur": "education",
+"sehir": "Çanakkale",
+"yayin": 28885
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I168864056",
+"ror": "02vh8a032",
+"ad": "Bilkent University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 28240
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.52056,
+39.77667
+]
+},
+"properties": {
+"id": "I133743585",
+"ror": "05nz37n09",
+"ad": "Anadolu University",
+"tur": "education",
+"sehir": "Eskişehir",
+"yayin": 28175
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.0875,
+37.77417
+]
+},
+"properties": {
+"id": "I48843708",
+"ror": "01etz1309",
+"ad": "Pamukkale University",
+"tur": "education",
+"sehir": "Denizli",
+"yayin": 27525
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I1351752",
+"ror": "00jzwgz36",
+"ad": "Koç University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 24840
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+26.55597,
+41.67719
+]
+},
+"properties": {
+"id": "I12387023",
+"ror": "00xa0xn82",
+"ad": "Trakya University",
+"tur": "education",
+"sehir": "Edirne",
+"yayin": 24367
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.42647,
+38.61202
+]
+},
+"properties": {
+"id": "I16748637",
+"ror": "053f2w588",
+"ad": "Manisa Celal Bayar University",
+"tur": "education",
+"sehir": "Manisa",
+"yayin": 24139
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I188740104",
+"ror": "02v9bqx10",
+"ad": "Başkent University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 24135
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.83963,
+37.84501
+]
+},
+"properties": {
+"id": "I76806599",
+"ror": "03n7yzv56",
+"ad": "Adnan Menderes University",
+"tur": "education",
+"sehir": "Aydin",
+"yayin": 23650
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.48464,
+37.87135
+]
+},
+"properties": {
+"id": "I4210107659",
+"ror": "013s3zh21",
+"ad": "Necmettin Erbakan University",
+"tur": "education",
+"sehir": "Konya",
+"yayin": 23594
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.3825,
+37.05944
+]
+},
+"properties": {
+"id": "I59738393",
+"ror": "020vvc407",
+"ad": "Gaziantep University",
+"tur": "education",
+"sehir": "Gaziantep",
+"yayin": 23494
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210150808",
+"ror": "05ryemn72",
+"ad": "Ankara Yıldırım Beyazıt University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 22923
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.54333,
+38.75667
+]
+},
+"properties": {
+"id": "I52407163",
+"ror": "03a1crh56",
+"ad": "Afyon Kocatepe University",
+"tur": "education",
+"sehir": "Afyonkarahisar",
+"yayin": 21695
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.63886,
+36.81196
+]
+},
+"properties": {
+"id": "I51780484",
+"ror": "04nqdwb39",
+"ad": "Mersin Üniversitesi",
+"tur": "education",
+"sehir": "Mersin",
+"yayin": 21433
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.21721,
+37.91363
+]
+},
+"properties": {
+"id": "I123466251",
+"ror": "0257dtg16",
+"ad": "Dicle University",
+"tur": "education",
+"sehir": "Diyarbakır",
+"yayin": 21010
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I3125470973",
+"ror": "037jwzz50",
+"ad": "Istanbul Medipol University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 18487
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210094226",
+"ror": "00jga9g46",
+"ad": "Mi̇lli̇ Eği̇ti̇m Bakanliği",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 18463
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+31.16389,
+40.83889
+]
+},
+"properties": {
+"id": "I54001450",
+"ror": "04175wc52",
+"ad": "Düzce Üniversitesi",
+"tur": "education",
+"sehir": "Düzce",
+"yayin": 18341
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.3665,
+37.21807
+]
+},
+"properties": {
+"id": "I79946792",
+"ror": "05n2cz176",
+"ad": "Muğla University",
+"tur": "education",
+"sehir": "Muğla",
+"yayin": 17971
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.55444,
+40.31389
+]
+},
+"properties": {
+"id": "I238144855",
+"ror": "01rpe9k96",
+"ad": "Tokat Gaziosmanpaşa Üniversitesi",
+"tur": "education",
+"sehir": "Tokat Province",
+"yayin": 17632
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.52194,
+41.02083
+]
+},
+"properties": {
+"id": "I161597582",
+"ror": "0468j1635",
+"ad": "Recep Tayyip Erdoğan University",
+"tur": "education",
+"sehir": "Rize",
+"yayin": 17110
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+31.60611,
+40.73583
+]
+},
+"properties": {
+"id": "I76973811",
+"ror": "01x1kqx83",
+"ad": "Bolu Abant İzzet Baysal University",
+"tur": "education",
+"sehir": "Bolu",
+"yayin": 16968
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+33.50639,
+39.84528
+]
+},
+"properties": {
+"id": "I45642913",
+"ror": "01zhwwf82",
+"ad": "Kırıkkale University",
+"tur": "education",
+"sehir": "Kırıkkale",
+"yayin": 16625
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.15722,
+36.20655
+]
+},
+"properties": {
+"id": "I46000314",
+"ror": "056hcgc41",
+"ad": "Mustafa Kemal University",
+"tur": "education",
+"sehir": "Antakya",
+"yayin": 16569
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.92641,
+37.5847
+]
+},
+"properties": {
+"id": "I46017",
+"ror": "03gn5cg19",
+"ad": "Kahramanmaraş Sütçü İmam University",
+"tur": "education",
+"sehir": "Kahramanmaraş",
+"yayin": 16478
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.79392,
+37.16708
+]
+},
+"properties": {
+"id": "I80538482",
+"ror": "057qfs197",
+"ad": "Harran University",
+"tur": "education",
+"sehir": "Sanliurfa",
+"yayin": 16375
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I250383648",
+"ror": "024nx4843",
+"ad": "Izmir Kâtip Çelebi University",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 16058
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.67935,
+37.96583
+]
+},
+"properties": {
+"id": "I198265615",
+"ror": "03ejnre35",
+"ad": "Niğde Ömer Halisdemir Üniversitesi",
+"tur": "education",
+"sehir": "Niğde",
+"yayin": 15776
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I1303077703",
+"ror": "00pkvys92",
+"ad": "Ministry of Health",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 15730
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I134235054",
+"ror": "049asqa32",
+"ad": "Sabancı Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 15246
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.62768,
+41.20488
+]
+},
+"properties": {
+"id": "I173761726",
+"ror": "04wy7gp54",
+"ad": "Karabük University",
+"tur": "education",
+"sehir": "Karabük",
+"yayin": 14608
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.88611,
+39.64917
+]
+},
+"properties": {
+"id": "I115600380",
+"ror": "02tv7db43",
+"ad": "Balıkesir University",
+"tur": "education",
+"sehir": "Balıkesir",
+"yayin": 14381
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+31.79305,
+41.45139
+]
+},
+"properties": {
+"id": "I3017902709",
+"ror": "01dvabv26",
+"ad": "Zonguldak Bülent Ecevit University",
+"tur": "education",
+"sehir": "Zonguldak",
+"yayin": 14380
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I57913696",
+"ror": "05j1qpr59",
+"ad": "Istanbul Medeniyet University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 14141
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.49015,
+39.73919
+]
+},
+"properties": {
+"id": "I176037994",
+"ror": "02h1e8605",
+"ad": "Erzincan Binali Yıldırım University",
+"tur": "education",
+"sehir": "Erzincan",
+"yayin": 13542
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.80444,
+39.82
+]
+},
+"properties": {
+"id": "I2799303410",
+"ror": "04qvdf239",
+"ad": "Yozgat Bozok Üniversitesi",
+"tur": "education",
+"sehir": "Yozgat",
+"yayin": 13046
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.43068,
+40.80276
+]
+},
+"properties": {
+"id": "I109297418",
+"ror": "01sdnnq10",
+"ad": "Gebze Technical University",
+"tur": "education",
+"sehir": "Gebze",
+"yayin": 12907
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I322491407",
+"ror": "01rp2a061",
+"ad": "Acıbadem University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 12256
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I128277893",
+"ror": "00yze4d93",
+"ad": "Bahçeşehir University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 12141
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.51101,
+40.9781
+]
+},
+"properties": {
+"id": "I125454184",
+"ror": "01a0mk874",
+"ad": "Tekirdağ Namık Kemal University",
+"tur": "education",
+"sehir": "Tekirdağ",
+"yayin": 12131
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.4058,
+38.67351
+]
+},
+"properties": {
+"id": "I204585392",
+"ror": "05es91y67",
+"ad": "Usak University",
+"tur": "education",
+"sehir": "Uşak",
+"yayin": 12095
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I120217413",
+"ror": "03stptj97",
+"ad": "Izmir Institute of Technology",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 12079
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.38741,
+40.91698
+]
+},
+"properties": {
+"id": "I148202161",
+"ror": "05szaq822",
+"ad": "Giresun University",
+"tur": "education",
+"sehir": "Giresun",
+"yayin": 11957
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I100072489",
+"ror": "025mx2575",
+"ad": "Yeditepe University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 11910
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I3129222432",
+"ror": "05mskc574",
+"ad": "Ankara Hacı Bayram Veli University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 11669
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I179948855",
+"ror": "00qsyw664",
+"ad": "Istanbul Aydın University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 11578
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+33.77528,
+41.37805
+]
+},
+"properties": {
+"id": "I98905743",
+"ror": "015scty35",
+"ad": "Kastamonu University",
+"tur": "education",
+"sehir": "Kastamonu",
+"yayin": 11576
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.29083,
+37.72028
+]
+},
+"properties": {
+"id": "I54515432",
+"ror": "04xk0dc21",
+"ad": "Burdur Mehmet Akif Ersoy Üniversitesi",
+"tur": "education",
+"sehir": "Burdur",
+"yayin": 11493
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.95333,
+40.54889
+]
+},
+"properties": {
+"id": "I2799360972",
+"ror": "01x8m3269",
+"ad": "Hitit Üniversitesi",
+"tur": "education",
+"sehir": "Çorum",
+"yayin": 11453
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.02537,
+38.37255
+]
+},
+"properties": {
+"id": "I121596126",
+"ror": "026db3d50",
+"ad": "Aksaray University",
+"tur": "education",
+"sehir": "Aksaray",
+"yayin": 11244
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.98333,
+39.42417
+]
+},
+"properties": {
+"id": "I3018710136",
+"ror": "03jtrja12",
+"ad": "Kütahya Dumlupınar Üniversitesi",
+"tur": "education",
+"sehir": "Kütahya",
+"yayin": 11140
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+43.08548,
+40.59825
+]
+},
+"properties": {
+"id": "I135987583",
+"ror": "04v302n28",
+"ad": "Kafkas University",
+"tur": "education",
+"sehir": "Kars",
+"yayin": 11059
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.27629,
+37.76441
+]
+},
+"properties": {
+"id": "I198587356",
+"ror": "02s4gkg68",
+"ad": "Adıyaman University",
+"tur": "education",
+"sehir": "Adıyaman",
+"yayin": 10985
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.3375,
+41.63583
+]
+},
+"properties": {
+"id": "I254571519",
+"ror": "03te4vd35",
+"ad": "Bartin University",
+"tur": "education",
+"sehir": "Bartın",
+"yayin": 10924
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210121333",
+"ror": "03081nz23",
+"ad": "Istinye University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 10873
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.16389,
+39.14583
+]
+},
+"properties": {
+"id": "I204483917",
+"ror": "05rrfpt58",
+"ad": "Ahi Evran University",
+"tur": "education",
+"sehir": "Kırşehir",
+"yayin": 10804
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210091267",
+"ror": "0188hvh39",
+"ad": "İstanbul Gelişim Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 10525
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+33.215,
+37.18111
+]
+},
+"properties": {
+"id": "I46464968",
+"ror": "037vvf096",
+"ad": "Karamanoğlu Mehmetbey University",
+"tur": "education",
+"sehir": "Karaman",
+"yayin": 10388
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.89047,
+40.97782
+]
+},
+"properties": {
+"id": "I64957398",
+"ror": "04r0hn449",
+"ad": "Ordu University",
+"tur": "education",
+"sehir": "Ordu",
+"yayin": 10238
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.97932,
+40.14192
+]
+},
+"properties": {
+"id": "I169255954",
+"ror": "00dzfx204",
+"ad": "Bilecik Şeyh Edebali Üniversitesi",
+"tur": "education",
+"sehir": "Bilecik",
+"yayin": 9982
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I3125175737",
+"ror": "04z60tq39",
+"ad": "Bezmiâlem Vakıf Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 9682
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I8666313",
+"ror": "03dcvf827",
+"ad": "Beykent University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 9647
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210090244",
+"ror": "00c8t7d47",
+"ad": "Gülhane Askerî Tıp Akademisi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 9415
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.49389,
+38.88472
+]
+},
+"properties": {
+"id": "I147699246",
+"ror": "03hx84x94",
+"ad": "Bingöl University",
+"tur": "education",
+"sehir": "Bingöl",
+"yayin": 8858
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I53210213",
+"ror": "02v3kkq53",
+"ad": "Istanbul Commerce University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 8378
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.71222,
+38.625
+]
+},
+"properties": {
+"id": "I1281109512",
+"ror": "019jds967",
+"ad": "Nevşehir Hacı Bektaş Veli University",
+"tur": "education",
+"sehir": "Nevşehir",
+"yayin": 8303
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.47176,
+40.46001
+]
+},
+"properties": {
+"id": "I143914637",
+"ror": "00r9t7n55",
+"ad": "Gümüşhane University",
+"tur": "education",
+"sehir": "Gümüşhane",
+"yayin": 8301
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+41.94134,
+37.9293
+]
+},
+"properties": {
+"id": "I149717392",
+"ror": "05ptwtz25",
+"ad": "Siirt Üniversitesi",
+"tur": "education",
+"sehir": "Siirt",
+"yayin": 8079
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+33.6153,
+40.59995
+]
+},
+"properties": {
+"id": "I224962290",
+"ror": "011y7xt38",
+"ad": "Çankırı Karatekin University",
+"tur": "education",
+"sehir": "Çankırı",
+"yayin": 7996
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I198068145",
+"ror": "04w9kkr77",
+"ad": "Türkiye Bilimsel ve Teknolojik Araştırma Kurumu",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 7902
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.55222,
+37.76444
+]
+},
+"properties": {
+"id": "I4210118295",
+"ror": "02hmy9x20",
+"ad": "Isparta University of Applied Sciences",
+"tur": "education",
+"sehir": "Isparta",
+"yayin": 7873
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.83306,
+40.65333
+]
+},
+"properties": {
+"id": "I70387731",
+"ror": "00sbx0y13",
+"ad": "Amasya Üniversitesi",
+"tur": "education",
+"sehir": "Amasya",
+"yayin": 7705
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I44457188",
+"ror": "004dg2369",
+"ad": "Maltepe University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 7678
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I13236232",
+"ror": "03ewx7v96",
+"ad": "TOBB University of Economics and Technology",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 7631
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.16253,
+42.02683
+]
+},
+"properties": {
+"id": "I76257594",
+"ror": "004ah3r71",
+"ad": "Sinop University",
+"tur": "education",
+"sehir": "Sinop",
+"yayin": 7566
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405277310",
+"ror": "027wtj018",
+"ad": "Ankara Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 7376
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210094564",
+"ror": "00kmzyw28",
+"ad": "Ankara Atatürk Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 7337
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I118036225",
+"ror": "04pm4x478",
+"ad": "Istanbul Bilgi University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 7278
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I164120614",
+"ror": "04e9czp26",
+"ad": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 7268
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.90417,
+40.99441
+]
+},
+"properties": {
+"id": "I4210104933",
+"ror": "01nkhmn89",
+"ad": "Biruni University",
+"tur": "education",
+"sehir": "Zeytinburnu",
+"yayin": 7228
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+41.48482,
+38.73163
+]
+},
+"properties": {
+"id": "I140912994",
+"ror": "009axq942",
+"ad": "Muş Alparslan University",
+"tur": "education",
+"sehir": "Muş",
+"yayin": 7125
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210107983",
+"ror": "013qdbe28",
+"ad": "Ankara Numune Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 6877
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I45542416",
+"ror": "04pd3v454",
+"ad": "Atilim University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 6811
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.22521,
+41.73508
+]
+},
+"properties": {
+"id": "I264262938",
+"ror": "00jb0e673",
+"ad": "Kırklareli University",
+"tur": "education",
+"sehir": "Kırklareli",
+"yayin": 6713
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.163,
+38.42334
+]
+},
+"properties": {
+"id": "I4210135126",
+"ror": "038h97h67",
+"ad": "Izmir Tepecik Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 6534
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.17324,
+40.91634
+]
+},
+"properties": {
+"id": "I4210104100",
+"ror": "01c2wzp81",
+"ad": "Dr Lütfi Kırdar Kartal Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 6526
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.99056,
+41.05778
+]
+},
+"properties": {
+"id": "I4210157622",
+"ror": "05fmwts39",
+"ad": "Şişli Etfal Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 6460
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.06013,
+40.19559
+]
+},
+"properties": {
+"id": "I192257213",
+"ror": "03rdpn141",
+"ad": "Bursa Technical University",
+"tur": "education",
+"sehir": "Bursa",
+"yayin": 6452
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I106245021",
+"ror": "056wqre19",
+"ad": "Çankaya University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 6090
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+44.045,
+39.92371
+]
+},
+"properties": {
+"id": "I344703621",
+"ror": "05jstgx72",
+"ad": "Iğdır Üniversitesi",
+"tur": "education",
+"sehir": "Iğdır",
+"yayin": 6074
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.97667,
+40.35222
+]
+},
+"properties": {
+"id": "I3133171086",
+"ror": "02mtr7g38",
+"ad": "Bandırma Onyedi Eylül University",
+"tur": "education",
+"sehir": "Bandırma",
+"yayin": 6064
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94174,
+41.00511
+]
+},
+"properties": {
+"id": "I4210126306",
+"ror": "03pdc2j75",
+"ad": "Haydarpaşa Numune Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 6051
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.52056,
+39.77667
+]
+},
+"properties": {
+"id": "I4210091955",
+"ror": "00gcgqv39",
+"ad": "Eskisehir Technical University",
+"tur": "education",
+"sehir": "Eskişehir",
+"yayin": 6038
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.22289,
+40.25631
+]
+},
+"properties": {
+"id": "I140940799",
+"ror": "050ed7z50",
+"ad": "Bayburt University",
+"tur": "education",
+"sehir": "Bayburt",
+"yayin": 5980
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.24778,
+37.07417
+]
+},
+"properties": {
+"id": "I137265801",
+"ror": "03h8sa373",
+"ad": "Osmaniye Korkut Ata University",
+"tur": "education",
+"sehir": "Osmaniye",
+"yayin": 5977
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+43.04015,
+39.71467
+]
+},
+"properties": {
+"id": "I307617284",
+"ror": "054y2mb78",
+"ad": "Ağrı İbrahim Çeçen University",
+"tur": "education",
+"sehir": "Ağrı",
+"yayin": 5937
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387153495",
+"ror": "05grcz969",
+"ad": "İstanbul Başakşehir Çam ve Sakura Şehir Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 5755
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.3825,
+37.05944
+]
+},
+"properties": {
+"id": "I4210154391",
+"ror": "054g2pw49",
+"ad": "Hasan Kalyoncu University",
+"tur": "education",
+"sehir": "Gaziantep",
+"yayin": 5739
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I44925452",
+"ror": "01jjhfr75",
+"ad": "Özyeğin University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 5732
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.74357,
+37.31309
+]
+},
+"properties": {
+"id": "I217764696",
+"ror": "0396cd675",
+"ad": "Mardin Artuklu University",
+"tur": "education",
+"sehir": "Mardin",
+"yayin": 5715
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I96268669",
+"ror": "054d5vq03",
+"ad": "Okan University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 5662
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I15059493",
+"ror": "04hjr4202",
+"ad": "İzmir University of Economics",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 5638
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210138303",
+"ror": "04bghze60",
+"ad": "Dışkapı Yıldırım Beyazıt Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 5626
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4399598363",
+"ror": "033fqnp11",
+"ad": "Ankara Bilkent City Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 5594
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.1245,
+40.64538
+]
+},
+"properties": {
+"id": "I40790370",
+"ror": "01x18ax09",
+"ad": "Yalova University",
+"tur": "education",
+"sehir": "Çınarcık",
+"yayin": 5574
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+41.13221,
+37.88738
+]
+},
+"properties": {
+"id": "I32481161",
+"ror": "051tsqh55",
+"ad": "Batman University",
+"tur": "education",
+"sehir": "Batman",
+"yayin": 5509
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+41.82172,
+41.18161
+]
+},
+"properties": {
+"id": "I140106629",
+"ror": "02wcpmn42",
+"ad": "Artvin Coruh University",
+"tur": "education",
+"sehir": "Artvin",
+"yayin": 5473
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+42.10784,
+38.40115
+]
+},
+"properties": {
+"id": "I41055640",
+"ror": "00mm4ys28",
+"ad": "Bitlis Eren University",
+"tur": "education",
+"sehir": "Bitlis",
+"yayin": 5361
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.86491,
+40.99398
+]
+},
+"properties": {
+"id": "I4210124717",
+"ror": "02smkcg51",
+"ad": "Bakırköy Dr.Sadi Konuk Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 5339
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405254304",
+"ror": "01nk6sj42",
+"ad": "Ankara Etlik City Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 5332
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I129994210",
+"ror": "0272rjm42",
+"ad": "Doğuş University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 5316
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+31.99982,
+36.54375
+]
+},
+"properties": {
+"id": "I4387154021",
+"ror": "01zxaph45",
+"ad": "Alanya Alaaddin Keykubat Üniversitesi",
+"tur": "education",
+"sehir": "Alanya",
+"yayin": 5261
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.69556,
+36.90812
+]
+},
+"properties": {
+"id": "I4210109837",
+"ror": "01ppcnz44",
+"ad": "Antalya Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Antalya",
+"yayin": 5235
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.38006,
+40.77376
+]
+},
+"properties": {
+"id": "I4387154643",
+"ror": "01shwhq58",
+"ad": "Sakarya Uygulamalı Bilimler Üniversitesi",
+"tur": "education",
+"sehir": "Serdivan",
+"yayin": 5188
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.01366,
+41.02274
+]
+},
+"properties": {
+"id": "I1281256770",
+"ror": "02dzjmc73",
+"ad": "Üsküdar University",
+"tur": "education",
+"sehir": "Üsküdar",
+"yayin": 5185
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I197185219",
+"ror": "05jvrwv37",
+"ad": "Istanbul Kültür University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 4892
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I282159120",
+"ror": "04tah3159",
+"ad": "İstanbul Nişantaşı Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 4884
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.54351,
+39.09921
+]
+},
+"properties": {
+"id": "I64925351",
+"ror": "05v0p1f11",
+"ad": "Munzur University",
+"tur": "education",
+"sehir": "Tunceli",
+"yayin": 4739
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.10286,
+41.0323
+]
+},
+"properties": {
+"id": "I4210110321",
+"ror": "023wdy559",
+"ad": "Ümraniye Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ümraniye",
+"yayin": 4706
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+41.27694,
+39.90861
+]
+},
+"properties": {
+"id": "I265519392",
+"ror": "038pb1155",
+"ad": "Erzurum Technical University",
+"tur": "education",
+"sehir": "Erzurum",
+"yayin": 4558
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4210135971",
+"ror": "03max4q92",
+"ad": "Izmir Atatürk Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 4555
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.52863,
+37.86726
+]
+},
+"properties": {
+"id": "I4210117254",
+"ror": "02s82rs08",
+"ad": "Konya Technical University",
+"tur": "education",
+"sehir": "Karatay",
+"yayin": 4492
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I94294566",
+"ror": "00btgsb62",
+"ad": "Galatasaray University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 4485
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.3585,
+38.42286
+]
+},
+"properties": {
+"id": "I4210110665",
+"ror": "01v2xem26",
+"ad": "Malatya Turgut Özal Üniversitesi",
+"tur": "education",
+"sehir": "Battalgazi",
+"yayin": 4484
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.17347,
+36.58718
+]
+},
+"properties": {
+"id": "I4210155859",
+"ror": "052nzqz14",
+"ad": "İskenderun Technical University",
+"tur": "education",
+"sehir": "İskenderun",
+"yayin": 4478
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.43068,
+40.80276
+]
+},
+"properties": {
+"id": "I4210115083",
+"ror": "02g99an58",
+"ad": "TÜBİTAK Marmara Research Center",
+"tur": "government",
+"sehir": "Gebze",
+"yayin": 4454
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I42317466",
+"ror": "0145w8333",
+"ad": "Altınbaş University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 4355
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4387152504",
+"ror": "017v96566",
+"ad": "Bakırçay Üniversitesi",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 4341
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I123758333",
+"ror": "00xvwpq40",
+"ad": "İstanbul Sabahattin Zaim Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 4313
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210092766",
+"ror": "00nwc4v84",
+"ad": "İstanbul Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 4270
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I132286405",
+"ror": "03zzckc47",
+"ad": "Kadir Has University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 4230
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.32531,
+36.98615
+]
+},
+"properties": {
+"id": "I50379099",
+"ror": "013z3yn41",
+"ad": "Adana Science and Technology University",
+"tur": "education",
+"sehir": "Adana",
+"yayin": 4201
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210146544",
+"ror": "04mma4681",
+"ad": "Fatih Sultan Mehmet Waqf University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 4200
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405258547",
+"ror": "00w7bw158",
+"ad": "Gülhane Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 4146
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.115,
+36.71611
+]
+},
+"properties": {
+"id": "I4210151619",
+"ror": "048b6qs33",
+"ad": "Kilis 7 Aralık University",
+"tur": "education",
+"sehir": "Kilis",
+"yayin": 4126
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I59944920",
+"ror": "00dz1eb96",
+"ad": "Yaşar University",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 4120
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.3361,
+41.27976
+]
+},
+"properties": {
+"id": "I4210115931",
+"ror": "02brte405",
+"ad": "Samsun University",
+"tur": "education",
+"sehir": "Samsun",
+"yayin": 4092
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I32462889",
+"ror": "02wbrth70",
+"ad": "Fatih University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 4025
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.9445,
+41.02278
+]
+},
+"properties": {
+"id": "I4210108009",
+"ror": "010q6ek40",
+"ad": "Haseki Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 4022
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4387154896",
+"ror": "04c152q53",
+"ad": "İzmir Demokrasi Üniversitesi",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 4007
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.77749,
+39.9697
+]
+},
+"properties": {
+"id": "I4210108612",
+"ror": "01r05t925",
+"ad": "Ankara Onkoloji Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 3927
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.98333,
+39.42417
+]
+},
+"properties": {
+"id": "I4387156457",
+"ror": "01fxqs415",
+"ad": "Kutahya Saglik Bilimleri Universitesi",
+"tur": "education",
+"sehir": "Kütahya",
+"yayin": 3868
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.72694,
+41.005
+]
+},
+"properties": {
+"id": "I4387152860",
+"ror": "04mmwq306",
+"ad": "Trabzon University",
+"tur": "education",
+"sehir": "Trabzon",
+"yayin": 3836
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.54333,
+38.75667
+]
+},
+"properties": {
+"id": "I4387154071",
+"ror": "00sfg6g55",
+"ad": "Afyonkarahisar Sağlık Bilimleri Üniversitesi",
+"tur": "education",
+"sehir": "Afyonkarahisar",
+"yayin": 3766
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.90627,
+41.01843
+]
+},
+"properties": {
+"id": "I311431067",
+"ror": "04z33a802",
+"ad": "Istanbul Yeni Yüzyıl University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 3661
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210098942",
+"ror": "010t24d82",
+"ad": "Milli Savunma Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 3644
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85764,
+39.93065
+]
+},
+"properties": {
+"id": "I4210086967",
+"ror": "000e3j968",
+"ad": "Türkiye Yüksek İhtisas Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 3637
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.58502,
+41.02072
+]
+},
+"properties": {
+"id": "I50627504",
+"ror": "03natay60",
+"ad": "Istanbul Arel University",
+"tur": "education",
+"sehir": "Büyükçekmece",
+"yayin": 3544
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I25010766",
+"ror": "022xhck05",
+"ad": "Haliç University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 3508
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.75993,
+41.05532
+]
+},
+"properties": {
+"id": "I4210164529",
+"ror": "05jxvg504",
+"ad": "İstanbul Kanuni Sultan Süleyman Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 3494
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.06013,
+40.19559
+]
+},
+"properties": {
+"id": "I4210167185",
+"ror": "05nhkt138",
+"ad": "S.B.Ü. Bursa Yüksek İhtisas Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Bursa",
+"yayin": 3493
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.47772,
+38.7284
+]
+},
+"properties": {
+"id": "I4210127232",
+"ror": "02ysppy04",
+"ad": "Kayseri Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Kayseri",
+"yayin": 3427
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210115299",
+"ror": "0285rh439",
+"ad": "TED University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 3413
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.89277,
+36.91766
+]
+},
+"properties": {
+"id": "I4210132115",
+"ror": "0397szj42",
+"ad": "Tarsus University",
+"tur": "education",
+"sehir": "Tarsus",
+"yayin": 3363
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.13472,
+37.9846
+]
+},
+"properties": {
+"id": "I4210132607",
+"ror": "03f2jcq85",
+"ad": "Diyarbakır Gazi Yaşargil Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Diyarbakır",
+"yayin": 3355
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.48464,
+37.87135
+]
+},
+"properties": {
+"id": "I4210153056",
+"ror": "054341q84",
+"ad": "KTO Karatay University",
+"tur": "education",
+"sehir": "Konya",
+"yayin": 3339
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I167234411",
+"ror": "02j8k6t75",
+"ad": "Işık University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 3318
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.85671,
+41.03903
+]
+},
+"properties": {
+"id": "I4210112601",
+"ror": "0238k6k75",
+"ad": "Bağcılar Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Bağcılar",
+"yayin": 3244
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.40333,
+40.78056
+]
+},
+"properties": {
+"id": "I4210116985",
+"ror": "02h67ht97",
+"ad": "Sakarya Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Adapazarı",
+"yayin": 3126
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.63886,
+36.81196
+]
+},
+"properties": {
+"id": "I116528569",
+"ror": "00t7bpe49",
+"ad": "European University of Lefke",
+"tur": "education",
+"sehir": "Mersin",
+"yayin": 3123
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+42.70222,
+41.10871
+]
+},
+"properties": {
+"id": "I133229071",
+"ror": "042ejbk14",
+"ad": "Ardahan University",
+"tur": "education",
+"sehir": "Ardahan",
+"yayin": 3089
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.87587,
+39.95548
+]
+},
+"properties": {
+"id": "I4210115150",
+"ror": "01j7azy31",
+"ad": "Dr Sami Ulus Çocuk Sağlığı ve Hastalıkları Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 3038
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I56303344",
+"ror": "04knh8e66",
+"ad": "Aselsan (Turkey)",
+"tur": "company",
+"sehir": "Ankara",
+"yayin": 3017
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.0193,
+41.00196
+]
+},
+"properties": {
+"id": "I4210148263",
+"ror": "04760qd13",
+"ad": "GATA Haydarpaşa Eğitim Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 2951
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+42.45432,
+37.51393
+]
+},
+"properties": {
+"id": "I240986617",
+"ror": "01fcvkv23",
+"ad": "Şırnak University",
+"tur": "education",
+"sehir": "Şırnak",
+"yayin": 2900
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+43.74083,
+37.57444
+]
+},
+"properties": {
+"id": "I160534799",
+"ror": "00nddb461",
+"ad": "Hakkari University",
+"tur": "education",
+"sehir": "Hakkâri",
+"yayin": 2893
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210139404",
+"ror": "04v8ap992",
+"ad": "Lokman Hekim Üniversitesi",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 2814
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.47347,
+38.73764
+]
+},
+"properties": {
+"id": "I95293974",
+"ror": "00zdyy359",
+"ad": "Abdullah Gül University",
+"tur": "education",
+"sehir": "Kayseri",
+"yayin": 2811
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I165891364",
+"ror": "04dj8ng22",
+"ad": "Ufuk University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 2771
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405262973",
+"ror": "00tmg5839",
+"ad": "Ministry of Agriculture and Forestry",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 2749
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+41.23749,
+39.88976
+]
+},
+"properties": {
+"id": "I4210122976",
+"ror": "02srrbc50",
+"ad": "Erzurum Regional Training and Research Hospital",
+"tur": "healthcare",
+"sehir": "Erzurum",
+"yayin": 2744
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210155168",
+"ror": "05bt0cf40",
+"ad": "Prof. Dr. Cemil Taşcıoğlu Şehir Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 2668
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.05755,
+40.98577
+]
+},
+"properties": {
+"id": "I4210156249",
+"ror": "04f3vmh71",
+"ad": "Medeniyet Üniversitesi Göztepe Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 2660
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387153143",
+"ror": "02jqzm779",
+"ad": "Atlas Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 2649
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I2801662971",
+"ror": "025y36b60",
+"ad": "Ankara Sosyal Bilimler Üniversitesi",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 2633
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.8113,
+37.18355
+]
+},
+"properties": {
+"id": "I4210125526",
+"ror": "02zv5qf81",
+"ad": "Şanlıurfa Mehmet Akif İnan Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Sanliurfa",
+"yayin": 2588
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210147750",
+"ror": "054q9np86",
+"ad": "Kartal Koşuyolu High Specialization Training and Research Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 2551
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.49683,
+38.73695
+]
+},
+"properties": {
+"id": "I4387154747",
+"ror": "005zfy155",
+"ad": "Kayseri Üniversitesi",
+"tur": "education",
+"sehir": "Kayseri",
+"yayin": 2545
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.02178,
+41.004
+]
+},
+"properties": {
+"id": "I4210163693",
+"ror": "04v0wnx78",
+"ad": "Dr. Siyami Ersek Göğüs Kalp Ve Damar Cerrahisi Eğitim Ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 2528
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387152795",
+"ror": "00pcrxq11",
+"ad": "National Nanotechnology Research Center",
+"tur": "nonprofit",
+"sehir": "Ankara",
+"yayin": 2503
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.60247,
+37.02333
+]
+},
+"properties": {
+"id": "I4210098488",
+"ror": "00yeyhb94",
+"ad": "Antalya Bilim Üniversitesi",
+"tur": "education",
+"sehir": "Döşemealtı",
+"yayin": 2500
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.10419,
+40.97112
+]
+},
+"properties": {
+"id": "I4210166795",
+"ror": "05v7bbe50",
+"ad": "Fatih Sultan Mehmet Eğitim Ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 2497
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.00515,
+41.06537
+]
+},
+"properties": {
+"id": "I167138147",
+"ror": "023m35461",
+"ad": "Istanbul Bilim University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 2493
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210118602",
+"ror": "026qp7597",
+"ad": "Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 2483
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13872,
+38.42789
+]
+},
+"properties": {
+"id": "I4210090359",
+"ror": "00aff0y51",
+"ad": "Dr. Behçet Uz Çocuk Hastalıkları Hastanesi",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 2478
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.12578,
+38.39818
+]
+},
+"properties": {
+"id": "I4210138639",
+"ror": "02z7qcb63",
+"ad": "Izmir Bozyaka Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 2478
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.44616,
+37.86106
+]
+},
+"properties": {
+"id": "I4210123257",
+"ror": "020rayx20",
+"ad": "Konya Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Konya",
+"yayin": 2391
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.86194,
+40.98944
+]
+},
+"properties": {
+"id": "I4210085956",
+"ror": "007z4mw61",
+"ad": "Bakırköy Psychiatric Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 2389
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387152971",
+"ror": "01c9cnw16",
+"ad": "Ankara Medipol Üniversitesi",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 2381
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405255141",
+"ror": "02nj8cq30",
+"ad": "Ankara Dr. Abdurrahman Yurtaslan Oncology Training and Research Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 2353
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.05197,
+36.97744
+]
+},
+"properties": {
+"id": "I32172342",
+"ror": "00nt6ka44",
+"ad": "Çağ University",
+"tur": "education",
+"sehir": "Yenice",
+"yayin": 2267
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.36272,
+37.00494
+]
+},
+"properties": {
+"id": "I4210094594",
+"ror": "0086skx40",
+"ad": "Adana Hospital",
+"tur": "healthcare",
+"sehir": "Adana",
+"yayin": 2263
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.26245,
+40.88649
+]
+},
+"properties": {
+"id": "I4210108979",
+"ror": "01km88n73",
+"ad": "Marmara Üniversitesi Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 2232
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.21912,
+40.90185
+]
+},
+"properties": {
+"id": "I4210161067",
+"ror": "05msvfx67",
+"ad": "Gedik University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 2184
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.48464,
+37.87135
+]
+},
+"properties": {
+"id": "I4405257176",
+"ror": "04ze00805",
+"ad": "Konya City Hospital",
+"tur": "healthcare",
+"sehir": "Konya",
+"yayin": 2101
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210165999",
+"ror": "05wfna922",
+"ad": "Amerikan Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 1994
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210155103",
+"ror": "049xhb141",
+"ad": "Ostim Technical University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 1973
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I101840525",
+"ror": "02eq60031",
+"ad": "Piri Reis University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1956
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.02601,
+41.01501
+]
+},
+"properties": {
+"id": "I4210104067",
+"ror": "01h96am38",
+"ad": "Zeynep Kamil Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 1956
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.43068,
+40.80276
+]
+},
+"properties": {
+"id": "I4210124062",
+"ror": "02zcjdk53",
+"ad": "Tübitak National Metrology Institute",
+"tur": "facility",
+"sehir": "Gebze",
+"yayin": 1944
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210153358",
+"ror": "04fehsp44",
+"ad": "Liv Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 1922
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.75047,
+40.98086
+]
+},
+"properties": {
+"id": "I4210102057",
+"ror": "01jh1mm11",
+"ad": "Istanbul Florence Nightingale Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 1916
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210123170",
+"ror": "02y5xdw18",
+"ad": "Ibn Haldun University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1903
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85661,
+40.00229
+]
+},
+"properties": {
+"id": "I4210114532",
+"ror": "01r3kd649",
+"ad": "S.B. Keçiören Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 1879
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.81472,
+40.75694
+]
+},
+"properties": {
+"id": "I4405267836",
+"ror": "04mvk4p20",
+"ad": "Health Sciences University Derince Training and Research Hospital",
+"tur": "healthcare",
+"sehir": "Derince",
+"yayin": 1870
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210145459",
+"ror": "046khng05",
+"ad": "Gaziosmanpaşa Taksim Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 1860
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.73591,
+39.86581
+]
+},
+"properties": {
+"id": "I4210115551",
+"ror": "024q5j973",
+"ad": "Hacettepe University Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 1828
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.82516,
+39.97228
+]
+},
+"properties": {
+"id": "I6573832",
+"ror": "03r7b1f79",
+"ad": "Turgut Özal University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 1786
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.98359,
+41.03284
+]
+},
+"properties": {
+"id": "I4210109286",
+"ror": "01w9wgg77",
+"ad": "Istanbul Kent University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1760
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.3825,
+37.05944
+]
+},
+"properties": {
+"id": "I4387152122",
+"ror": "04nvpy675",
+"ad": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi",
+"tur": "education",
+"sehir": "Gaziantep",
+"yayin": 1749
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210147190",
+"ror": "03jjbp459",
+"ad": "Turkish Aerospace Industries (Turkey)",
+"tur": "company",
+"sehir": "Ankara",
+"yayin": 1747
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405267651",
+"ror": "03qweed85",
+"ad": "Mehmet Akif Ersoy Göğüs Kalp ve Damar Cerrahisi Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 1700
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.91484,
+41.00211
+]
+},
+"properties": {
+"id": "I4210131035",
+"ror": "03700pg61",
+"ad": "Yedikule Teaching Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 1686
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I2802529618",
+"ror": "00g241p78",
+"ad": "Istanbul Topkapi University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1676
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I3132756774",
+"ror": "00xf89h18",
+"ad": "Fenerbahçe University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1667
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.59086,
+39.75118
+]
+},
+"properties": {
+"id": "I4210091745",
+"ror": "00czdkn85",
+"ad": "Eskişehir City Hospital",
+"tur": "healthcare",
+"sehir": "Eskişehir",
+"yayin": 1623
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4403386742",
+"ror": "03rcf8m81",
+"ad": "İzmir Şehir Hastanesi",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 1614
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210101260",
+"ror": "017bbc354",
+"ad": "Türkisch-Deutsche Universität",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1605
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.06013,
+40.19559
+]
+},
+"properties": {
+"id": "I4405265970",
+"ror": "02ynkzm22",
+"ad": "Bursa City Hospital",
+"tur": "healthcare",
+"sehir": "Bursa",
+"yayin": 1599
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.23187,
+41.00244
+]
+},
+"properties": {
+"id": "I4405267488",
+"ror": "02zq68606",
+"ad": "Sancaktepe Şehit Prof. Dr. İlhan Varank Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Sancaktepe",
+"yayin": 1599
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.01611,
+39.74833
+]
+},
+"properties": {
+"id": "I4387154028",
+"ror": "05s32j989",
+"ad": "Sivas Bilim ve Teknoloji Üniversitesi",
+"tur": "education",
+"sehir": "Sivas",
+"yayin": 1547
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.02431,
+38.33936
+]
+},
+"properties": {
+"id": "I132257509",
+"ror": "013h3xr51",
+"ad": "Izmir University",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 1546
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.21403,
+38.45425
+]
+},
+"properties": {
+"id": "I4210163725",
+"ror": "05xv0p989",
+"ad": "Ege Üniversitesi Tıp Fakültesi Hastanesi",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 1535
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.44559,
+40.78635
+]
+},
+"properties": {
+"id": "I4210141511",
+"ror": "057kvja37",
+"ad": "TUBITAK BILGEM",
+"tur": "government",
+"sehir": "Gebze",
+"yayin": 1528
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387153443",
+"ror": "03q8sby79",
+"ad": "İstanbul Esenyurt Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1507
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210138939",
+"ror": "04fbjgg20",
+"ad": "Yüksek İhtisas Üniversitesi",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 1489
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.63886,
+36.81196
+]
+},
+"properties": {
+"id": "I4405267937",
+"ror": "053mrpy11",
+"ad": "Mersin Şehir Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Mersin",
+"yayin": 1473
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.32531,
+36.98615
+]
+},
+"properties": {
+"id": "I4210098747",
+"ror": "00zydn239",
+"ad": "Adana Numune Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Adana",
+"yayin": 1465
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.91199,
+38.6296
+]
+},
+"properties": {
+"id": "I4210108073",
+"ror": "01zx17h33",
+"ad": "Cappadocia University",
+"tur": "education",
+"sehir": "Ürgüp",
+"yayin": 1452
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387152793",
+"ror": "04g197z90",
+"ad": "Maden Tetkik ve Arama Genel Müdürlüğü",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 1444
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.22768,
+38.67952
+]
+},
+"properties": {
+"id": "I4210144819",
+"ror": "03dwvx056",
+"ad": "Elazığ Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Elâzığ",
+"yayin": 1443
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210155097",
+"ror": "049aadf12",
+"ad": "Bezmiâlem Vakıf Üniversitesi Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 1439
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.84122,
+39.96462
+]
+},
+"properties": {
+"id": "I4210138368",
+"ror": "037ze7373",
+"ad": "Etlik Zübeyde Hanım Kadın Hastalıkları Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 1419
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387153344",
+"ror": "008rwr521",
+"ad": "Istanbul Health and Technology University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1403
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I1301968116",
+"ror": "05jz51y94",
+"ad": "MEF University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1391
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85475,
+39.91363
+]
+},
+"properties": {
+"id": "I2799953620",
+"ror": "015dfn538",
+"ad": "Turkish Armed Forces",
+"tur": "government",
+"sehir": "Çankaya",
+"yayin": 1386
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210104389",
+"ror": "014bh1q35",
+"ad": "Istanbul 29 Mayis University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1360
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.76111,
+39.90665
+]
+},
+"properties": {
+"id": "I4210088207",
+"ror": "007x4cq57",
+"ad": "Directorate of Religious Affairs",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 1352
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405280879",
+"ror": "03j1wrb54",
+"ad": "Koç Üniversitesi Translasyonel Tıp Araştırma Merkezi",
+"tur": "facility",
+"sehir": "Istanbul",
+"yayin": 1349
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.4276,
+38.3401
+]
+},
+"properties": {
+"id": "I4210142006",
+"ror": "0449k9183",
+"ad": "Turgut Özal Tıp Merkezi",
+"tur": "healthcare",
+"sehir": "Malatya",
+"yayin": 1315
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4405261022",
+"ror": "04n6j6456",
+"ad": "Izmir Biomedicine and Genome Center",
+"tur": "government",
+"sehir": "Izmir",
+"yayin": 1312
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.84444,
+39.95201
+]
+},
+"properties": {
+"id": "I4210087048",
+"ror": "0011v4420",
+"ad": "Zübeyde Hanim Maternity Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 1311
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.63886,
+36.81196
+]
+},
+"properties": {
+"id": "I12685407",
+"ror": "040zce739",
+"ad": "Toros University",
+"tur": "education",
+"sehir": "Mersin",
+"yayin": 1306
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I157637111",
+"ror": "05syseh24",
+"ad": "Naval Academy",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1260
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.83165,
+39.92636
+]
+},
+"properties": {
+"id": "I4210127769",
+"ror": "0313f3w77",
+"ad": "Başkent University Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 1246
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.28117,
+38.3493
+]
+},
+"properties": {
+"id": "I4210149416",
+"ror": "047xgg150",
+"ad": "Malatya Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Malatya",
+"yayin": 1244
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.27629,
+37.76441
+]
+},
+"properties": {
+"id": "I4405273160",
+"ror": "05ch45381",
+"ad": "Adıyaman Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Adıyaman",
+"yayin": 1220
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.06222,
+41.06333
+]
+},
+"properties": {
+"id": "I2802243403",
+"ror": "012set728",
+"ad": "Kandilli Observatory and Earthquake Research Institute",
+"tur": "facility",
+"sehir": "Istanbul",
+"yayin": 1174
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85233,
+39.93929
+]
+},
+"properties": {
+"id": "I202575966",
+"ror": "01h4f0m46",
+"ad": "Central Bank of the Republic of Turkey",
+"tur": "other",
+"sehir": "Ankara",
+"yayin": 1150
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.36668,
+37.07181
+]
+},
+"properties": {
+"id": "I4210135744",
+"ror": "04a94ee43",
+"ad": "Sanko University",
+"tur": "education",
+"sehir": "Gaziantep",
+"yayin": 1147
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4210133502",
+"ror": "03mq2kf66",
+"ad": "HSU Dr. Suat Seren Chest Diseases and Chest Surgery Training and Research Hospital",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 1142
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210145505",
+"ror": "055p14r26",
+"ad": "University of Turkish Aeronautical Association",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 1109
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.72694,
+41.005
+]
+},
+"properties": {
+"id": "I1329879541",
+"ror": "00pv8s374",
+"ad": "Avrasya University",
+"tur": "education",
+"sehir": "Trabzon",
+"yayin": 1102
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I99312532",
+"ror": "01psaa030",
+"ad": "Turkish Air Force Academy",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 1084
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.48528,
+38.73222
+]
+},
+"properties": {
+"id": "I2801336597",
+"ror": "030xrqd09",
+"ad": "Nuh Naci Yazgan University",
+"tur": "education",
+"sehir": "Kayseri",
+"yayin": 1072
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.03291,
+38.3942
+]
+},
+"properties": {
+"id": "I4210117318",
+"ror": "02d1ved90",
+"ad": "Dokuz Eylül Üniversitesi Hastanesi",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 1071
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.07861,
+37.78418
+]
+},
+"properties": {
+"id": "I4210137267",
+"ror": "0364a8z71",
+"ad": "Denizli Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Denizli",
+"yayin": 1068
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94354,
+41.01275
+]
+},
+"properties": {
+"id": "I4210137280",
+"ror": "040epzy68",
+"ad": "Istanbul Memorial Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 1059
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.87201,
+39.93723
+]
+},
+"properties": {
+"id": "I4210150733",
+"ror": "045d4f586",
+"ad": "Ulucanlar Göz Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 1040
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.3825,
+37.05944
+]
+},
+"properties": {
+"id": "I4405263245",
+"ror": "04ak60v12",
+"ad": "Gaziantep Şehir Hastanesi",
+"tur": "healthcare",
+"sehir": "Gaziantep",
+"yayin": 1028
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85027,
+39.91811
+]
+},
+"properties": {
+"id": "I4210121093",
+"ror": "03nrb5p64",
+"ad": "Ministry of Justice",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 1022
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I72258905",
+"ror": "05hp77p11",
+"ad": "Turkish Atomic Energy Authority",
+"tur": "other",
+"sehir": "Ankara",
+"yayin": 1000
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.77862,
+41.0351
+]
+},
+"properties": {
+"id": "I4210137515",
+"ror": "03waxp229",
+"ad": "Acıbadem University Atakent Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 999
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.92641,
+37.5847
+]
+},
+"properties": {
+"id": "I4387156072",
+"ror": "022ge7714",
+"ad": "Istiklal University of Science and Technology",
+"tur": "education",
+"sehir": "Kahramanmaraş",
+"yayin": 984
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.88611,
+39.64917
+]
+},
+"properties": {
+"id": "I4405263404",
+"ror": "00ecsta29",
+"ad": "Balıkesir Atatürk City Hospital",
+"tur": "healthcare",
+"sehir": "Balıkesir",
+"yayin": 960
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387154963",
+"ror": "05av6y173",
+"ad": "TC İstanbul Rumeli Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 954
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.86268,
+39.9179
+]
+},
+"properties": {
+"id": "I376670",
+"ror": "00aqt9352",
+"ad": "Turkish Academy of Sciences",
+"tur": "government",
+"sehir": "Çankaya",
+"yayin": 900
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210112969",
+"ror": "023e6jq80",
+"ad": "Güven Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 893
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I94871006",
+"ror": "058ya6669",
+"ad": "Turkish Military Academy",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 882
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.84478,
+39.91926
+]
+},
+"properties": {
+"id": "I181033969",
+"ror": "03p6h3k49",
+"ad": "Police Academy",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 877
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.10364,
+40.9688
+]
+},
+"properties": {
+"id": "I4210150802",
+"ror": "05vzbfc95",
+"ad": "Yeditepe University Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 877
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I13419840",
+"ror": "020ddy191",
+"ad": "Istanbul Şehir University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 869
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.97163,
+40.55652
+]
+},
+"properties": {
+"id": "I4210092943",
+"ror": "00g212534",
+"ad": "Hitit Üniversitesi Çorum Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Çorum",
+"yayin": 866
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.97264,
+41.06169
+]
+},
+"properties": {
+"id": "I4210112332",
+"ror": "021e99k21",
+"ad": "Memorial Sisli Hospital",
+"tur": "healthcare",
+"sehir": "Şişli",
+"yayin": 835
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4387152873",
+"ror": "04a7vn235",
+"ad": "İzmir Tınaztepe Üniversitesi",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 833
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210146749",
+"ror": "04cdzx077",
+"ad": "Ministry of Food Agriculture and Livestock",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 832
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.48464,
+37.87135
+]
+},
+"properties": {
+"id": "I2799958217",
+"ror": "02zcjqq51",
+"ad": "Konya Food and Agriculture University",
+"tur": "education",
+"sehir": "Konya",
+"yayin": 813
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.82311,
+39.93393
+]
+},
+"properties": {
+"id": "I4210123976",
+"ror": "02qhp8q93",
+"ad": "Gazi Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 802
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210117650",
+"ror": "02peq7p80",
+"ad": "Beyoglu Goz Egitim ve Arastirma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 792
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210112365",
+"ror": "01wmq0x68",
+"ad": "Beykoz Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 775
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405260380",
+"ror": "03nt0pm37",
+"ad": "Roketsan",
+"tur": "company",
+"sehir": "Ankara",
+"yayin": 752
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.18156,
+38.44899
+]
+},
+"properties": {
+"id": "I334480368",
+"ror": "03gdf8x58",
+"ad": "Şifa University",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 750
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405267692",
+"ror": "03xdyqc79",
+"ad": "İstanbul Fizik Tedavi ve Rehabilitasyon Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 748
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210105427",
+"ror": "0174skq71",
+"ad": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 747
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405252924",
+"ror": "004cv0665",
+"ad": "Yildirim Beyazit University Yenimahalle Education and Research Hospital",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 746
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405255448",
+"ror": "030z8x523",
+"ad": "Sincan Training and Research Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 743
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.66502,
+36.89916
+]
+},
+"properties": {
+"id": "I4210109412",
+"ror": "01phydj90",
+"ad": "Akdeniz University Hospital",
+"tur": "healthcare",
+"sehir": "Antalya",
+"yayin": 733
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210123076",
+"ror": "0331qyx19",
+"ad": "Institut Français d'Études Anatoliennes",
+"tur": "facility",
+"sehir": "Istanbul",
+"yayin": 717
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85673,
+39.93161
+]
+},
+"properties": {
+"id": "I4210100500",
+"ror": "00hwsxp30",
+"ad": "Ankara Fizik Tedavi ve Rehabilitasyon Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 716
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387154959",
+"ror": "03hda5c25",
+"ad": "Gaziosmanpaşa Eğitim Ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 704
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.48669,
+37.99088
+]
+},
+"properties": {
+"id": "I4210090221",
+"ror": "00acd3d73",
+"ad": "Konya Numune Hastanesi",
+"tur": "healthcare",
+"sehir": "Konya",
+"yayin": 692
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.81541,
+39.90347
+]
+},
+"properties": {
+"id": "I4210099441",
+"ror": "012ga1w05",
+"ad": "Memorial Ankara Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 688
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.49222,
+37.8842
+]
+},
+"properties": {
+"id": "I3129561438",
+"ror": "00zv6rh96",
+"ad": "Mevlana University",
+"tur": "education",
+"sehir": "Selçuklu",
+"yayin": 673
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387156134",
+"ror": "04tbgt398",
+"ad": "Jandarma ve Sahil Güvenlik Akademisi",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 672
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405273177",
+"ror": "05debk536",
+"ad": "Turkish Petroleum Corporation (Turkey)",
+"tur": "company",
+"sehir": "Ankara",
+"yayin": 662
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+33.215,
+37.18111
+]
+},
+"properties": {
+"id": "I4405267207",
+"ror": "01nvg7v70",
+"ad": "Karaman Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Karaman",
+"yayin": 652
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.50936,
+39.76137
+]
+},
+"properties": {
+"id": "I4210098705",
+"ror": "00xgg4d44",
+"ad": "Erzincan Mengücek Gazi Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Erzincan",
+"yayin": 648
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.29958,
+36.98014
+]
+},
+"properties": {
+"id": "I164633055",
+"ror": "03nx1r778",
+"ad": "Zirve University",
+"tur": "education",
+"sehir": "Gaziantep",
+"yayin": 630
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387152954",
+"ror": "04zsc3j83",
+"ad": "Ministry of Culture and Tourism",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 628
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.86268,
+39.9179
+]
+},
+"properties": {
+"id": "I4210165741",
+"ror": "05ty9g711",
+"ad": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+"tur": "government",
+"sehir": "Çankaya",
+"yayin": 588
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+31.99982,
+36.54375
+]
+},
+"properties": {
+"id": "I4210116999",
+"ror": "02sbnnp08",
+"ad": "Alanya University",
+"tur": "education",
+"sehir": "Alanya",
+"yayin": 584
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405262793",
+"ror": "056f75089",
+"ad": "Plant Protection Central Research Institute",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 582
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+31.16389,
+40.83889
+]
+},
+"properties": {
+"id": "I4405267321",
+"ror": "026q76j62",
+"ad": "Düzce Atatürk Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Düzce",
+"yayin": 576
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.68251,
+39.94289
+]
+},
+"properties": {
+"id": "I4210166043",
+"ror": "04kt0yt69",
+"ad": "Etimesgut Asker Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 571
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.5,
+38.16667
+]
+},
+"properties": {
+"id": "I4405260540",
+"ror": "03xe1kn47",
+"ad": "SBÜ Beyhekim Training and Research Hospital",
+"tur": "education",
+"sehir": "Konya",
+"yayin": 570
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.81115,
+39.91062
+]
+},
+"properties": {
+"id": "I4210089555",
+"ror": "0084g8g60",
+"ad": "Bayındır Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 564
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.72694,
+41.005
+]
+},
+"properties": {
+"id": "I4405255127",
+"ror": "02n6s8k31",
+"ad": "Su Ürünleri Merkez Araştırma Enstitüsü",
+"tur": "government",
+"sehir": "Trabzon",
+"yayin": 554
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405259662",
+"ror": "02h7ap815",
+"ad": "DSI Genel Mudurlugu",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 547
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.90015,
+40.64574
+]
+},
+"properties": {
+"id": "I4387155008",
+"ror": "016dcc221",
+"ad": "Kocaeli Sağlık ve Teknoloji Üniversitesi",
+"tur": "education",
+"sehir": "Başiskele",
+"yayin": 539
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.69556,
+36.90812
+]
+},
+"properties": {
+"id": "I4405258829",
+"ror": "018vqs433",
+"ad": "Antalya Şehi̇r Hastanesi̇",
+"tur": "healthcare",
+"sehir": "Antalya",
+"yayin": 530
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.71222,
+38.625
+]
+},
+"properties": {
+"id": "I4405267670",
+"ror": "03tdcj364",
+"ad": "Nevşehir Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Nevşehir",
+"yayin": 524
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.11811,
+40.95529
+]
+},
+"properties": {
+"id": "I4210154164",
+"ror": "051vt5y84",
+"ad": "Turkcell (Turkey)",
+"tur": "company",
+"sehir": "Istanbul",
+"yayin": 522
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405260231",
+"ror": "03ep77119",
+"ad": "Istanbul Provincial Health Directorate",
+"tur": "government",
+"sehir": "Istanbul",
+"yayin": 520
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I53150469",
+"ror": "01h4kpz66",
+"ad": "Feza Gürsey Institute",
+"tur": "facility",
+"sehir": "Istanbul",
+"yayin": 514
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.04301,
+41.00705
+]
+},
+"properties": {
+"id": "I4210138148",
+"ror": "0457yg222",
+"ad": "Acıbadem Kadıköy Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 501
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.3361,
+41.27976
+]
+},
+"properties": {
+"id": "I4405253952",
+"ror": "018681541",
+"ad": "Black Sea Agricultural Research Institute",
+"tur": "government",
+"sehir": "Samsun",
+"yayin": 499
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387154473",
+"ror": "05qvd2e93",
+"ad": "Taksim Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 491
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.05369,
+41.09606
+]
+},
+"properties": {
+"id": "I4210105494",
+"ror": "01pqs5k49",
+"ad": "Baltalimanı Kemik Hastalıkları Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 487
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.05172,
+38.48993
+]
+},
+"properties": {
+"id": "I4210143914",
+"ror": "0599zba67",
+"ad": "Kent Hastanesi",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 487
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.84176,
+39.86093
+]
+},
+"properties": {
+"id": "I4387152199",
+"ror": "041vwqc20",
+"ad": "Ankara Bilim Üniversitesi",
+"tur": "education",
+"sehir": "Çankaya",
+"yayin": 472
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.83862,
+39.93281
+]
+},
+"properties": {
+"id": "I4210092500",
+"ror": "002famp79",
+"ad": "Türk Telekom (Turkey)",
+"tur": "company",
+"sehir": "Ankara",
+"yayin": 466
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.31661,
+37.05771
+]
+},
+"properties": {
+"id": "I4210093023",
+"ror": "00f4kgf41",
+"ad": "Gaziantep Children's Hospital",
+"tur": "healthcare",
+"sehir": "Gaziantep",
+"yayin": 461
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.20549,
+38.68084
+]
+},
+"properties": {
+"id": "I4210130452",
+"ror": "02tdhvw55",
+"ad": "Fırat Üniversitesi Hastanesi",
+"tur": "healthcare",
+"sehir": "Elâzığ",
+"yayin": 453
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.01092,
+39.74495
+]
+},
+"properties": {
+"id": "I4210107944",
+"ror": "01myv5196",
+"ad": "Sivas State Hospital",
+"tur": "healthcare",
+"sehir": "Sivas",
+"yayin": 445
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387152615",
+"ror": "01khqgw87",
+"ad": "İstanbul Galata Üniversitesi",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 445
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.63886,
+36.81196
+]
+},
+"properties": {
+"id": "I4387153358",
+"ror": "05cv8rb65",
+"ad": "Kıbrıs Sağlık ve Toplum Bilimleri Üniversitesi",
+"tur": "education",
+"sehir": "Mersin",
+"yayin": 438
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94093,
+41.04819
+]
+},
+"properties": {
+"id": "I4210125697",
+"ror": "02z0n2g81",
+"ad": "Arçelik (Turkey)",
+"tur": "company",
+"sehir": "Istanbul",
+"yayin": 434
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.82963,
+40.99355
+]
+},
+"properties": {
+"id": "I4210139830",
+"ror": "03mz9mq20",
+"ad": "Adli Tıp Kurumu",
+"tur": "government",
+"sehir": "Istanbul",
+"yayin": 412
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387155009",
+"ror": "01zx3qf22",
+"ad": "Ministry of Treasury and Finance",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 412
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85202,
+39.91478
+]
+},
+"properties": {
+"id": "I4210107619",
+"ror": "01pfrv343",
+"ad": "Ministry of the Interior",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 408
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.88222,
+40.37528
+]
+},
+"properties": {
+"id": "I4387154996",
+"ror": "05khk0h97",
+"ad": "Mudanya Üniversitesi",
+"tur": "education",
+"sehir": "Mudanya",
+"yayin": 405
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.96401,
+41.03291
+]
+},
+"properties": {
+"id": "I4210120358",
+"ror": "02pb4g840",
+"ad": "Kasımpaşa Asker Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 399
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210146988",
+"ror": "050svx916",
+"ad": "Dünyagöz Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 398
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I149028718",
+"ror": "0251p9z15",
+"ad": "Gediz University",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 397
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4210151063",
+"ror": "05g59tn70",
+"ad": "İzmir Kavram Meslek Yüksekokulu",
+"tur": "education",
+"sehir": "Izmir",
+"yayin": 391
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.03778,
+41.11042
+]
+},
+"properties": {
+"id": "I2799666402",
+"ror": "018kq8f36",
+"ad": "Borsa Istanbul (Turkey)",
+"tur": "company",
+"sehir": "Istanbul",
+"yayin": 390
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387155408",
+"ror": "02awp8a87",
+"ad": "Türkiye Büyük Millet Meclisi",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 388
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.5144,
+41.02844
+]
+},
+"properties": {
+"id": "I4210139148",
+"ror": "04mc4md34",
+"ad": "Rize Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Rize",
+"yayin": 387
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.69556,
+36.90812
+]
+},
+"properties": {
+"id": "I4387154678",
+"ror": "02260en58",
+"ad": "Antalya Belek Üni̇versi̇tesi̇",
+"tur": "education",
+"sehir": "Antalya",
+"yayin": 385
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+43.04015,
+39.71467
+]
+},
+"properties": {
+"id": "I4405260573",
+"ror": "03z879s51",
+"ad": "Ağrı Eğitim ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ağrı",
+"yayin": 383
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85738,
+39.95375
+]
+},
+"properties": {
+"id": "I4210088670",
+"ror": "003xfve38",
+"ad": "Ankara Mevki Asker Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 378
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.27693,
+40.65501
+]
+},
+"properties": {
+"id": "I4405272623",
+"ror": "04f525v13",
+"ad": "Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü",
+"tur": "government",
+"sehir": "Yalova",
+"yayin": 378
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.31463,
+36.99532
+]
+},
+"properties": {
+"id": "I4210163811",
+"ror": "05g2amy04",
+"ad": "Acıbadem Adana Hospital",
+"tur": "healthcare",
+"sehir": "Adana",
+"yayin": 375
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+33.66667,
+41.5
+]
+},
+"properties": {
+"id": "I4405265218",
+"ror": "046mx8f45",
+"ad": "Kastamonu Education and Research Hospital",
+"tur": "healthcare",
+"sehir": "Kastamonu",
+"yayin": 372
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4405294437",
+"ror": "04cfkg661",
+"ad": "Medical Park İzmir Hastanesi",
+"tur": "healthcare",
+"sehir": "Izmir",
+"yayin": 369
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.49104,
+39.75238
+]
+},
+"properties": {
+"id": "I4210087669",
+"ror": "001v19997",
+"ad": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi Hastanesi",
+"tur": "healthcare",
+"sehir": "Eskişehir",
+"yayin": 364
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.27067,
+40.96072
+]
+},
+"properties": {
+"id": "I4210154947",
+"ror": "04h48jk55",
+"ad": "Ford Otosan (Turkey)",
+"tur": "company",
+"sehir": "Sultanbeyli",
+"yayin": 364
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.76841,
+40.99272
+]
+},
+"properties": {
+"id": "I4210148959",
+"ror": "0573hvw69",
+"ad": "Farabi Hastanesi",
+"tur": "healthcare",
+"sehir": "Trabzon",
+"yayin": 362
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387154215",
+"ror": "03470g923",
+"ad": "Ankara Müzik ve Güzel Sanatlar Üniversitesi",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 352
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.32531,
+36.98615
+]
+},
+"properties": {
+"id": "I4391012566",
+"ror": "02cwcxm13",
+"ad": "Seyhan Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Adana",
+"yayin": 350
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4401200303",
+"ror": "04n9e8n41",
+"ad": "Aile ve Sosyal Hizmetler Bakanlığı",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 346
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.80252,
+39.91709
+]
+},
+"properties": {
+"id": "I4210163458",
+"ror": "05fc6mp70",
+"ad": "General Directorate of Forestry",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 334
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.03278,
+41.01413
+]
+},
+"properties": {
+"id": "I4210105784",
+"ror": "01rbmhr75",
+"ad": "Istanbul Metropolitan Municipality",
+"tur": "government",
+"sehir": "Istanbul",
+"yayin": 332
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+26.41271,
+40.15552
+]
+},
+"properties": {
+"id": "I4210094317",
+"ror": "00q74jp45",
+"ad": "Canakkale Onsekiz Mart Universitesi Tip Fakultesi Hastanesi",
+"tur": "healthcare",
+"sehir": "Çanakkale",
+"yayin": 330
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.76545,
+39.91167
+]
+},
+"properties": {
+"id": "I4210161153",
+"ror": "04fpsr797",
+"ad": "Intergen (Turkey)",
+"tur": "company",
+"sehir": "Ankara",
+"yayin": 330
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4405263252",
+"ror": "04cbh4w91",
+"ad": "Aegean Agricultural Research Institute",
+"tur": "government",
+"sehir": "Izmir",
+"yayin": 313
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.16389,
+39.14583
+]
+},
+"properties": {
+"id": "I4405260691",
+"ror": "044ey1506",
+"ad": "Kirsehir Training and Research Hospital",
+"tur": "healthcare",
+"sehir": "Kırşehir",
+"yayin": 312
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.2112,
+40.26603
+]
+},
+"properties": {
+"id": "I4210122189",
+"ror": "02mktny84",
+"ad": "Bayburt State Hospital",
+"tur": "healthcare",
+"sehir": "Bayburt",
+"yayin": 307
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.63886,
+36.81196
+]
+},
+"properties": {
+"id": "I4405257798",
+"ror": "05pf27s53",
+"ad": "Alata Bahçe Kültürleri̇ Araştirma Ensti̇tüsü Müdürlüğü",
+"tur": "government",
+"sehir": "Mersin",
+"yayin": 307
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.10749,
+37.74213
+]
+},
+"properties": {
+"id": "I4210156618",
+"ror": "053gjjp11",
+"ad": "Pamukkale Üniversitesi Hastaneleri",
+"tur": "healthcare",
+"sehir": "Denizli",
+"yayin": 300
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85675,
+40.00015
+]
+},
+"properties": {
+"id": "I4210154388",
+"ror": "054876c03",
+"ad": "Ankara Atatürk Göğüs Hastalıkları Ve Göğüs Cerrahisi Eğitim Ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 299
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+44.045,
+39.92371
+]
+},
+"properties": {
+"id": "I4405260196",
+"ror": "03d0hna29",
+"ad": "Igdir State Hospital",
+"tur": "healthcare",
+"sehir": "Iğdır",
+"yayin": 287
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387155918",
+"ror": "029gp4d26",
+"ad": "Ankara 29 Mayis State Hospital",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 278
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.48464,
+37.87135
+]
+},
+"properties": {
+"id": "I4405260276",
+"ror": "03gwg9503",
+"ad": "Konya Meram State Hospital",
+"tur": "healthcare",
+"sehir": "Konya",
+"yayin": 273
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405267194",
+"ror": "01m2e2v27",
+"ad": "Bahçeci Sağlık Grubu",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 268
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.55163,
+38.71239
+]
+},
+"properties": {
+"id": "I3132082138",
+"ror": "05wasnw28",
+"ad": "Meliksah University",
+"tur": "education",
+"sehir": "Kayseri",
+"yayin": 265
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387155962",
+"ror": "04htnem03",
+"ad": "Türkiye Enerji Nükleer ve Maden Araştırma Kurumu",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 264
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+31.99439,
+36.54717
+]
+},
+"properties": {
+"id": "I4210155640",
+"ror": "04tp7cf63",
+"ad": "Başkent University Alanya Hospital",
+"tur": "healthcare",
+"sehir": "Alanya",
+"yayin": 261
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.23776,
+37.92026
+]
+},
+"properties": {
+"id": "I4210109569",
+"ror": "01z7mq587",
+"ad": "Diyarbakır Askeri Hastanesi",
+"tur": "healthcare",
+"sehir": "Diyarbakır",
+"yayin": 257
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.92641,
+37.5847
+]
+},
+"properties": {
+"id": "I4405258191",
+"ror": "008sahv08",
+"ad": "Doğu Akdeniz Geçit Kuşağı Tarımsal Araştırma Enstitüsü",
+"tur": "government",
+"sehir": "Kahramanmaraş",
+"yayin": 257
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210112940",
+"ror": "01xspp494",
+"ad": "Ministry of Science, Industry and Technology",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 256
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+41.26288,
+39.88126
+]
+},
+"properties": {
+"id": "I4210087659",
+"ror": "002x0mf51",
+"ad": "Mareşal Çakmak Askeri Hastanesi",
+"tur": "healthcare",
+"sehir": "Erzurum",
+"yayin": 254
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405258508",
+"ror": "00s8zfe75",
+"ad": "Afet Ve Aci̇l Durum Yöneti̇mi̇ Başkanliği",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 253
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405262220",
+"ror": "023t3yx44",
+"ad": "Siemens (Türkiye)",
+"tur": "company",
+"sehir": "Istanbul",
+"yayin": 247
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.25484,
+37.94141
+]
+},
+"properties": {
+"id": "I4210097962",
+"ror": "00zjtek40",
+"ad": "Dicle Üniversitesi Hastaneleri",
+"tur": "healthcare",
+"sehir": "Diyarbakır",
+"yayin": 245
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.37044,
+37.07484
+]
+},
+"properties": {
+"id": "I4210113973",
+"ror": "0298vzs36",
+"ad": "Medical Park Gaziantep Hospital",
+"tur": "healthcare",
+"sehir": "Gaziantep",
+"yayin": 245
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210146513",
+"ror": "046h96256",
+"ad": "İstanbul Pendik Veteriner Kontrol Enstitüsü",
+"tur": "government",
+"sehir": "Istanbul",
+"yayin": 245
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.51254,
+38.02066
+]
+},
+"properties": {
+"id": "I4210135538",
+"ror": "04gx7mb59",
+"ad": "Selçuk Üniversitesi Tıp Fakültesi Hastanesi",
+"tur": "healthcare",
+"sehir": "Konya",
+"yayin": 237
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210155073",
+"ror": "0486zdp77",
+"ad": "AVL (Turkey)",
+"tur": "company",
+"sehir": "Istanbul",
+"yayin": 237
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.72861,
+39.84238
+]
+},
+"properties": {
+"id": "I4210106197",
+"ror": "02c3nsj20",
+"ad": "Beytepe Asker Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 234
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.42647,
+38.61202
+]
+},
+"properties": {
+"id": "I4210133924",
+"ror": "03jzx6k15",
+"ad": "Manisa Celal Bayar Üniversitesi Hafsa Sultan Hastanesi",
+"tur": "healthcare",
+"sehir": "Manisa",
+"yayin": 228
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.06207,
+40.25983
+]
+},
+"properties": {
+"id": "I4210162904",
+"ror": "05jfpn078",
+"ad": "Türk Otomobil Fabrikası (Turkey)",
+"tur": "company",
+"sehir": "Istanbul",
+"yayin": 225
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+39.22321,
+38.67431
+]
+},
+"properties": {
+"id": "I4405267881",
+"ror": "04v6d8j39",
+"ad": "Elazığ Ruh Sağlığı ve Hastalıkları Hastanesi",
+"tur": "healthcare",
+"sehir": "Elâzığ",
+"yayin": 225
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.33529,
+36.82459
+]
+},
+"properties": {
+"id": "I4210098704",
+"ror": "00xfgvj95",
+"ad": "TÜBİTAK National Observatory",
+"tur": "facility",
+"sehir": "Kumluca",
+"yayin": 221
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.36937,
+41.23173
+]
+},
+"properties": {
+"id": "I264664839",
+"ror": "052zrr036",
+"ad": "Canik Başarı University",
+"tur": "education",
+"sehir": "Samsun",
+"yayin": 219
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405266377",
+"ror": "02jfryy43",
+"ad": "Ministry of Trade",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 217
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.85969,
+37.85442
+]
+},
+"properties": {
+"id": "I4210141189",
+"ror": "04v84qq53",
+"ad": "Aydın Adnan Menderes Üniversitesi Uygulama ve Araştırma Hastanesi",
+"tur": "healthcare",
+"sehir": "Aydin",
+"yayin": 215
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.12998,
+40.18843
+]
+},
+"properties": {
+"id": "I3003364",
+"ror": "04zvnyb42",
+"ad": "Bursa Orhangazi University",
+"tur": "education",
+"sehir": "Bursa",
+"yayin": 210
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210147971",
+"ror": "03wewq802",
+"ad": "Arnavutköy Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 206
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.84174,
+39.9163
+]
+},
+"properties": {
+"id": "I1344118625",
+"ror": "01rakqm07",
+"ad": "General Directorate of Highways",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 202
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+42.70222,
+41.10871
+]
+},
+"properties": {
+"id": "I4405286595",
+"ror": "02k1ws452",
+"ad": "Ardahan Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Ardahan",
+"yayin": 197
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.91667,
+40.91667
+]
+},
+"properties": {
+"id": "I4405260813",
+"ror": "04aan8w11",
+"ad": "Metropolitan Municipality of Kocaeli",
+"tur": "government",
+"sehir": "Kocaeli",
+"yayin": 188
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.82405,
+39.9163
+]
+},
+"properties": {
+"id": "I4210093907",
+"ror": "00rs2nc95",
+"ad": "Ministry of Transport, Maritime Affairs and Communications",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 187
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210103784",
+"ror": "025rbqk82",
+"ad": "Small and Medium Enterprises Development Organization",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 182
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210165505",
+"ror": "05t5p0m89",
+"ad": "Turkish Society of Cardiology",
+"tur": "nonprofit",
+"sehir": "Istanbul",
+"yayin": 181
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+43.04015,
+39.71467
+]
+},
+"properties": {
+"id": "I4405255753",
+"ror": "03ctfnk02",
+"ad": "Dr. Yaşar Eryilmaz Doğubeyazit Devlet Hastanesi̇",
+"tur": "healthcare",
+"sehir": "Ağrı",
+"yayin": 181
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405263018",
+"ror": "01dqr2815",
+"ad": "LÖSANTE Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 180
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+40.24034,
+37.91985
+]
+},
+"properties": {
+"id": "I4210127836",
+"ror": "034zcbh25",
+"ad": "Ergani Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Diyarbakır",
+"yayin": 179
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I2802357628",
+"ror": "00j1q0b46",
+"ad": "Council of Higher Education",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 178
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.80903,
+39.79043
+]
+},
+"properties": {
+"id": "I4210127199",
+"ror": "03fs0qz59",
+"ad": "Türksat (Turkey)",
+"tur": "company",
+"sehir": "Gölbaşı",
+"yayin": 177
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405252658",
+"ror": "02jkz0640",
+"ad": "Türkiye Radyo ve Televizyon Kurumu",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 177
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.10137,
+41.03291
+]
+},
+"properties": {
+"id": "I4210092368",
+"ror": "00hhtwx28",
+"ad": "Npistanbul Brain Hospital",
+"tur": "healthcare",
+"sehir": "Ümraniye",
+"yayin": 174
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.13838,
+38.41273
+]
+},
+"properties": {
+"id": "I4405281227",
+"ror": "042gez265",
+"ad": "İzmir Bornova Veteriner Kontrol Enstitüsü",
+"tur": "government",
+"sehir": "Izmir",
+"yayin": 173
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.98436,
+41.03292
+]
+},
+"properties": {
+"id": "I218894673",
+"ror": "0019g5792",
+"ad": "Taksim German Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 168
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.55222,
+37.76444
+]
+},
+"properties": {
+"id": "I4210092720",
+"ror": "00dpzx715",
+"ad": "Suleyman Demirel University Research and Education Hospital",
+"tur": "healthcare",
+"sehir": "Isparta",
+"yayin": 168
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405271526",
+"ror": "02jf8ny07",
+"ad": "Republic of Türkiye Ministry of Foreign Affairs",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 163
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.69556,
+36.90812
+]
+},
+"properties": {
+"id": "I4387155450",
+"ror": "038g0mr08",
+"ad": "Serik Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Antalya",
+"yayin": 162
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387153896",
+"ror": "02vsmry93",
+"ad": "Türk Tarih Kurumu",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 161
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.43068,
+40.80276
+]
+},
+"properties": {
+"id": "I4405294541",
+"ror": "04s0ms628",
+"ad": "TÜBİTAK Temel Bilimler Araştırma Enstitüsü",
+"tur": "facility",
+"sehir": "Gebze",
+"yayin": 157
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.97667,
+40.35222
+]
+},
+"properties": {
+"id": "I4405259273",
+"ror": "020eh9934",
+"ad": "Koyunculuk Araştırma Enstitüsü Müdürlüğü",
+"tur": "government",
+"sehir": "Bandırma",
+"yayin": 150
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.06503,
+40.98285
+]
+},
+"properties": {
+"id": "I4210161962",
+"ror": "03y2evj08",
+"ad": "Göztepe Şafak Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 149
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.08729,
+41.02406
+]
+},
+"properties": {
+"id": "I4210132285",
+"ror": "03wff9w51",
+"ad": "Sema Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 148
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.98717,
+41.06046
+]
+},
+"properties": {
+"id": "I4210097416",
+"ror": "00sdn4d17",
+"ad": "İstanbul Sisli Meslek Yüksekokulu",
+"tur": "education",
+"sehir": "Şişli",
+"yayin": 147
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.75232,
+39.98469
+]
+},
+"properties": {
+"id": "I4210144623",
+"ror": "04a197k40",
+"ad": "ODTÜ Teknokent (Turkey)",
+"tur": "company",
+"sehir": "Ankara",
+"yayin": 147
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.03759,
+40.20525
+]
+},
+"properties": {
+"id": "I4210144045",
+"ror": "03naspe88",
+"ad": "Ali Osman Sonmez Oncology Hospital",
+"tur": "healthcare",
+"sehir": "Bursa",
+"yayin": 146
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.42647,
+38.61202
+]
+},
+"properties": {
+"id": "I4405261078",
+"ror": "04r7qk823",
+"ad": "Mani̇sa Ruh Sağliği Ve Hastaliklari Hastanesi̇",
+"tur": "healthcare",
+"sehir": "Manisa",
+"yayin": 146
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.8128,
+39.90339
+]
+},
+"properties": {
+"id": "I4210119492",
+"ror": "02z64pq54",
+"ad": "Ankara Spine Center",
+"tur": "other",
+"sehir": "Ankara",
+"yayin": 142
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.06013,
+40.19559
+]
+},
+"properties": {
+"id": "I4405290913",
+"ror": "03bnr0p08",
+"ad": "Gıda ve Yem Kontrol Merkez Araştırma Enstitüsü Müdürlüğü",
+"tur": "government",
+"sehir": "Bursa",
+"yayin": 140
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85564,
+39.96947
+]
+},
+"properties": {
+"id": "I4210166051",
+"ror": "031xyzp67",
+"ad": "Social Security Children's Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 138
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+36.17347,
+36.58718
+]
+},
+"properties": {
+"id": "I4405283111",
+"ror": "0119wmm70",
+"ad": "Özel İskenderun Gelişim Hastanesi",
+"tur": "healthcare",
+"sehir": "İskenderun",
+"yayin": 129
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210160827",
+"ror": "0575w8109",
+"ad": "British Institute at Ankara",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 128
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.9593,
+41.02217
+]
+},
+"properties": {
+"id": "I4210097665",
+"ror": "00dyhkz14",
+"ad": "Istanbul Retina Institute (Turkey)",
+"tur": "company",
+"sehir": "Istanbul",
+"yayin": 127
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405272689",
+"ror": "04hwfee34",
+"ad": "Atatürk Kültür Merkezi Başkanlığı",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 126
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405280876",
+"ror": "03hx70339",
+"ad": "İstanbul Teknik Üniversitesi Ulusal Yüksek Başarımlı Hesaplama Merkezi",
+"tur": "facility",
+"sehir": "Istanbul",
+"yayin": 125
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4403928353",
+"ror": "026ksq202",
+"ad": "Presidency of the Republic of Türkiye, Directorate of State Archives",
+"tur": "archive",
+"sehir": "Ankara",
+"yayin": 123
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405255026",
+"ror": "02h5t6n73",
+"ad": "Istanbul Provincial Directorate of National Education",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 121
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387155176",
+"ror": "02ws49r51",
+"ad": "Nuclear Energy Research Institute",
+"tur": "facility",
+"sehir": "Ankara",
+"yayin": 120
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.01611,
+39.74833
+]
+},
+"properties": {
+"id": "I4405261250",
+"ror": "050fn2y67",
+"ad": "Şarkışla Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Sivas",
+"yayin": 119
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.80581,
+39.91322
+]
+},
+"properties": {
+"id": "I4210167114",
+"ror": "00gdcs242",
+"ad": "MESA Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 118
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.34585,
+40.92746
+]
+},
+"properties": {
+"id": "I4210160108",
+"ror": "05hez5t42",
+"ad": "Süleyman Şah University",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 116
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.84576,
+39.857
+]
+},
+"properties": {
+"id": "I4210105856",
+"ror": "01n3nvq33",
+"ad": "Ipek University",
+"tur": "education",
+"sehir": "Ankara",
+"yayin": 115
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405270720",
+"ror": "017hxvv24",
+"ad": "Atatürk Araştırma Merkezi",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 115
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.77621,
+39.89843
+]
+},
+"properties": {
+"id": "I4210112681",
+"ror": "01vbm2c42",
+"ad": "Software Research and Development Consulting",
+"tur": "company",
+"sehir": "Ankara",
+"yayin": 113
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+26.41271,
+40.15552
+]
+},
+"properties": {
+"id": "I4402554197",
+"ror": "028kg2g03",
+"ad": "Çanakkale Savaşları Enstitüsü",
+"tur": "other",
+"sehir": "Çanakkale",
+"yayin": 113
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405260583",
+"ror": "03zqjy339",
+"ad": "PTT",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 113
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387155638",
+"ror": "05jm6kj71",
+"ad": "Orient-Institut Istanbul",
+"tur": "government",
+"sehir": "Istanbul",
+"yayin": 112
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.19952,
+38.37038
+]
+},
+"properties": {
+"id": "I4210135287",
+"ror": "0339ge880",
+"ad": "Gözde Hastanesi Malatya",
+"tur": "healthcare",
+"sehir": "Malatya",
+"yayin": 111
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405259432",
+"ror": "027rtv005",
+"ad": "Kızılcahamam State Hospital",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 111
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405279207",
+"ror": "014q8ck30",
+"ad": "Orman ve Su İşleri Bakanlığı",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 111
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.0873,
+41.02406
+]
+},
+"properties": {
+"id": "I4210087908",
+"ror": "002degh13",
+"ad": "Fatih University Medical Faculty Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 107
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.92928,
+40.76499
+]
+},
+"properties": {
+"id": "I4210096598",
+"ror": "00pzh0w90",
+"ad": "Kocaeli Üniversitesi Araştırma ve Uygulama Hastanesi",
+"tur": "healthcare",
+"sehir": "İzmit",
+"yayin": 107
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405263308",
+"ror": "053bd6n57",
+"ad": "Bilgi Teknolojileri ve İletişim Kurumu",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 107
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.39243,
+40.89124
+]
+},
+"properties": {
+"id": "I4210139898",
+"ror": "040k92z84",
+"ad": "Sanofi (Turkey)",
+"tur": "company",
+"sehir": "Istanbul",
+"yayin": 102
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387155778",
+"ror": "01d6ka036",
+"ad": "Türkiye Sağlık Enstitüleri Başkanlığı",
+"tur": "government",
+"sehir": "Istanbul",
+"yayin": 102
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.98331,
+41.03508
+]
+},
+"properties": {
+"id": "I4405270958",
+"ror": "01m07n183",
+"ad": "Suna and İnan Kıraç Foundation",
+"tur": "nonprofit",
+"sehir": "Istanbul",
+"yayin": 100
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4402554053",
+"ror": "01gdwxf40",
+"ad": "Ziraat Bankası",
+"tur": "government",
+"sehir": "Istanbul",
+"yayin": 99
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+30.69556,
+36.90812
+]
+},
+"properties": {
+"id": "I4210163979",
+"ror": "05b8d3v21",
+"ad": "Antalya IVF",
+"tur": "healthcare",
+"sehir": "Antalya",
+"yayin": 98
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.91806,
+40.99972
+]
+},
+"properties": {
+"id": "I4210144406",
+"ror": "04spvzc70",
+"ad": "Balikli Rum Vakfi Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 95
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387154904",
+"ror": "05fvjwq08",
+"ad": "Center for Islamic Studies (ISAM)",
+"tur": "archive",
+"sehir": "Istanbul",
+"yayin": 95
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405272554",
+"ror": "04b0q8n23",
+"ad": "General Directorate of Nature Conservation and National Parks",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 95
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.88281,
+36.90895
+]
+},
+"properties": {
+"id": "I4210108913",
+"ror": "01nqkgr65",
+"ad": "Medical Park Tarsus Hastanesi",
+"tur": "healthcare",
+"sehir": "Tarsus",
+"yayin": 94
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210129207",
+"ror": "03jex2n57",
+"ad": "National Boron Research Institute",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 92
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.5235,
+38.70451
+]
+},
+"properties": {
+"id": "I4210108925",
+"ror": "01vmfza15",
+"ad": "Erciyes Üniversitesi Tıp Fakültesi Hastaneleri",
+"tur": "healthcare",
+"sehir": "Kayseri",
+"yayin": 91
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.91584,
+40.99385
+]
+},
+"properties": {
+"id": "I4210106447",
+"ror": "01ewp8233",
+"ad": "Yedikule Surp Pırgiç Ermeni Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 90
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.86476,
+39.90687
+]
+},
+"properties": {
+"id": "I4210156151",
+"ror": "04r9qdk92",
+"ad": "Kudret Göz Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 89
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4387153136",
+"ror": "05q9y3f51",
+"ad": "Deutsches Archäologisches Institut, Abteilung Istanbul",
+"tur": "facility",
+"sehir": "Istanbul",
+"yayin": 88
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.48464,
+37.87135
+]
+},
+"properties": {
+"id": "I4405253746",
+"ror": "011rc5898",
+"ad": "Konya Veterinary Control Institute",
+"tur": "government",
+"sehir": "Konya",
+"yayin": 85
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85885,
+39.93358
+]
+},
+"properties": {
+"id": "I4210166890",
+"ror": "03ca99543",
+"ad": "SSK İhtisas Hastanesi",
+"tur": "healthcare",
+"sehir": "Ankara",
+"yayin": 81
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4391767891",
+"ror": "02ysx7m49",
+"ad": "Kalkinma Bakanliği",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 81
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405259135",
+"ror": "01sv01k86",
+"ad": "iFACE Academy",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 81
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.3665,
+37.21807
+]
+},
+"properties": {
+"id": "I4405253527",
+"ror": "00sda7m35",
+"ad": "Fethi̇ye Devlet Hastanesi̇",
+"tur": "healthcare",
+"sehir": "Muğla",
+"yayin": 80
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+37.37189,
+37.07231
+]
+},
+"properties": {
+"id": "I4210089571",
+"ror": "00ajg8537",
+"ad": "Gaziantep Onkoloji Hastanesi",
+"tur": "healthcare",
+"sehir": "Gaziantep",
+"yayin": 76
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405259660",
+"ror": "02h1b8b88",
+"ad": "Astor Enerji (Türkiye)",
+"tur": "company",
+"sehir": "Ankara",
+"yayin": 76
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405261759",
+"ror": "05t7nr346",
+"ad": "Milli Saraylar Idaresi Başkanlıgı",
+"tur": "government",
+"sehir": "Istanbul",
+"yayin": 76
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+35.65399,
+40.82739
+]
+},
+"properties": {
+"id": "I4210113860",
+"ror": "025z8hh73",
+"ad": "Suluova Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Suluova",
+"yayin": 75
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405260527",
+"ror": "03wkgh488",
+"ad": "EUROKD Egitm Danismanlik Group",
+"tur": "nonprofit",
+"sehir": "Ankara",
+"yayin": 74
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+27.2399,
+38.47921
+]
+},
+"properties": {
+"id": "I4402554186",
+"ror": "018g09a27",
+"ad": "Bornova Türkan Özilhan Devlet Hastanesi",
+"tur": "healthcare",
+"sehir": "Bornova",
+"yayin": 73
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+29.01759,
+41.02377
+]
+},
+"properties": {
+"id": "I4210113509",
+"ror": "02671ys76",
+"ad": "Yunus Emre Hastanesi",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 68
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.84029,
+39.92205
+]
+},
+"properties": {
+"id": "I32903623",
+"ror": "02b1qyv69",
+"ad": "State Planning Organization",
+"tur": "government",
+"sehir": "Çankaya",
+"yayin": 67
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4387155649",
+"ror": "04d8na614",
+"ad": "Türkiye Cumhuriyeti Cumhurbaşkanlığı Savunma Sanayii Başkanlığı",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 64
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4210099755",
+"ror": "017k52s24",
+"ad": "Turkish Academic Network and Information Center",
+"tur": "facility",
+"sehir": "Ankara",
+"yayin": 62
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210147500",
+"ror": "05h9m3b45",
+"ad": "Roche (Turkey)",
+"tur": "company",
+"sehir": "Istanbul",
+"yayin": 62
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405259380",
+"ror": "02546v940",
+"ad": "Turkish Patent and Trademark Organization",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 60
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+38.38741,
+40.91698
+]
+},
+"properties": {
+"id": "I4405268500",
+"ror": "015t8jn77",
+"ad": "Giresun İl Sağlık Müdürlüğü",
+"tur": "healthcare",
+"sehir": "Giresun",
+"yayin": 60
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4210138236",
+"ror": "03d0hdn85",
+"ad": "Istanbul Eye Hospital",
+"tur": "healthcare",
+"sehir": "Istanbul",
+"yayin": 56
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+34.59201,
+36.78304
+]
+},
+"properties": {
+"id": "I4210103506",
+"ror": "01erkrz38",
+"ad": "Yenişehir Hospital",
+"tur": "healthcare",
+"sehir": "Mersin",
+"yayin": 54
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+28.94966,
+41.01384
+]
+},
+"properties": {
+"id": "I4405254076",
+"ror": "01cqkb585",
+"ad": "Ataşehir Adıgüzel Meslek Yüksekokulu",
+"tur": "education",
+"sehir": "Istanbul",
+"yayin": 52
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.85427,
+39.91987
+]
+},
+"properties": {
+"id": "I4405261167",
+"ror": "04wzatk29",
+"ad": "Türkiye İş Kurumu",
+"tur": "government",
+"sehir": "Ankara",
+"yayin": 52
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+32.82528,
+39.88472
+]
+},
+"properties": {
+"id": "I4210088828",
+"ror": "006xcew27",
+"ad": "Nature Conservation Centre",
+"tur": "nonprofit",
+"sehir": "Çankaya",
+"yayin": 51
+}
+}
+]
+}

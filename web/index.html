@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr" data-tema="koyu" data-gorunum="ag">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Türkçe tez ve makalelerin etkileşimli bağlantı haritası.">
+<title>Bilgi Atlası</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css?v=23">
+</head>
+<body>
+<svg class="gizli" aria-hidden="true"><defs>
+  <g id="i-ara"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></g>
+  <g id="i-ag"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5.5" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="m8.4 10.8 7.2-4M8.4 13.2l7.2 4"/></g>
+  <g id="i-kume"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></g>
+  <g id="i-liste"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></g>
+  <g id="i-geri"><path d="M4 5v5h5M4.6 10a8 8 0 1 1-.4 4.5"/></g>
+</defs></svg>
+<canvas id="gl" tabindex="0" aria-label="Araştırma haritası. Sürükleyerek gezin, tekerlekle yakınlaşın. Aynı kayıtlara soldaki listeden de ulaşabilirsiniz."></canvas>
+<canvas id="yazi" aria-hidden="true"></canvas>
+
+<aside id="panel" aria-label="Arama ve liste">
+  <header>
+    <button id="tutamac" type="button" aria-expanded="true" aria-controls="govde" aria-label="Paneli aç veya kapat"></button>
+    <img src="logo.svg" alt="" width="44" height="44">
+    <div><h1>Bilgi Atlası</h1><p>Türkçe akademik çalışmaların bağlantı ağı</p></div>
+  </header>
+  <form id="ara" role="search">
+    <label class="gizli" for="sorgu">Konu, başlık veya yazar ara</label>
+    <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ara"/></svg>
+    <input id="sorgu" type="search" autocomplete="off" spellcheck="false" placeholder="Tez, makale, konu veya yazar ara" maxlength="200">
+    <button type="submit">Ara</button>
+  </form>
+  <div class="tur" role="group" aria-label="Kayıt türü">
+    <button type="button" data-tur="hepsi" aria-pressed="true">Tümü</button><button type="button" data-tur="tez" aria-pressed="false">Tezler</button><button type="button" data-tur="makale" aria-pressed="false">Makaleler</button>
+  </div>
+  <div id="govde">
+    <div class="sekmeler" role="tablist">
+      <button role="tab" id="s-gorunum" aria-controls="icerik" aria-selected="true">Görünümde</button>
+      <button role="tab" id="s-sonuc" aria-controls="icerik" aria-selected="false">Sonuçlar</button>
+      <button role="tab" id="s-kayit" aria-controls="icerik" aria-selected="false">Kaydedilen</button>
+      <button role="tab" id="s-sayi" aria-controls="icerik" aria-selected="false">Sayılar</button>
+    </div>
+    <div class="arac">
+      <span id="adet" role="status"></span>
+      <label>Sırala <select id="sira"><option value="ilgi">İlgi</option><option value="atif">Atıf</option><option value="yeni">En yeni</option><option value="eski">En eski</option></select></label>
+      <select id="aktar" hidden></select>
+    </div>
+    <div id="icerik" role="tabpanel" tabindex="-1"></div>
+    <footer><p id="kunye"></p><p><button type="button" id="yontem">Nasıl hesaplandı?</button><button id="dil" type="button">English</button><button id="tema" type="button">Açık tema</button></p></footer>
+  </div>
+</aside>
+
+<div id="baslik"><h2>Çalışmaların Benzerlik Ağı</h2><p></p></div>
+<div id="gorunumler" class="tur" role="group" aria-label="Görünüm">
+  <button type="button" data-gor="ag" aria-pressed="true"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ag"/></svg><span>Ağ</span></button><button type="button" data-gor="kume" aria-pressed="false"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kume"/></svg><span>Konular</span></button><button type="button" data-gor="liste" aria-pressed="false"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-liste"/></svg><span>Liste</span></button>
+</div>
+
+<div id="alanlar" role="group" aria-label="Bilim alanları"></div>
+<section id="kart" aria-label="Seçilen kayıt" hidden></section>
+
+<section id="suzgec" aria-label="Süzgeçler">
+  <div class="tur" role="group" aria-label="Bağlantı türü">
+    <button type="button" data-bag="benzer" aria-pressed="true">Benzerlik</button><button type="button" data-bag="atif" aria-pressed="false">Atıf</button>
+  </div>
+  <select id="kurum" aria-label="Kurum süzgeci"><option value="-1">Kurum: tümü</option></select>
+  <div class="zaman">
+    <button type="button" id="oynat" aria-label="Yılları oynat">▶</button>
+    <output id="yilyazi"></output>
+    <div class="cift"><canvas id="yilcizim" aria-hidden="true"></canvas>
+      <input type="range" id="yil1" aria-label="Başlangıç yılı"><input type="range" id="yil2" aria-label="Bitiş yılı"></div>
+  </div>
+  <button type="button" id="temizle"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-geri"/></svg><span>Süzgeçleri temizle</span></button>
+</section>
+<nav id="yakinlik" aria-label="Harita denetimleri">
+  <button type="button" id="arti" aria-label="Yakınlaş">+</button>
+  <button type="button" id="eksi" aria-label="Uzaklaş">−</button>
+  <button type="button" id="tumu" aria-label="Haritanın tamamını göster"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-geri"/></svg></button>
+</nav>
+<p id="durum" role="status">Harita yükleniyor</p>
+<div id="ipucu" hidden></div>
+<script src="harita.js?v=22" type="module"></script>
+</body>
+</html>
