@@ -64,6 +64,29 @@ def baslik_yaz(s, ozel=False, duz=False):
     p, ham = (re.split(r"([^\w'’]+)", x) for x in (k, s))
     return "".join(ham[i] if re.fullmatch("[IVX]{2,}", ham[i]) else w if i and not ozel and w in BAGLAC else buyukbas(w) if not en else w[:1].upper() + w[1:] for i, w in enumerate(p))
 
+# Kişi adı: OpenAlex'e dergiler üç ayrı biçimde yazmış: "Soyad, Ad", "Ad;Soyad" ve "Ad SOYAD". Hepsi "Ad Soyad" olur.
+# "SOYAD Ad" çevrilmez: örneklerde büyük harfli sözcük sık sık ön ad çıkıyor, çevirmek tahmin olurdu.
+# Makalede addan önceki unvan silinir. Tezde unvanlı ad çoğunlukla danışmandır, o kayıttan çıkar.
+UNVAN = re.compile(r"^(?:(?:prof|doç|doc|dr|yrd|yard|ydr|ass?s?ist|assst|assoc|öğrt|öğr|ögr|öğretim|gör|grv|arş|araş|ar|uzm|dt|op|vet)(?:\.\s*)|(?:prof|doç|dr|yrd|yard|assist|doktor|profesör|doçent|öğretim|üyesi|elemanı|dt|gör)\s+)+(?=\S)", re.I)
+def ad_sirala(s, tez):
+    if re.search(r"danışman|üniversite|enstitü", kucuk(s)): return ""
+    if re.search(r"\bprof|\bdoçent|\bdoç\b|\bdr\b", kucuk(s)):
+        if tez: return ""
+        s = re.sub(r"\s*,?\s*\b(?:prof|doç|dr|yrd)\.?$", "", UNVAN.sub("", s), flags=re.I)
+        if re.search(r"\b(?:prof|doç|dr)\b", kucuk(s)): return ""   # unvan ortadaysa birkaç kişi tek ada yazılmıştır
+    elif not tez: s = UNVAN.sub("", s)
+    s = re.sub(r"\s*;\s*\?$", "", s).strip(" ,;*")
+    if re.fullmatch(r"[^\W\d_][^\d,;()/&]*;\s*[^\W\d_]+", s): s = re.sub(r"\s*;\s*", " ", s)
+    m = re.fullmatch(r"([^\W\d_][^\d,;()/&]*),\s*([^\W\d_][^\d,;()/&]*)", s)
+    if m and max(len(x.split()) for x in m.groups()) <= 3: s = f"{m[2].strip()} {m[1].strip()}"
+    return "" if not re.search(r"[^\W\d_]", s) or katla(s) in ("bilinmiyor", "belirlenecek", "editorden", "masterstudent") else s
+def ad_yaz(s):   # yalnızca soyadı büyük yazılmışsa o sözcükler de düzelir; TM, SM gibi ünlüsüz kısaltmalar kalır
+    t = baslik_yaz(s, True)
+    return t if t != s else re.sub(r"[^\W\d_]{2,}", lambda m: baslik_yaz(m[0], True) if m[0].isupper() and re.search("[aeıioöuü]", kucuk(m[0])) and not (len(m[0]) == 2 and "I" in m[0]) else m[0], s)
+for a, tez, b in (("Karagülle, Hulki", 0, "Hulki Karagülle"), ("Can Rauf;Güler", 0, "Can Rauf Güler"), ("AKTAŞ, Erkan; ?", 0, "Erkan AKTAŞ"), ("Arş. Gör. Dt. Hakan Arslan", 0, "Hakan Arslan"), ("Yrd.Doç.Dr. Ali Er", 0, "Ali Er"), ("Yard. Doç. Dr. Ali Er", 0, "Ali Er"), ("Ali Er Dr. Can Ak", 0, ""), ("Prof. Dr. Ali Er", 1, ""), (",", 0, ""), ("Arda Uzman", 0, "Arda Uzman"), ("Ar Can", 0, "Ar Can"),
+                  ("Güngör, Mehmet, Emin", 0, "Güngör, Mehmet, Emin"), ("YALÇIN Osman", 0, "YALÇIN Osman"), ("Berrin Karslı (Tuna)", 0, "Berrin Karslı (Tuna)")):
+    assert ad_sirala(a, tez) == b, (a, ad_sirala(a, tez), b)
+
 UNI = {"Mi̇lli̇ Eği̇ti̇m Bakanliği": "Millî Eğitim Bakanlığı", "Milli Eğitim Bakanliği": "Millî Eğitim Bakanlığı", "Usak": "Uşak", "Bartin": "Bartın",
        "Cukurova": "Çukurova", "Inonu": "İnönü", "Ataturk": "Atatürk", "Yildiz": "Yıldız", "Istanbul": "İstanbul", "Izmir": "İzmir", "Uludag": "Uludağ", "AYBU": "Ankara Yıldırım Beyazıt Üniversitesi",
        "Technical": "Teknik", "Commerce": "Ticaret", "Fine Arts": "Güzel Sanatlar", "of Applied Sciences": "Uygulamalı Bilimler", "Health and Technology": "Sağlık ve Teknoloji", "Ministry of Health": "Sağlık Bakanlığı"}
@@ -127,14 +150,14 @@ for f in (dosya[k] for k in sorted(dosya)):
         if doi: gorulen[doi] = len(kayit)
         yk = r.get("yid") or [("", "")] * len(r["yazar"])
         yz = [(temiz(y), *k) for (y, _), k in zip(r["yazar"], yk) if y]
-        yz = [y for y in yz if not re.search(r"danışman|üniversite|\bprof|\bdoçent|\bdoç\b|enstitü|\bdr\b", kucuk(y[0]))]; ham_soz[True].update(w for y in yz for w in HARF.findall(y[0]))
+        yz = [(a, *y[1:]) for y in yz if (a := ad_sirala(y[0], r["tez"]))]; ham_soz[True].update(w for y in yz for w in HARF.findall(y[0]))
         kk = kurum(r["kaynak"]); kurs = list(dict.fromkeys(k for _, i in r["yazar"] for x in i if (k := kurum(x)))) or ([kk] if kk else []); kur = kurs[0] if kurs else ""
         kayit.append(dict(b=b, o=ozet, yz=yz, k=kur, ks=kurs, id=r["id"].rsplit("/", 1)[-1], doi=doi, ref=r.get("atif"), anh=r.get("anahtar") or [], c=r.get("cilt") or {}, geri=r.get("geri", False), alindi=r.get("alindi", ""), d="" if kk or "AVES" in r["kaynak"].upper() else temiz(r["kaynak"]), u=url,
             yil=r["yil"], tez=r["tez"], at=r["at"], ac=r["acik"], alan=r["konu"][0], alt=r["konu"][1], konu=r["konu"][2]))
 yazim = {o: yazim_say(c) for o, c in ham_soz.items()}; del ham_soz
 for r in kayit:
     r["h"] = baslik_yaz(r["b"], duz=True)   # hesap düz yazımla yapılır: yazım kuralı iyileşince kümeler ve elle verilen adlar yerinde kalsın
-    r["b"], r["d"] = baslik_yaz(r["b"]), baslik_yaz(r["d"]); r["yz"] = [(baslik_yaz(y[0], True), *y[1:]) for y in r["yz"]]; r["y"] = [y[0] for y in r["yz"]]
+    r["b"], r["d"] = baslik_yaz(r["b"]), baslik_yaz(r["d"]); r["yz"] = [(ad_yaz(y[0]), *y[1:]) for y in r["yz"]]; r["y"] = [y[0] for y in r["yz"]]
 N = len(kayit); sayac["haritada"] = N; yaz(N, "kayıt", dict(sayac))
 if "gruplar" in sys.argv:   # yalnızca alan renklerini yeniden uygula, sonra adalara yerleştir
     y = CIKTI / "ozet.json"; o = json.loads(y.read_text(encoding="utf-8")); d = bytearray((CIKTI / "dugum.bin").read_bytes())

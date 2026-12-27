@@ -7,6 +7,14 @@ export const katla = m => m.replace(/[Iİ]/g, 'i').toLowerCase().replace(/[çğ�
 export const DUR = new Set('ve veya ya da de ki ile icin bir bu olan olarak uzerine uzerinde uzerindeki arasinda arasindaki gore the of and in for to an with by from'.split(' '));
 export const sozcukler = m => { const l = katla(m).match(/[a-z0-9]{2,}/g) || [], k = l.filter(w => !DUR.has(w)); return k.length ? k : l; };
 
+// satırlar tek metinde aranır: yüz bin ayrı aramadan daha hızlı
+const bitisik = l => { const b = new Uint32Array(l.length + 1); l.forEach((x, i) => b[i + 1] = b[i] + x.length + 1); return { m: l.join('\n'), b }; };
+function tara({ m, b }, w, f) {
+  let i = 0; for (let a = m.indexOf(w); a >= 0; a = m.indexOf(w, b[i])) {   // satır başına bir kez bildirir
+    let s = i, e = b.length - 1; while (e - s > 1) { const o = s + e >> 1; b[o] <= a ? s = o : e = o; } f(s); i = s + 1; if (i >= b.length - 1) break;
+  }
+}
+
 // D: { n, baslik, yazar (katlanmış, başında boşluk), terim: Map, anlam: { buy, t, d }, boyut }
 export function puanla(m, D, AGIR = 1.4) {
   const { n: N, boyut: B, anlam: A } = D, sz = sozcukler(m), q = new Float32Array(B), puan = new Float32Array(N); let bilinen = 0;
@@ -15,7 +23,12 @@ export function puanla(m, D, AGIR = 1.4) {
   const boy = Math.hypot(...q) || 1, kk = sz.map(w => ' ' + w.slice(0, 6)), n = kk.length, tam = ' ' + sz.join(' ');
   D.uzun ||= Float32Array.from({ length: N }, (_, i) => { let u = 0; for (let k = i * B; k < i * B + B; k++) u += A.d[k] * A.d[k]; return Math.sqrt(u || 1); });
   // hangi sözcük hangi başlıkta: bit bit tutulur; seyrek geçen sözcük daha çok şey söyler
-  const var_ = new Uint32Array(N), yvar = new Uint32Array(N), ytam = new Uint32Array(N), ag = kk.slice(0, 32).map((w, j) => { let c = 0; for (let i = 0; i < N; i++) if (D.baslik[i].includes(w)) { var_[i] |= 1 << j; c++; } for (let i = 0; i < N; i++) { const y = D.yazar[i]; if (!y.includes(w)) continue; yvar[i] |= 1 << j; for (let u = ' ' + sz[j], a = y.indexOf(u); a >= 0; a = y.indexOf(u, a + 1)) if (!/[a-z0-9]/.test(y[a + u.length] || '')) { ytam[i] |= 1 << j; break; } } return Math.log(1 + N / (1 + c)); }), top = ag.reduce((a, b) => a + b, 0);
+  const TB = D.tb ||= bitisik(D.baslik), TY = D.ty ||= bitisik(D.yazar), var_ = new Uint32Array(N), yvar = new Uint32Array(N), ytam = new Uint32Array(N);
+  const ag = kk.slice(0, 32).map((w, j) => {
+    let c = 0; const u = ' ' + sz[j]; tara(TB, w, i => { var_[i] |= 1 << j; c++; });
+    tara(TY, w, i => { yvar[i] |= 1 << j; const y = D.yazar[i]; for (let a = y.indexOf(u); a >= 0; a = y.indexOf(u, a + 1)) if (!/[a-z0-9]/.test(y[a + u.length] || '')) { ytam[i] |= 1 << j; break; } });
+    return Math.log(1 + N / (1 + c));
+  }), top = ag.reduce((a, b) => a + b, 0);
   const hepsi = ag.length === 32 ? 0xffffffff : 2 ** ag.length - 1;
   for (let i = 0; i < N; i++) {
     let b = 0, c = 0; if (var_[i]) for (let j = 0; j < ag.length; j++) if (var_[i] >>> j & 1) b += ag[j];

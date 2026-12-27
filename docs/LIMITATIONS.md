@@ -13,7 +13,7 @@ Bilgi Atlası is **experimental / beta** software.
 ## Data quality
 - Titles, authors, institutions and years come from OpenAlex and may be wrong or missing. Nothing is filled in by guessing.
 - Two people can be merged into one author, or one person split into several. Same-name authors are the usual case.
-- All-caps titles and names are re-cased automatically. Most ı/i are now restored from the usual spelling, but rare names and foreign words can still be wrong, also in exports. Names that OpenAlex itself writes without Turkish letters (Yilmaz) are left as they are. Check names before citing.
+- All-caps titles and names are re-cased automatically. Most ı/i are now restored from the usual spelling, but rare names and foreign words can still be wrong, also in exports. Names that OpenAlex itself writes without Turkish letters (Yilmaz) are left as they are. A few names still have the surname first or hold several people in one field. Check names before citing.
 - Different works with the same title are merged as duplicates.
 - The page shows retraction only when OpenAlex marks it. No record in this sample is marked, which does not prove that none was retracted.
 
@@ -32,7 +32,7 @@ Bilgi Atlası is **experimental / beta** software.
 ## Tested and not tested (26 December 2026)
 | What | Result |
 |---|---|
-| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size; for 0.7.0 folders and notes were tested the same way |
+| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size; for 0.7.0 folders and notes were tested the same way; for 0.7.1 search, exports, failed downloads and loss of the graphics card were tested on desktop, map links also at phone size |
 | Firefox 162, Windows | **0.4.0** tested, not repeated since: opening, three views, search, card, exports, saving, filters, wheel zoom, themes, both languages, phone size |
 | WebKit 27.2, the engine of Safari, on Windows | same steps passed with 0.4.0, not repeated since |
 | **Safari itself on macOS or iOS** | **not tested**; needs an Apple device. Trackpad pinch and touch may behave differently |

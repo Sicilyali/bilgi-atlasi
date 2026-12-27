@@ -54,4 +54,7 @@ export const EN = {
   'Atıf: yayının OpenAlex’teki kaynakça listesidir. Yalnızca iki ucu da haritada olan atıflar çizilir. {k} kayıtta kaynakça alanı indirildi.': 'Citations come from the reference lists in OpenAlex. Only links with both ends on the map are drawn. The reference field was downloaded for {k} records.',
   'Konular: benzer kayıtlar otomatik kümelenir (k-ortalama), konu adları başlıklarda en ayırt edici sözcüklerdir. Büyük bölgelerin adlarını biz verdik.': 'Topics are automatic clusters of similar records (k-means), named by the most distinctive title words. We named the large regions.',
   'Yalnızca kısa bir özet parçası gösterilir; tam metin kaynağındadır.': 'Only a short excerpt of the abstract is shown; the full text stays at its source.',
+  'Harita dosyaları birbirini tutmuyor. Sayfayı yenileyin; düzelmezse klasörün tamamı yeniden kopyalanmalı.': 'The map files do not match each other. Reload the page; if that does not help, copy the whole folder again.',
+  'Harita yeniden yükleniyor': 'Reloading the map', 'Aranıyor': 'Searching', 'Listeler': 'Lists',
+  'Yazar bilgisi yüklenemedi. Yeniden deneyin.': 'Author data could not be loaded. Try again.',
 };

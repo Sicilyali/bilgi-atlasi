@@ -7,6 +7,7 @@ OpenAlex records with `language:tr`, type `dissertation` or `article`, and an ab
 - Duplicates: same OpenAlex ID, same DOI, or same normalised title. The first record is kept and citations to its copies are redirected to it. Different works with an identical title are merged by mistake.
 - Records without a usable title or topic are dropped, as are records whose title and abstract are both English.
 - All-caps titles and names are re-cased with Turkish rules. A capital I can stand for ı or i, so the more common lower-case spelling of the same word in this data is used. If the text also contains İ, the writer told the two apart, and I becomes i only when that spelling is more than 20 times as common. Without evidence it stays ı. Names need at least three examples, and vowel harmony decides when there are none. Clustering still uses the plain Turkish rule, so the layout does not move when the spelling rule improves. Institutions in Türkiye get their Turkish name; foreign ones keep the name in OpenAlex. Missing values stay empty; nothing is filled in by guessing.
+- Author names written "Surname, Given" or "Given;Surname" are put in the order given name, surname. Titles before a name are removed in articles; in theses a name with a title is usually the supervisor and is left out. "SURNAME Given" is not turned around, because the capitalised word is often the given name. A single name field that holds several people is left out when titles show it.
 
 ## Two kinds of link
 | | Similarity | Citation |

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.1 beta (2026-12-27)
+No new features; fixes and speed.
+- **Author names, also in exports:** "Surname, Given" (668 names) is now "Given Surname". Before, exports turned these around wrongly. Capitalised surnames ("Volkan ALKAN") are written normally.
+- **Missing authors:** authors of articles whose name began with a title such as "Arş. Gör." or "Dr." were dropped. 355 records got authors back; records without any author fell from 299 to 185. Placeholders such as "Editörden" are no longer shown as authors.
+- Search says "Searching" while it works and no longer freezes the page while it prepares: the longest freeze fell from about 460 to 120 ms. Long queries are about 40% faster, filters and lists about twice as fast. The first search takes slightly longer in total. Results are identical.
+- A link pasted into a tab that already shows the map now opens. The address is also updated after a search without results.
+- A link to a place on the map now shows the same place on a phone and on a computer. Links to a place made on a phone with an older version open somewhere else; links to a work are not affected.
+- The map reloads itself, keeping the address, if the browser loses the graphics card. Before, it stayed empty.
+- A download that fails is tried once more. If data files from different versions are mixed, the page says so instead of drawing nonsense.
+- BibTeX: `~`, `^` and `\` are escaped correctly.
+- `test/birim.mjs` tests search, DOI recognition and missing translations without map data.
+- To get the corrected names, run `2-hesapla.py metin`. The layout, topics and similarity do not change.
+
 ## 0.7.0 beta (2026-12-26)
 - **Folders and notes:** a saved work can be in several folders and carry a note of up to 5,000 characters. Folders can be renamed and deleted; deleting a folder keeps its works.
 - The list file carries folders and notes. Loading a file only adds: if both sides have a note, both are kept. Files from 0.5.0 and later still load, and older pages read the works from new files.
