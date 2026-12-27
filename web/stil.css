@@ -184,3 +184,17 @@ html:not(.bulundu) .basla{margin-top:min(9vh,90px)}
 @media (max-height:520px){[data-mod=arastir] #arastir{overflow:visible;flex:none}#giris{padding-top:6px}}
 .bulundu :is(#arbas,#aracik){display:none}.bulundu .basla{padding:14px 18px}.satir>[data-kaydet]{align-self:flex-start;min-height:38px}
 [data-mod=kitap] .adkutu{max-width:420px}
+/* izlenen konular */
+#izlenen{margin-top:16px;border-top:1px solid var(--cizgi);padding-top:12px}.bulundu #izlenen{display:none}#izlenen h3{margin:0 0 4px;font-size:15px;font-weight:600}
+#izlenen ul{list-style:none;margin:0;padding:0}#izlenen li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:6px 0}#izlenen li>span{min-width:0}#izlenen small{display:block;color:var(--soluk);font-size:13px}#izlenen small.yeni{color:var(--vurgu);font-weight:600}#izlenen .duz{flex:none}
+.ad{background:none;border:0;padding:0;color:var(--vurgu);text-align:left;overflow-wrap:anywhere}.ad:hover{background:none;text-decoration:underline}
+#izle{max-width:1180px;margin:8px auto 0}#izle:empty{display:none}#izle button{border-color:var(--cizgi)}#izle [aria-pressed=true]{background:var(--dolu);color:var(--dolu-yazi)}#o-yeni{border-left:3px solid var(--vurgu);padding-left:14px}
+/* karşılaştırma tablosu */
+.kayitust>.tur{width:fit-content;max-width:100%;margin:0 0 10px}.kayitust .not{color:var(--soluk);font-size:13.5px;margin:0 0 8px;max-width:760px}
+[data-gorunum=liste] #icerik{grid-auto-rows:max-content}
+.tablo{grid-column:1/-1;overflow-x:auto;border:1px solid var(--cizgi);border-radius:10px;scrollbar-width:thin;scrollbar-color:var(--cizgi) transparent}
+.tablo table{border-collapse:collapse;width:100%;min-width:960px;table-layout:fixed}.tablo :is(th,td){border-bottom:1px solid var(--cizgi);padding:10px;text-align:left;vertical-align:top;font-weight:400}.tablo tbody tr:last-child>*{border-bottom:0}
+.tablo thead th{background:var(--yuz2);font-weight:600;font-size:14px}.tablo thead th:nth-child(1){width:23%}.tablo thead th:nth-child(2){width:66px}.tablo thead th:nth-child(5){width:21%}
+.tablo small{display:block;color:var(--soluk);font-size:12.5px;margin-top:4px}.tablo .ad{color:var(--yazi);font-weight:500;line-height:1.35}.tablo th .duz{padding:4px 0;margin-top:4px}
+.tablo textarea{font:inherit;font-size:14px;color:inherit;width:100%;min-height:76px;max-height:320px;resize:vertical;field-sizing:content;display:block;background:var(--yuz2);border:1px solid var(--cizgi);border-radius:7px;padding:7px 8px}.tablo textarea::placeholder{color:var(--soluk);opacity:1}
+@media (max-width:720px){.tablo{border:0;overflow:visible}.tablo table{min-width:0}.tablo :is(table,tbody,tr,th,td){display:block}.tablo thead{display:none}.tablo tr{border:1px solid var(--cizgi);border-radius:10px;margin-bottom:12px;padding:4px 0}.tablo :is(th,td){border:0;padding:6px 12px}.tablo td::before{content:attr(data-ad);display:block;font-size:13px;color:var(--soluk);margin-bottom:3px}.tablo textarea{font-size:16px;min-height:60px}.kayitust>.tur button,#izle button{min-height:40px}#izlenen .duz,.tablo th .duz{min-height:36px}}

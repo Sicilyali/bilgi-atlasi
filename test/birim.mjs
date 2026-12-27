@@ -40,7 +40,7 @@ const js = fs.readFileSync(new URL('harita.js', kok), 'utf8'), eksik = new Set()
 for (const m of js.matchAll(/\b_\('((?:[^'\\]|\\.)+)'/g)) if (!(m[1] in EN)) eksik.add(m[1]);
 for (const m of js.matchAll(/\b_\([^()']*\? '([^']+)' : '([^']+)'/g)) for (const x of m.slice(1)) if (!(x in EN)) eksik.add(x);
 const html = fs.readFileSync(new URL('index.html', kok), 'utf8'); for (const m of html.matchAll(/(?:aria-label|placeholder)="([^"]+)"|<(?:button|p|h2)[^>]*>([^<>]+)<\/(?:button|p|h2)>/g)) if (!((m[1] || m[2]).trim() in EN) && /\p{L}/u.test(m[1] || m[2])) eksik.add((m[1] || m[2]).trim());
-for (const m of js.matchAll(/(?:const ORNEK = \[|DURUM_AD = \{)(.+)/g)) for (const x of m[1].matchAll(/'([^']+)'/g)) if (!(x[1] in EN)) eksik.add(x[1]);   // değişkenden çevrilenler
+for (const m of js.matchAll(/(?:const ORNEK = \[|DURUM_AD = \{|SUTUN_AD = \{|const bas = \[|'tr', \{\}, \.\.\.\[)([^\]}]+)/g)) for (const x of m[1].matchAll(/'([^']+)'/g)) if (!(x[1] in EN)) eksik.add(x[1]);   // değişkenden çevrilenler
 eksik.delete('English');   // dil düğmesi
 assert.deepEqual([...eksik], []);
 console.log('birim: bütün denemeler geçti');

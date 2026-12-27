@@ -33,7 +33,7 @@ Bilgi Atlası is **experimental / beta** software.
 ## Tested and not tested (26 December 2026)
 | What | Result |
 |---|---|
-| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size; for 0.7.0 folders and notes were tested the same way; for 0.7.1 search, exports, failed downloads and loss of the graphics card were tested on desktop, map links also at phone size; for 0.8.0 also with a phone-sized window held sideways and at 200% zoom; the new research, library and similar-work screens on desktop and at phone size; for 0.8.1 search and the Back button on desktop and at phone size |
+| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size; for 0.7.0 folders and notes were tested the same way; for 0.7.1 search, exports, failed downloads and loss of the graphics card were tested on desktop, map links also at phone size; for 0.8.0 also with a phone-sized window held sideways and at 200% zoom; the new research, library and similar-work screens on desktop and at phone size; for 0.8.1 search and the Back button on desktop and at phone size; for 0.9.0 the comparison table and topic following on desktop and at phone size |
 | Firefox 162, Windows | **0.4.0** tested, not repeated since: opening, three views, search, card, exports, saving, filters, wheel zoom, themes, both languages, phone size |
 | WebKit 27.2, the engine of Safari, on Windows | same steps passed with 0.4.0, not repeated since |
 | **Safari itself on macOS or iOS** | **not tested**; needs an Apple device. Trackpad pinch and touch may behave differently |
@@ -45,8 +45,10 @@ Bilgi Atlası is **experimental / beta** software.
 
 ## Software
 - A connection path is a reading suggestion, not proof of influence. Most steps are computed similarity; only 6% of random pairs are joined by citations alone. A shared author can be two people with the same name. No person has judged the paths.
-- Reading statuses, folders and notes are stored only in the browser. Clearing its data deletes them, and nothing is synchronised between devices. Save the list to a file as a backup. Exported files contain your notes; check them before sharing.
+- Reading statuses, folders, notes, the comparison table and followed topics are stored only in the browser. Clearing its data deletes them, and nothing is synchronised between devices. Save the list to a file as a backup. Exported files contain your notes; check them before sharing.
 - The first load is about 22 MB, the first search adds about 10 MB and the first connection path about 15 MB (8 and 13 MB compressed). This design suits a few hundred thousand records at most.
+- The comparison table contains only what you type, besides bibliographic data; nothing checks it.
+- Followed topics are compared by search words, so a new work can be missed or be off topic. "New" means new in this dataset, not newly published. Nothing is reported until the dataset itself is updated.
 - The map needs WebGL 2. Without it, research, list and library still work.
 - An export holds at most 500 records. In a Markdown export of many records, links point to notes that exist only if you exported those records too.
 - The map canvas is not readable by screen readers; the list view shows the same records.

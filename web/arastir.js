@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırmaya başla: arama sonucunu okunacak öbeklere ayırır. Sayfadan bağımsızdır, test/arastir.mjs dener.
-import { enIyi } from './arama.js?v=40';
+import { enIyi } from './arama.js?v=41';
 export const HAVUZ = 100, YAKIN = 5;   // öbekler en ilgili 100 kayıttan kurulur; "yakın tarihli" son beş yıldır
 
 // puan: kayıt başına ilgi; H: { YIL, KONU, tez(i), alinan(i): veri kümesi içinde kaç çalışma atıf yapıyor, sonYil }
@@ -15,6 +15,9 @@ export function grupla(puan, H) {
   const konular = say(havuz, i => [H.KONU[i]]).filter(x => x[1] > 1).slice(0, 6);
   return { havuz, ilgili, yakin, atif, tezler, konular };
 }
+// izlenen konu: gun (veri kümesine eklendiği gün) son bakıştan sonraysa ve konuyla en ilgili kayıtlara göre zayıf kalmıyorsa yenidir.
+// Eşik gruplamadakinden (.4) yüksek: bildirimde konu dışı bir çalışma, eksik kalan bir çalışmadan daha rahatsız edicidir
+export function yeniler(puan, gun, son) { const ilk = enIyi(puan, 5), esik = .7 * (puan[ilk.at(-1)] || 0), l = []; for (let i = 0; i < gun.length; i++) if (gun[i] > son && puan[i] > 0 && puan[i] >= esik) l.push(i); return l.sort((a, b) => puan[b] - puan[a] || a - b); }
 // yazar kimlikleri OpenAlex'ten gelir; yalnızca ada bakılarak birleştirme yapılmaz
 export const yazarSay = (havuz, kayit) => say(havuz, i => kayit[i]).filter(x => x[1] > 1).slice(0, 8);
 function say(l, f) { const m = new Map(); l.forEach((i, q) => { for (const k of new Set(f(i))) { const e = m.get(k); e ? e[1]++ : m.set(k, [k, 1, q]); } }); return [...m.values()].sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x.slice(0, 2)); }

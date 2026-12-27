@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Not ve klasör denemesi: node test/liste.mjs   (veri gerekmez)
 import assert from 'node:assert/strict';
-import { listeOku, listeYaz, dosyaYap, dosyaEkle, notYaz, cikar, adDegis, klasorleri, klasorAdi, kaydetL } from '../web/liste.js';
+import { listeOku, listeYaz, dosyaYap, dosyaEkle, notYaz, cikar, adDegis, klasorleri, klasorAdi, kaydetL, tabloyaEkle, hucreYaz, HUCRE_UZUN } from '../web/liste.js';
 const bos = () => listeOku(null, null);
 // eski liste (yalnızca kimlikler) ve bozuk veri
 assert.deepEqual([...listeOku('["W1","W2"]', null).kayit], ['W1', 'W2']);
@@ -25,4 +25,12 @@ cikar(L, 'W1'); assert.equal(L.not.size, 0); assert.deepEqual(klasorleri(L, 'W1'
   kaydetL(O, 'W3'); kaydetL(O, 'W1'); assert.equal(O.durum.get('W3'), 'okunacak'); assert.equal(O.durum.get('W1'), 'okundu'); assert.deepEqual(listeOku(...listeYaz(O)), O);
   const f = JSON.parse(JSON.stringify(dosyaYap(O))), Y = listeOku('["W1"]', '{"durum":[["W1","okunuyor"]]}'); dosyaEkle(Y, f); assert.equal(Y.durum.get('W1'), 'okunuyor'); assert.equal(Y.durum.get('W3'), 'okunacak'); assert.ok(Y.kaynak.has('W1')); assert.equal(Y.durum.has('W2'), false);
   cikar(O, 'W1'); assert.equal(O.kaynak.size + O.durum.size, 1); }
+// karşılaştırma tablosu: boş başlar, yalnızca bilinen sütunlar yazılır, sırası korunur; birleştirmede kimsenin yazdığı silinmez
+{ const T = bos(); for (const k of ['W3', 'W1', 'W2']) tabloyaEkle(T, k); assert.deepEqual([...T.tablo], [['W3', {}], ['W1', {}], ['W2', {}]]); assert.ok(T.kayit.has('W3')); assert.equal(T.durum.get('W3'), 'okunacak');
+  hucreYaz(T, 'W1', 'yontem', ' Anket\r\n(n=120) '); hucreYaz(T, 'W1', 'puan', '5'); hucreYaz(T, 'W9', 'yontem', 'x'); hucreYaz(T, 'W2', 'bulgu', 'a'.repeat(HUCRE_UZUN + 5)); tabloyaEkle(T, 'W1'); assert.deepEqual(T.tablo.get('W1'), { yontem: 'Anket\n(n=120)' }); assert.equal(T.tablo.get('W2').bulgu.length, HUCRE_UZUN); assert.equal(T.tablo.has('W9'), false);
+  T.konu.set('kentsel ısı adaları', '2026-12-26'); assert.deepEqual(listeOku(...listeYaz(T)), T); assert.deepEqual([...listeOku(...listeYaz(T)).tablo.keys()], ['W3', 'W1', 'W2']);
+  const f = JSON.parse(JSON.stringify(dosyaYap(T))), Y = bos(); dosyaEkle(Y, f); assert.deepEqual(Y, T); assert.deepEqual([...Y.tablo.keys()], ['W3', 'W1', 'W2']);
+  hucreYaz(Y, 'W1', 'yontem', 'Görüşme'); Y.konu.set('kentsel ısı adaları', '2027-02-01'); dosyaEkle(Y, f); dosyaEkle(Y, f); assert.equal(Y.tablo.get('W1').yontem, 'Görüşme\n\nAnket\n(n=120)'); assert.equal(Y.konu.get('kentsel ısı adaları'), '2027-02-01');
+  hucreYaz(T, 'W1', 'yontem', ''); assert.deepEqual(T.tablo.get('W1'), {}); cikar(T, 'W1'); assert.equal(T.tablo.has('W1'), false);
+  const Z = listeOku('["W1"]', '{"tablo":[["W1",{"yontem":5,"alan":"Kimya","x":1}],["W7",{}],3],"konu":[["a","dün"],["","2026-01-01"],["  b  c ","2026-01-01"]]}'); assert.deepEqual([...Z.tablo], [['W1', { alan: 'Kimya' }]]); assert.deepEqual([...Z.konu], [['b c', '2026-01-01']]); }
 console.log('liste: bütün denemeler geçti');

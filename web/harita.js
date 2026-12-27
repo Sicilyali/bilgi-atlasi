@@ -1,18 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırma haritası: bağımlılıksız WebGL2 zihin haritası
-import { EN } from './dil.js?v=40';
-import { DUR, katla, duzle, ara as puanAra, sirala, enIyi, neden, dizinAc, kimlikAra, doiOzet } from './arama.js?v=40';
-import { listeOku, listeYaz, dosyaYap, dosyaEkle, klasorleri, klasorAdi, cikar, notYaz, adDegis, kaydetL, DURUMLAR, NOT_UZUN, AD_UZUN } from './liste.js?v=40';
-import { grupla, yazarSay, YAKIN } from './arastir.js?v=40';
-import { agKur, yolBul, TURLER, ZAYIF } from './yol.js?v=40';
+import { EN } from './dil.js?v=41';
+import { DUR, katla, duzle, ara as puanAra, sirala, enIyi, neden, dizinAc, kimlikAra, doiOzet } from './arama.js?v=41';
+import { listeOku, listeYaz, dosyaYap, dosyaEkle, klasorleri, klasorAdi, cikar, notYaz, adDegis, kaydetL, tabloyaEkle, hucreYaz, konuAdi, DURUMLAR, SUTUNLAR, NOT_UZUN, AD_UZUN, HUCRE_UZUN } from './liste.js?v=41';
+import { grupla, yazarSay, yeniler, YAKIN } from './arastir.js?v=41';
+import { csvYap, xlsxYap } from './tablo.js?v=41';
+import { agKur, yolBul, TURLER, ZAYIF } from './yol.js?v=41';
 const $ = s => document.querySelector(s), kok = document.documentElement;
 const KOYU = ['#4de0f5', '#f7cf74', '#58e294', '#ee79c4', '#9d7dfa', '#f68c85', '#b4ea66', '#6b9ff6'];
 const ACIK = ['#0a7f95', '#946200', '#11804a', '#b02a80', '#6b45d0', '#bd3f35', '#4f7d0a', '#2b61c4'];
 const ALAN = ['Mühendislik', 'Sosyal bilimler', 'Eğitim', 'Sağlık', 'Fen bilimleri', 'Beşerî bilimler', 'Tarım ve çevre', 'Sanat ve tasarım'];
 const AZ = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let dil = 'tr'; try { dil = localStorage.getItem('harita-dil') === 'en' ? 'en' : 'tr'; } catch { }
-const _ = (m, o = {}) => (dil === 'en' ? EN[m] ?? m : m).replace(/\{(\w+)\}/g, (x, k) => o[k] ?? x).replace(/^1 (citation|record|result|joint work)s/, '1 $1');
+const _ = (m, o = {}) => (dil === 'en' ? EN[m] ?? m : m).replace(/\{(\w+)\}/g, (x, k) => o[k] ?? x).replace(/^1 (citation|record|result|joint work|new work|work)s/, '1 $1');
 kok.lang = dil; if (dil === 'en') {
   document.title = _(document.title);
   const g = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n; n = g.nextNode();) { const m = n.data.trim(); if (EN[m]) n.data = n.data.replace(m, EN[m]); }
@@ -48,7 +49,7 @@ const ayrinti = new Map();
 async function ayrintiAl(i) { const d = i / O.dilim | 0; if (!ayrinti.has(d)) { const s = al(`ayrinti/${d}.json`, 'json'); s.catch(() => ayrinti.delete(d)); ayrinti.set(d, s); } const a = (await ayrinti.get(d))[i % O.dilim]; if (/^(dergipark|zenodo|pubmed|doaj|crossref)/i.test(a.d)) a.d = ''; return a; }  // bunlar arşivdir, dergi adı değildir
 
 // ---------- durum ----------
-const s = { mod: 'arastir', nasil: 'konu', konu: '', okuma: null, sekme: 'gorunum', sec: -1, ust: -1, sonuc: null, tum: null, sorgu: '', acik: new Set(ALAN.keys()), tur: 'hepsi', yol: null, klasor: null, kurum: -1, bag: 'benzer', gor: 'ag', yazar: -1, y1: YMIN, y2: YMAX, sinir: 60 };
+const s = { mod: 'arastir', nasil: 'konu', konu: '', okuma: null, tablo: false, sekme: 'gorunum', sec: -1, ust: -1, sonuc: null, tum: null, sorgu: '', acik: new Set(ALAN.keys()), tur: 'hepsi', yol: null, klasor: null, kurum: -1, bag: 'benzer', gor: 'ag', yazar: -1, y1: YMIN, y2: YMAX, sinir: 60 };
 const depo = () => { try { return listeOku(localStorage.getItem('harita-kayit'), localStorage.getItem('harita-ek')); } catch { return listeOku(); } }; let L_ = depo();   // kaydedilenler: kayıt, not, klasör
 const gecer = new Uint8Array(N);       // süzgeçten geçiyor mu
 const DURUM = new Float32Array(T);     // 0 gizli … 1 tam
@@ -273,12 +274,12 @@ const KIM = new Float64Array(kml), kimlik = new Map(), kimlikOf = i => 'W' + KIM
 const sakla = () => { try { const [a, b] = listeYaz(L_); localStorage.setItem('harita-ek', b); localStorage.setItem('harita-kayit', a); return true; } catch { bildir(_('Tarayıcı kaydetmeye izin vermiyor.')); return false; } };
 if ([...L_.kayit].some(k => !/^W\d+$/.test(k))) { const duz = new Map(); for (let i = 0; i < N; i++) duz.set(katla(B.b[i]) + '|' + YIL[i], i); L_.kayit = new Set([...L_.kayit].map(k => { const i = /^W\d+$/.test(k) ? null : duz.get(katla(k)); return i == null ? k : kimlikOf(i); })); sakla(); }
 // başka sekmede değişirse burada da yenilenir, yoksa son yazan ötekinin notunu silerdi
-addEventListener('storage', e => { if (e.key && !/^harita-(kayit|ek)$/.test(e.key)) return; L_ = depo(); if (s.klasor && !L_.klasor.has(s.klasor)) s.klasor = null; kayitIsaret(); if (s.sekme === 'kayit') listele(); if (s.sec >= 0 && s.sec < N && !document.activeElement.closest('#kart .kendi')) kartYenile(); });
+addEventListener('storage', e => { if (e.key && !/^harita-(kayit|ek)$/.test(e.key)) return; L_ = depo(); izlenenYaz(); if (s.klasor && !L_.klasor.has(s.klasor)) s.klasor = null; kayitIsaret(); if (s.sekme === 'kayit') listele(); if (s.sec >= 0 && s.sec < N && !document.activeElement.closest('#kart .kendi')) kartYenile(); });
 // kaydedilenler dosyaya alınır, başka tarayıcıda geri yüklenir; haritada bulunmayan kimlikler de korunur
-function listeAl() { if (!L_.kayit.size) return bildir(_('Dışa aktarılacak kayıt yok.')); indir(JSON.stringify(dosyaYap(L_, k => { const i = kimlik.get(k); return i == null ? {} : { baslik: B.b[i], yil: YIL[i] }; }), null, 1), 'bilgi-atlasi-listem.json'); }
+function listeAl() { if (!L_.kayit.size && !L_.konu.size) return bildir(_('Dışa aktarılacak kayıt yok.')); indir(JSON.stringify(dosyaYap(L_, k => { const i = kimlik.get(k); return i == null ? {} : { baslik: B.b[i], yil: YIL[i] }; }), null, 1), 'bilgi-atlasi-listem.json'); }
 function listeYukle() {
   const d = el('input', { type: 'file', accept: '.json,application/json' }); d.onchange = async () => {
-    try { if (d.files[0].size > 2e7) throw Error('boyut'); const v = JSON.parse(await d.files[0].text()), n0 = L_.kayit.size, l = dosyaEkle(L_, v), oldu = sakla(); listele();
+    try { if (d.files[0].size > 2e7) throw Error('boyut'); const v = JSON.parse(await d.files[0].text()), n0 = L_.kayit.size, l = dosyaEkle(L_, v), oldu = sakla(); listele(); izlenenYaz();
       const yok = l.filter(k => !kimlik.has(k)).length; if (oldu) bildir(_('{n} yeni kayıt eklendi.', { n: tr.format(L_.kayit.size - n0) }) + (yok ? ' ' + _('{n} kayıt bu haritada yok.', { n: tr.format(yok) }) : '')); if (s.sec >= 0) kartYenile();
     } catch (h) { console.warn(h); bildir(_('Bu dosya bir Bilgi Atlası listesi değil.')); } }; d.click();
 }
@@ -291,18 +292,18 @@ function listeDugme() {
   const sec_ = a => { s.klasor = a; s.sinir = 60; listele(); $('#icerik').scrollTop = 0; [...document.querySelectorAll('#icerik .klasor')].find(x => x.getAttribute('aria-pressed') === 'true')?.focus(); };
   const durum_ = d => { s.okuma = d; sec_(s.klasor); document.querySelector(`#icerik [data-okuma="${d ?? ''}"]`)?.focus(); }, okumaCip = (d, m) => { const n = kayitKapsam(s.klasor, d).length; return dug(`${m} (${tr.format(n)})`, () => durum_(d), { className: 'klasor', 'data-okuma': d ?? '', 'aria-pressed': s.okuma === d }); };
   const cip = (a, m) => dug(`${m} (${tr.format(kayitKapsam(a, null).length)})`, () => sec_(a), { className: 'klasor', 'aria-pressed': s.klasor === a }), k = s.klasor, yok = kayitKapsam().filter(x => !kimlik.has(x)).length;
-  return [el('div', { className: 'kayitust' },
+  return [el('div', { className: 'kayitust' }, s.mod === 'kitap' ? gorunumSec() : null,
     L_.kayit.size ? el('div', { className: 'is okuma', role: 'group', 'aria-label': _('Okuma durumu') }, okumaCip(null, _('Bütün durumlar')), ...['okunacak', 'okunuyor', 'okundu', 'kaynak', ...(L_.durum.size < L_.kayit.size || s.okuma === 'yok' ? ['yok'] : [])].map(d => okumaCip(d, _(DURUM_AD[d])))) : null,
     L_.klasor.size ? el('div', { className: 'is', role: 'group', 'aria-label': _('Klasörler') }, cip(null, _('Tümü')), ...[...L_.klasor.keys()].map(a => cip(a, a)), cip('', _('Klasörsüz'))) : null,
     k ? el('div', { className: 'is' }, adKutu(_('Klasörün adı'), _('Adını değiştir'), a => { if (a === k) return false; if (!adDegis(L_, k, a)) { bildir(_('Bu adda bir klasör var.')); return false; } sakla(); sec_(a); if (s.sec >= 0) kartYenile(); return true; }, k),
       dug(_('Klasörü sil'), () => { if (klasorKapsam(k).length && !confirm(_('“{a}” klasörü silinsin mi? İçindeki kayıtlar ve notlar listede kalır.', { a: k }))) return; L_.klasor.delete(k); sakla(); sec_(null); if (s.sec >= 0) kartYenile(); })) : null,
     L_.kayit.size && !k ? adKutu(_('Yeni klasör'), _('Ekle'), a => { if (!klasorAc(a)) return false; sakla(); sec_(a); if (s.sec >= 0) kartYenile(); return true; }) : null), el('div', { className: 'kayitust' },
-    el('div', { className: 'is' }, L_.kayit.size ? dug(_('Listeyi dosyaya al'), listeAl) : null, dug(_('Dosyadan yükle'), listeYukle)),
+    el('div', { className: 'is' }, L_.kayit.size ? dug(_('Listeyi dosyaya al'), listeAl) : null, dug(_('Dosyadan yükle'), listeYukle), s.mod === 'kitap' && kayitKapsam().length ? dug(_('Bu listeyi tabloya ekle'), () => { const n0 = L_.tablo.size; kayitKapsam().forEach(x => tabloyaEkle(L_, x)); if (!sakla()) return; bildir(_('{n} çalışma tabloya eklendi.', { n: tr.format(L_.tablo.size - n0) })); s.tablo = true; s.sinir = 60; listele(); $('#icerik').scrollTop = 0; $('#icerik .tur [aria-pressed=true]')?.focus(); adresYaz(); if (s.sec >= 0) kartYenile(); }) : null),
     yok ? el('p', { className: 'bos', textContent: _('{n} kayıt bu haritada yok.', { n: tr.format(yok) }) }) : null)];
 }
 const notlu = i => { const e = oge(i), m = L_.not.get(kimlikOf(i)); const d = [DURUM_AD[L_.durum.get(kimlikOf(i))], L_.kaynak.has(kimlikOf(i)) && DURUM_AD.kaynak].filter(Boolean).map(x => _(x)).join(' · '); if (d) e.lastChild.append(el('small', { className: 'durumu', textContent: d })); if (m) e.lastChild.append(el('small', { className: 'notu', textContent: m })); return e; };
 const DURUM_AD = { okunacak: 'Okunacak', okunuyor: 'Okunuyor', okundu: 'Okundu', kaynak: 'Kaynakçada kullanılacak', yok: 'Durumu yok' };
-function kayitDegis(i) { const d = kimlikOf(i); if (L_.kayit.has(d)) { if (L_.not.has(d) && !confirm(_('Bu çalışma listeden çıkarılsın mı? Notunuz da silinir.'))) return false; cikar(L_, d); } else kaydetL(L_, d); sakla(); if (s.sekme === 'kayit') listele(); kayitIsaret(); return true; }
+function kayitDegis(i) { const d = kimlikOf(i); if (L_.kayit.has(d)) { const dolu = Object.keys(L_.tablo.get(d) || {}).length; if ((L_.not.has(d) || dolu) && !confirm(_(dolu ? 'Bu çalışma listeden çıkarılsın mı? Notunuz ve karşılaştırma tablosuna yazdıklarınız da silinir.' : 'Bu çalışma listeden çıkarılsın mı? Notunuz da silinir.'))) return false; cikar(L_, d); } else kaydetL(L_, d); sakla(); if (s.sekme === 'kayit') listele(); kayitIsaret(); return true; }
 // araştırma sonucundaki Kaydet düğmeleri de güncel kalır
 const kayitIsaret = () => document.querySelectorAll('[data-kaydet]').forEach(b => { const v = L_.kayit.has(kimlikOf(+b.dataset.kaydet)); b.textContent = _(v ? 'Kaydedildi' : 'Kaydet'); b.setAttribute('aria-pressed', v); });
 // kaydın kartındaki klasör ve not bölümü; yalnızca kaydedilmiş çalışmada görünür
@@ -313,11 +314,45 @@ function kendi(i) {
   const kl = el('div', { className: 'is', role: 'group', 'aria-label': _('Klasörler') }), klYaz = () => kl.replaceChildren(...[...L_.klasor].map(([a, l]) => dug(a, e => { l.delete(k) || l.add(k); sakla(); e.currentTarget.setAttribute('aria-pressed', l.has(k)); tazele(); }, { className: 'klasor', 'aria-pressed': l.has(k) }))); klYaz();
   const alan = el('textarea', { rows: 3, maxLength: NOT_UZUN, value: L_.not.get(k) || '', 'aria-label': _('Notunuz'), placeholder: _('Bu çalışma için notunuz') }), du = el('p', { className: 'not', role: 'status' });
   alan.oninput = () => { notYaz(L_, k, alan.value); du.textContent = _(sakla() ? 'Not kaydedildi.' : 'Not kaydedilemedi.'); }; alan.onchange = tazele;
-  kutu.append(el('h3', { textContent: _('Okuma durumu') }), dr, el('h3', { textContent: _('Klasör ve not') }), kl, adKutu(_('Yeni klasör'), _('Ekle'), a => { if (L_.klasor.has(a)) L_.klasor.get(a).add(k); else if (!klasorAc(a)) return false; L_.klasor.get(a).add(k); sakla(); klYaz(); tazele(); return true; }), alan, du,
+  const tb = dug('', () => { if (L_.tablo.has(k)) { if (!tablodanCikar(k)) return; } else tabloyaEkle(L_, k); sakla(); tbYaz(); tazele(); }), tbYaz = () => { const v = L_.tablo.has(k); tb.textContent = _(v ? 'Tablodan çıkar' : 'Karşılaştırma tablosuna ekle'); }; tbYaz();
+  kutu.append(el('h3', { textContent: _('Okuma durumu') }), dr, el('h3', { textContent: _('Klasör ve not') }), kl, adKutu(_('Yeni klasör'), _('Ekle'), a => { if (L_.klasor.has(a)) L_.klasor.get(a).add(k); else if (!klasorAc(a)) return false; L_.klasor.get(a).add(k); sakla(); klYaz(); tazele(); return true; }), alan, du, el('div', { className: 'is' }, tb),
     el('p', { className: 'not', textContent: _('Durum, klasör ve notlar yalnızca bu tarayıcıda durur. BibTeX, RIS ve Markdown dosyalarına notunuz da yazılır.') }));
   return kutu;
 }
+// ---------- karşılaştırma tablosu ----------
+// Yöntem, alan ve bulgular boş başlar ve kullanıcı doldurur. OpenAlex'in alanı ipucu olarak ayrı ve kaynağı yazılı gösterilir, hücreye konmaz
+const SUTUN_AD = { yontem: 'Yöntem', alan: 'Araştırma alanı', bulgu: 'Bulgular' }, tabloda = () => s.mod === 'kitap' && s.tablo;
+const tabloSira = () => { const l = [...L_.tablo.keys()], y = k => YIL[kimlik.get(k)] ?? 0, a = k => ATIF[kimlik.get(k)] ?? -1, sr = $('#sira').value; return sr === 'ilgi' ? l : l.sort(sr === 'atif' ? (p, q) => a(q) - a(p) : sr === 'yeni' ? (p, q) => y(q) - y(p) : (p, q) => (y(p) || 9999) - (y(q) || 9999)); };
+function tablodanCikar(k) { if (Object.keys(L_.tablo.get(k) || {}).length && !confirm(_('Bu çalışma tablodan çıkarılsın mı? Yöntem, alan ve bulgular için yazdıklarınız silinir; kayıt ve notunuz listede kalır.'))) return false; L_.tablo.delete(k); return true; }
+const gorunumSec = () => el('div', { className: 'tur', role: 'group', 'aria-label': _('Kütüphane görünümü') }, ...[[false, _('Liste')], [true, _('Karşılaştırma tablosu') + ` (${tr.format(L_.tablo.size)})`]].map(([v, m]) => dug(m, () => { if (s.tablo === v) return; s.tablo = v; s.sinir = 60; listele(); $('#icerik').scrollTop = 0; $('#icerik .tur [aria-pressed=true]')?.focus(); adresYaz(); }, { 'aria-pressed': s.tablo === v })));
+function tabloCiz(ic) {
+  const l = tabloSira(), du = el('p', { className: 'not', role: 'status' }), yazildi = () => { du.textContent = _(sakla() ? 'Tablo bu tarayıcıya kaydedildi.' : 'Tablo kaydedilemedi.'); };
+  $('#adet').textContent = _('{n} çalışma', { n: tr.format(l.length) });
+  if (!l.length) return ic.replaceChildren(el('div', { className: 'kayitust' }, gorunumSec()), el('p', { className: 'bos', textContent: _('Tablo boş. Bir çalışmanın kartındaki “Karşılaştırma tablosuna ekle” düğmesini ya da listedeki “Bu listeyi tabloya ekle” düğmesini kullanın.') }));
+  const kutu = (k, ad, deger, uzun, yaz, baslik) => { const e = el('textarea', { rows: 3, maxLength: uzun, value: deger, placeholder: _('Siz doldurun'), 'aria-label': `${ad}: ${baslik}` }); e.oninput = () => { yaz(e.value); yazildi(); }; return e; };
+  const satir_ = k => {
+    const i = kimlik.get(k), b = i == null ? k : B.b[i], h = (ad, ...c) => el('td', { 'data-ad': _(ad) }, ...c), hc = L_.tablo.get(k) || {};
+    const not = kutu(k, _('Kullanıcı notu'), L_.not.get(k) || '', NOT_UZUN, m => notYaz(L_, k, m), b); not.onchange = () => { if (i != null && s.sec === i) kartYenile(); };
+    return el('tr', {}, el('th', { scope: 'row' }, i == null ? el('span', { textContent: b }) : dug(b, e => { sec(i, false); if (!e.detail) kartaGec(i); }, { className: 'ad', 'data-i': i }), el('small', { textContent: i == null ? _('Bu kayıt şu anki veri kümesinde yok.') : [B.y[i], _(tez(i) ? 'Tez' : 'Makale')].filter(Boolean).join(' · ') }),
+      dug(_('Tablodan çıkar'), () => { if (!tablodanCikar(k)) return; sakla(); listele(); if (i != null && s.sec === i) kartYenile(); $('#icerik .tur [aria-pressed=true]')?.focus(); }, { className: 'duz', 'aria-label': `${_('Tablodan çıkar')}: ${b}` })),
+      h('Yıl', i == null ? '–' : String(YIL[i])), ...SUTUNLAR.map(a => h(SUTUN_AD[a], kutu(k, _(SUTUN_AD[a]), hc[a] || '', HUCRE_UZUN, m => hucreYaz(L_, k, a, m), b), a === 'alan' && i != null ? el('small', { textContent: _('OpenAlex sınıflamasından: {a}', { a: _(ALAN[GRUP[i]]) }) }) : null)), h('Kullanıcı notu', not));
+  };
+  ic.replaceChildren(el('div', { className: 'kayitust' }, gorunumSec(), el('p', { className: 'not', textContent: _('Yöntem, alan ve bulguları çalışmayı okuyarak siz doldurursunuz; uygulama bu hücrelere bir şey yazmaz ve tahmin yürütmez. Yazdıklarınız yalnızca bu tarayıcıda durur.') }),
+    el('div', { className: 'is' }, dug(_('Excel olarak indir'), () => tabloAl('xlsx'), { className: 'ana-dug' }), dug(_('CSV olarak indir'), () => tabloAl('csv'))), du),
+    el('div', { className: 'tablo' }, el('table', {}, el('caption', { className: 'gizli', textContent: _('Karşılaştırma tablosu') }), el('thead', {}, el('tr', {}, ...['Çalışma', 'Yıl', 'Yöntem', 'Araştırma alanı', 'Bulgular', 'Kullanıcı notu'].map(m => el('th', { scope: 'col', textContent: _(m) })))), el('tbody', {}, ...l.slice(0, s.sinir).map(satir_)))),
+    ...(l.length > s.sinir ? [dug(_('Daha fazla göster'), e => { const q = s.sinir; s.sinir += 60; listele(); if (!e.detail) ic.querySelectorAll('tbody tr')[q]?.querySelector('button, textarea')?.focus(); }, { className: 'daha' })] : []));
+}
+async function tabloAl(tur) {
+  try {
+    const l = await Promise.all(tabloSira().map(async k => { const i = kimlik.get(k); return [k, i, i == null ? null : await ayrintiAl(i)]; }));
+    const bas = ['Çalışma', 'Yazarlar', 'Yıl', 'Tür', 'Yöntem', 'Araştırma alanı', 'Bulgular', 'Kullanıcı notu', 'Alan (OpenAlex sınıflamasından, otomatik)', 'DOI', 'Bağlantı'].map(m => _(m));
+    const sat = l.map(([k, i, a]) => { const h = L_.tablo.get(k) || {}, v = i != null; return [v ? B.b[i] : k, v ? a.y.join('; ') : '', v ? YIL[i] : '', v ? _(tez(i) ? 'Tez' : 'Makale') : '', h.yontem || '', h.alan || '', h.bulgu || '', L_.not.get(k) || '', v ? _(ALAN[GRUP[i]]) : '', a?.doi || '', a?.u || 'https://openalex.org/' + k]; });
+    if (tur === 'csv') indir(csvYap([bas, ...sat], dil === 'en' ? ',' : ';'), 'karsilastirma-tablosu.csv', 'text/csv;charset=utf-8'); else indir(xlsxYap([bas, ...sat], { ad: _('Karşılaştırma'), genislik: [48, 30, 8, 10, 34, 24, 44, 40, 22, 26, 40] }), 'karsilastirma-tablosu.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    bildir(_('{n} kayıt indirildi.', { n: l.length }));
+  } catch (h) { console.error(h); bildir(_('Dışa aktarılamadı. Yeniden deneyin.')); }
+}
 function listele() {
+  $('.arac label').hidden = $('#aktar').hidden = false; if (tabloda()) { $('#aktar').hidden = true; return tabloCiz($('#icerik')); }
   const ic = $('#icerik'), l = kapsam(), sr = $('#sira').value; $('.arac label').hidden = s.sekme === 'sayi'; $('#aktar').hidden = s.sekme === 'sayi' || s.sekme === 'gorunum';
   $('#adet').textContent = s.sekme === 'sonuc' ? (s.sonuc ? _('{n} sonuç', { n: tr.format(s.adet) }) : '') : _('{n} kayıt', { n: tr.format(l.length) }) + (s.sekme === 'sayi' ? _(s.sonuc ? ', arama sonuçları' : ', görünen bölge') : '');
   if (s.sekme === 'sayi') return sayilar(ic, l);
@@ -458,7 +493,7 @@ function modAc(m, elle) {
   if (elle) kapat(false);
   if (m === 'harita' && !gl0 && s.gor !== 'liste') { $('[data-gor=liste]').click(); bildir(_('Tarayıcınız WebGL 2 desteklemiyor. Harita çizilemiyor; araştırma, liste ve kütüphane çalışır.'), 9000); }
   kok.dataset.gorunum = m === 'harita' ? s.gor : 'liste';
-  if (m === 'kitap') { s.sekme = 'kayit'; s.sinir = 60; sekmeIsaret(); $('#sira').value = 'ilgi'; }
+  if (m === 'kitap') { s.sekme = 'kayit'; s.sinir = 60; sekmeIsaret(); $('#sira').value = 'ilgi'; } $('#sira').options[0].textContent = _(m === 'kitap' ? 'Ekleme sırası' : 'İlgi');
   if (m === 'arastir') nasilAc(s.nasil); if (mobil()) panelAc(m !== 'harita' || s.gor === 'liste');
   if (once !== m) { if (m === 'harita' && s.sekme === 'kayit' && elle) { s.sekme = s.sonuc ? 'sonuc' : 'gorunum'; sekmeIsaret(); } if (m !== 'arastir') { listele(); $('#icerik').scrollTop = 0; } boya(); boyutla(); }
   if (elle) adresYaz();
@@ -466,10 +501,10 @@ function modAc(m, elle) {
 const ORNEK = ['Türkiye’de iklim değişikliğinin tarıma etkisi', 'İzmir’de kentsel ısı adaları', 'Deprem sonrası göç hareketleri', 'Yapay zekânın eğitim üzerindeki etkileri'];
 const taslak = { konu: '', benzer: '' };
 function nasilAc(n) {
-  const k = $('#konu'); if (n !== s.nasil) { taslak[s.nasil] = k.value; k.value = taslak[n]; s.nasil = n; s.konu = ''; $('#ardurum').textContent = ''; $('#bulgu').replaceChildren(); kok.classList.remove('bulundu'); }
+  const k = $('#konu'); if (n !== s.nasil) { taslak[s.nasil] = k.value; k.value = taslak[n]; s.nasil = n; s.konu = ''; $('#ardurum').textContent = ''; $('#izle').replaceChildren(); $('#bulgu').replaceChildren(); kok.classList.remove('bulundu'); }
   const b = n === 'benzer'; document.querySelectorAll('[data-nasil]').forEach(x => x.setAttribute('aria-pressed', x.dataset.nasil === n));
   $('#arbas').textContent = _(b ? 'Benzer araştırmaları bulun' : 'Araştırmaya başlayın'); $('#aracik').textContent = _(b ? 'Kendi başlığınızı, araştırma sorunuzu ya da özetinizi yazın; bu veri kümesindeki yakın çalışmaları gösterelim.' : 'Konunuzu kendi cümlenizle yazın. Türkçe ya da İngilizce olabilir.');
-  k.rows = b ? 5 : 2; k.maxLength = b ? 6000 : 300; const ad = _(b ? 'Başlık, araştırma sorusu ya da özet' : 'Araştırma konunuz'); k.placeholder = ad; k.setAttribute('aria-label', ad); $('#konuform button').textContent = _(b ? 'Benzerlerini bul' : 'Kaynakları bul'); $('#gizlilik').hidden = !b; $('#ornek').hidden = b;
+  k.rows = b ? 5 : 2; k.maxLength = b ? 6000 : 300; const ad = _(b ? 'Başlık, araştırma sorusu ya da özet' : 'Araştırma konunuz'); k.placeholder = ad; k.setAttribute('aria-label', ad); $('#konuform button').textContent = _(b ? 'Benzerlerini bul' : 'Kaynakları bul'); $('#gizlilik').hidden = !b; $('#ornek').hidden = b; izlenenYaz();
 }
 // kaydın neden listede olduğu: aranan sözcük nerede geçiyor
 function nedenYaz(i, S, y) {
@@ -478,20 +513,38 @@ function nedenYaz(i, S, y) {
     n.ek.length && (n.baslik.length + n.ic.length < 2) ? _('İlk sonuçlarla ortak kavram: {s}', { s: n.ek.slice(0, 4).join(', ') }) : ''].filter(Boolean).join('. ') || _('Yazar adı eşleşti');
 }
 const satir = (i, ...neden_) => { const o = oge(i); o.lastChild.append(...neden_.filter(Boolean).map(m => el('small', { className: 'neden', textContent: m }))); const v = L_.kayit.has(kimlikOf(i)); return el('div', { className: 'satir' }, o, el('button', { type: 'button', 'data-kaydet': i, 'aria-pressed': v, textContent: _(v ? 'Kaydedildi' : 'Kaydet'), title: B.b[i], onclick: () => { kayitDegis(i); if (s.sec === i) kartYenile(); } })); };
+// ---------- izlenen konular ----------
+// Konu ve en son bakılan verinin tarihi yalnızca bu tarayıcıda durur. Karşılaştırma da burada yapılır: hesap, e-posta ve sunucu yoktur
+const SURUM = O.bilgi.eklendi || O.bilgi.alindi, gunNo = t => Math.round((Date.parse(t) - Date.parse('2020-01-01')) / 864e5), gunAd = t => new Intl.DateTimeFormat(dil, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(t)), YENI = 20;
+let GUN; const gunler = () => GUN ||= al('eklendi.bin', 'arrayBuffer').then(b => { if (b.byteLength !== 2 * N) throw Error('eklendi.bin uyuşmuyor'); return new Uint16Array(b); }).catch(h => { GUN = null; throw h; });   // kayıt başına: veri kümesine ilk eklendiği gün
+const eskimis = m => L_.konu.has(m) && L_.konu.get(m) < SURUM;
+async function yeniBul(m, S) { const g = await gunler(); if (!S) { await hazirla(); await bekle(0); S = puanAra(m, ARAMA); } return yeniler(S.puan, g, gunNo(L_.konu.get(m))); }
+const izleDug = m => { const b = dug('', () => { if (L_.konu.has(m)) { if (eskimis(m) && !confirm(_('Bu konu izlemeden çıkarılsın mı? Henüz bakmadığınız yeni çalışmalar işareti de silinir.'))) return; L_.konu.delete(m); } else { L_.konu.set(m, SURUM); } if (sakla() && L_.konu.has(m)) bildir(_('Konu izleniyor. Veri kümesi güncellendiğinde yeni eklenen çalışmalar burada gösterilir; tercih yalnızca bu tarayıcıda durur.'), 7000); yaz(); izlenenYaz(); }), yaz = () => { const v = L_.konu.has(m); b.textContent = _(v ? 'İzleniyor' : 'Bu konuyu izle'); b.setAttribute('aria-pressed', v); }; yaz(); return b; };
+const goruldu = m => { L_.konu.set(m, SURUM); sakla(); izlenenYaz(); };
+let izIs; async function izlenenYaz() {
+  const bu = izIs = {}, k = $('#izlenen'), du = new Map(); k.hidden = !L_.konu.size || s.nasil !== 'konu'; if (k.hidden) return k.replaceChildren();
+  const git_ = m => { $('#konu').value = m; arastir(); };
+  k.replaceChildren(el('h3', { textContent: _('İzlediğiniz konular') }), el('ul', {}, ...[...L_.konu].map(([m, t]) => { const p = el('small', { textContent: eskimis(m) ? _('Yeni eklenenlere bakılıyor') : _('Yeni eklenen çalışma yok. Veri tarihi: {t}', { t: gunAd(SURUM) }) }); du.set(m, p);
+    return el('li', {}, el('span', {}, dug(m, () => git_(m), { className: 'ad' }), p), dug(_('İzlemeyi bırak'), () => { if (eskimis(m) && !confirm(_('Bu konu izlemeden çıkarılsın mı? Henüz bakmadığınız yeni çalışmalar işareti de silinir.'))) return; L_.konu.delete(m); sakla(); izlenenYaz(); $('#konu').focus(); }, { className: 'duz', 'aria-label': `${_('İzlemeyi bırak')}: ${m}` })); })));
+  for (const [m, p] of du) if (eskimis(m)) try { const n = (await yeniBul(m)).length; if (izIs !== bu) return; p.textContent = n ? _('{n} yeni çalışma eklendi', { n: tr.format(n) }) : _('Veri güncellendi ({t}); bu konuda yeni çalışma eklenmedi.', { t: gunAd(SURUM) }); p.className = n ? 'yeni' : ''; await bekle(0); } catch (h) { console.error(h); if (izIs === bu) p.textContent = _('Yeni eklenenlere bakılamadı. Sayfayı yenileyin.'); }
+}
 async function arastir() {
   const m = $('#konu').value.trim(), b = s.nasil === 'benzer', d = $('#ardurum'), kutu = $('#bulgu'); if (!m) { $('#konu').focus(); return; }
   if (kimlikAra(m)) { modAc('harita', true); $('#sorgu').value = m; return ara(m); }
   s.konu = m; const bu = s.arIs = {}; d.textContent = _('Aranıyor'); kapat(false);
   try { await hazirla(); await bekle(20); } catch (h) { console.error(h); if (s.arIs === bu) d.textContent = _('Arama verisi yüklenemedi. Yeniden deneyin.'); return; }
   if (s.arIs !== bu) return;
-  const S = puanAra(m, ARAMA), y = yazildigi(m), adet = sirala(S.puan).length, not = b ? '' : aramaNotu(S, m), alinan = i => new Set(atifAlan.get(i)).size, H = grupla(S.puan, { YIL, KONU, tez, alinan, sonYil: YMAX });
+  const km = konuAdi(m), S = puanAra(m, ARAMA), y = yazildigi(m), adet = sirala(S.puan).length, not = b ? '' : aramaNotu(S, m), alinan = i => new Set(atifAlan.get(i)).size, H = grupla(S.puan, { YIL, KONU, tez, alinan, sonYil: YMAX });
   kok.classList.add('bulundu'); adresYaz();
+  $('#izle').replaceChildren(...(b ? [] : [izleDug(km)])); let yeni = null; if (!b && eskimis(km)) { try { yeni = await yeniBul(km, S); } catch (h) { console.error(h); } if (s.arIs !== bu) return; }
   if (!adet) { d.textContent = _('Eşleşen kayıt yok. Bu, konuda çalışma olmadığı anlamına gelmez; harita bir örneklemdir. Daha genel sözcükler deneyin.'); kutu.replaceChildren(); return; }
   d.textContent = b ? _('Metninizde öne çıkan sözcükler: {s}', { s: S.soz.map(x => y(x.w)).join(', ') }) : [_('{n} kayıt eşleşti; öne çıkanlar aşağıda.', { n: tr.format(adet) }), not].filter(Boolean).join(' ');
   const bol = (id, ad, acik, l) => l.length ? el('section', { className: 'obek', id: 'o-' + id, 'aria-labelledby': 'b-' + id }, el('h3', { id: 'b-' + id, textContent: ad }), el('p', { className: 'not', textContent: acik }), ...l) : null;
   const nd = i => nedenYaz(i, S, y), hepsi = () => { modAc('harita', true); $('#sorgu').value = m; ara(m); };
+  const yeniOb = yeni && bol('yeni', _('Son bakışınızdan beri eklenenler ({n})', { n: tr.format(yeni.length) }), _('{t} tarihinden sonra veri kümesine giren ve bu konuyla eşleşen çalışmalar. Yayın yılı eski olabilir.', { t: gunAd(L_.konu.get(km)) }) + (yeni.length > YENI ? ' ' + _('İlk {n} tanesi gösteriliyor.', { n: YENI }) : ''), [...yeni.slice(0, YENI).map(i => satir(i, nd(i))), el('div', { className: 'is' }, dug(_('Gördüm, işareti kaldır'), () => { goruldu(km); yeniOb.remove(); $('#bulgu .gecis')?.firstChild.remove(); $('#izle button')?.focus(); }))]);
+  if (yeni && !yeni.length) goruldu(km);
   const ana = b ? [bol('ilgili', _('Metninize en yakın çalışmalar'), _('Ortak sözcük ve kavramlara göre sıralanır. Bu bir intihal denetimi değildir; özgünlüğü ya da araştırma boşluğunu kanıtlamaz.'), H.havuz.slice(0, 15).map(i => satir(i, nd(i))))] : [
-    bol('ilgili', _('Konuyla en ilgili çalışmalar'), _('Sorgudaki sözcüklerin başlıkta, anahtar sözcüklerde ve özette geçişine göre sıralanır.'), H.ilgili.map(i => satir(i, nd(i)))),
+    yeni?.length ? yeniOb : null, bol('ilgili', _('Konuyla en ilgili çalışmalar'), _('Sorgudaki sözcüklerin başlıkta, anahtar sözcüklerde ve özette geçişine göre sıralanır.'), H.ilgili.map(i => satir(i, nd(i)))),
     bol('yakin', _('Yakın tarihli çalışmalar'), _('Son {n} yıldan, konuya en yakın olanlar.', { n: YAKIN }), H.yakin.map(i => satir(i, nd(i)))),
     bol('atif', _('Veri kümesi içinde sık atıf alan çalışmalar'), _('Gerçek kaynakça bağlarıdır. Atıf sayısı nitelik puanı değildir; eski çalışmalar daha çok atıf toplar.'), H.atif.map(i => satir(i, _('Buradaki {n} çalışma kaynakçasında gösteriyor', { n: alinan(i) }), nd(i)))),
     bol('tez', _('Benzer tezler'), _('Yukarıdakilerin dışında, konuya en yakın tezler.'), H.tezler.map(i => satir(i, nd(i))))];
@@ -520,7 +573,7 @@ const BICIM = {
     return ['---', 'title: ' + j_(B.b[i]), 'authors: ' + j_(a.y), 'year: ' + YIL[i], 'type: ' + (tez(i) ? 'tez' : 'makale'), a.doi && 'doi: ' + j_(a.doi), 'url: ' + j_(a.u), 'openalex: ' + a.i, L_.durum.has(a.i) || L_.kaynak.has(a.i) ? 'durum: ' + j_([L_.durum.get(a.i), L_.kaynak.has(a.i) && 'kaynakçada kullanılacak'].filter(Boolean)) : undefined, klasorleri(L_, a.i).length ? 'klasor: ' + j_(klasorleri(L_, a.i)) : undefined, 'tags: ' + j_(O.konu[KONU[i]].ad.map(x => x.replace(/\s+/g, '-'))), '---', '', biri(l[0])].filter(x => x !== undefined && x !== '' || x === '').join('\n'); },
 };
 const dosyaAd = m => m.replace(/[\\/:*?"<>|#^[\]]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 110).trim();
-const indir = (m, ad) => { const u = URL.createObjectURL(new Blob([m], { type: 'text/plain;charset=utf-8' })); el('a', { href: u, download: ad }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); };
+const indir = (m, ad, type = 'text/plain;charset=utf-8') => { const u = URL.createObjectURL(new Blob([m], { type })); el('a', { href: u, download: ad }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); };
 async function aktar(tur, ids) {
   if (!ids.length) return bildir(_('Dışa aktarılacak kayıt yok.')); const n = Math.min(500, ids.length);
   try {
@@ -590,7 +643,7 @@ let oyna = 0; const durdur = () => { clearInterval(oyna); oyna = 0; $('#oynat').
 $('#oynat').onclick = () => { if (oyna) return durdur(); y1.value = YMIN; if (+y2.value >= YMAX) y2.value = YMIN; $('#oynat').textContent = '❚❚'; $('#oynat').setAttribute('aria-label', _('Durdur')); yilDegis(); oyna = setInterval(() => { y2.value = +y2.value + 1; yilDegis(); if (+y2.value >= YMAX) durdur(); }, 220); };
 
 // ---------- adres ----------
-function adresYaz() { const p = new URLSearchParams({ k: [...(DIK ? [kam.y, kam.x] : [kam.x, kam.y]).map(x => x.toFixed(3)), (kam.z / z0).toFixed(2)].join(',') }); if (s.mod !== 'harita') p.set('m', s.mod); if (s.mod === 'arastir' && s.nasil === 'konu' && s.konu) p.set('a', s.konu); if (s.sorgu) p.set('q', s.sorgu); if (s.yol?.b >= 0) p.set('y', [kimlikOf(s.yol.a), kimlikOf(s.yol.b), TURLER.filter(t => s.yol.tur.has(t)).map(t => t[0]).join(''), s.yol.no].join('.')); if (s.sec >= 0) p.set('s', s.sec < N ? kimlikOf(s.sec) : 'k' + (s.sec - N)); if (!gezi) gecmis('#' + p, icerik(p)); }
+function adresYaz() { const p = new URLSearchParams({ k: [...(DIK ? [kam.y, kam.x] : [kam.x, kam.y]).map(x => x.toFixed(3)), (kam.z / z0).toFixed(2)].join(',') }); if (s.mod !== 'harita') p.set('m', s.mod); if (s.mod === 'arastir' && s.nasil === 'konu' && s.konu) p.set('a', s.konu); if (tabloda()) p.set('t', '1'); if (s.sorgu) p.set('q', s.sorgu); if (s.yol?.b >= 0) p.set('y', [kimlikOf(s.yol.a), kimlikOf(s.yol.b), TURLER.filter(t => s.yol.tur.has(t)).map(t => t[0]).join(''), s.yol.no].join('.')); if (s.sec >= 0) p.set('s', s.sec < N ? kimlikOf(s.sec) : 'k' + (s.sec - N)); if (!gezi) gecmis('#' + p, icerik(p)); }
 // Geri tuşu önceki aramaya, karta ya da bölüme döner. Haritada gezinmek geçmişe yazılmaz; yeni açılan her şey bir adımdır
 let gezi = 0, simdi = null, sonAdim = 0; const icerik = p => { p = new URLSearchParams(p); p.delete('k'); return p.toString(); };
 function gecmis(tam, ic) {
@@ -607,15 +660,15 @@ const adr = new URLSearchParams(location.hash.slice(1));
 if (mobil()) panelAc(false);
 kam.o = orta(); suz(); temaKur(); boyutla(); const k0 = (adr.get('k') || '').split(',').map(Number);
 kam.z = z0; if (k0.length === 3 && k0.every(Number.isFinite)) { [kam.x, kam.y] = DIK ? [k0[1], k0[0]] : k0; kam.z = sinirla(k0[2] * z0); }
-modAc(['arastir', 'kitap'].includes(adr.get('m')) || !location.hash ? adr.get('m') || 'arastir' : 'harita'); sekmeIsaret(); $('#kunye').textContent = _('{n} Türkçe kayıt, {a} gerçek atıf bağı. Kaynak: OpenAlex (CC0), {t}', { n: tr.format(N), a: tr.format(O.bilgi.atif), t: new Date(O.bilgi.alindi).toLocaleDateString(dil) });
+s.tablo = adr.get('t') === '1'; modAc(['arastir', 'kitap'].includes(adr.get('m')) || !location.hash ? adr.get('m') || 'arastir' : 'harita'); sekmeIsaret(); $('#kunye').textContent = _('{n} Türkçe kayıt, {a} gerçek atıf bağı. Kaynak: OpenAlex (CC0), {t}', { n: tr.format(N), a: tr.format(O.bilgi.atif), t: new Date(O.bilgi.alindi).toLocaleDateString(dil) });
 addEventListener('resize', boyutla); $('#durum').hidden = true; listele();
 async function adresAc(adr, ilk) {
   const bu = ++gezi, sonra = () => gezi !== bu, m = adr.get('m'), a = adr.get('a') || '', q = adr.get('q') || '';
   try {
     if (!ilk) {
-      s.yol = null; $('#yolbar').hidden = true; kapat(false); if (!q && s.sorgu) { $('#sorgu').value = ''; await ara(''); }
+      s.yol = null; s.tablo = adr.get('t') === '1'; $('#yolbar').hidden = true; kapat(false); if (!q && s.sorgu) { $('#sorgu').value = ''; await ara(''); }
       modAc(m === 'arastir' || m === 'kitap' ? m : 'harita'); const [x, y, z] = (adr.get('k') || '').split(',').map(Number); if (s.mod === 'harita' && Number.isFinite(x + y + z)) git(DIK ? y : x, DIK ? x : y, sinirla(z * z0), 300);
-      if (s.mod === 'arastir' && !a && s.nasil === 'konu' && s.konu) { s.konu = $('#konu').value = $('#ardurum').textContent = ''; s.arIs = null; $('#bulgu').replaceChildren(); kok.classList.remove('bulundu'); }
+      if (s.mod === 'arastir' && !a && s.nasil === 'konu' && s.konu) { s.konu = $('#konu').value = $('#ardurum').textContent = ''; s.arIs = null; $('#izle').replaceChildren(); $('#bulgu').replaceChildren(); kok.classList.remove('bulundu'); }
       boya(); listele();
     }
     if (s.mod === 'arastir' && a && (a !== s.konu || s.nasil !== 'konu')) { nasilAc('konu'); $('#konu').value = a; await arastir(); if (sonra()) return; }

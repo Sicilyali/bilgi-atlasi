@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 beta (2026-12-27)
+- **Comparison table** in the library: put saved works side by side with method, research field, findings and your note. These cells start empty and only you fill them in; the app does not guess. The field from the OpenAlex classification is shown separately, with its source.
+- The table can be downloaded as **Excel** (.xlsx) and **CSV**. In CSV, a cell that starts with `=`, `+`, `-` or `@` gets a leading apostrophe so that it cannot run as a formula; Excel files keep the text as it is.
+- **Follow a topic:** after a dataset update, the research screen lists works on that topic added since you last looked. No account and no e-mail: the topic and a date stay in the browser. The dataset has not been updated since this was added; it was tested with simulated dates.
+- The list file (version 4) also holds the table and the followed topics. Older files still load.
+- New data file `web/veri/eklendi.bin`: the day each record entered the dataset. For existing data run `defter.py` once; the map does not have to be computed again. Replace all page files together.
+- [Report on data sources](docs/VERI-KAYNAKLARI.md) (Turkish): access, terms, redistribution and quality of OpenAlex, Crossref, DOAJ, DergiPark, the YÖK thesis centre and university archives.
+
 ## 0.8.1 beta (2026-12-27)
 No new features; search, titles and navigation made more reliable. Run `2-hesapla.py metin` once, then replace all page files together.
 - **Topic words that are also surnames:** a search for "göç", "toprak" or "deniz" began with unrelated works by people with that surname. The topic now comes first; the authors follow at the end of the list. For words that are mostly surnames (Kaya, Yılmaz) authors still come first.

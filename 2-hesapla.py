@@ -223,6 +223,7 @@ def doi_ozet(d):   # web/arama.js içindeki doiOzet ile aynı (FNV-1a)
 def metin_yaz():
     bin_yaz("doi.bin", np.array([doi_ozet(r["doi"]) if r["doi"] else 0 for r in kayit], "<u4"))   # DOI ile arama; tam DOI ayrinti dosyasından doğrulanır
     bin_yaz("kimlik.bin", np.array([int(r["id"][1:]) for r in kayit], "<f8"))   # OpenAlex W numarası: kaydedilenler ve bağlantılar veri yenilenince de bozulmaz
+    global EKLENDI; EKLENDI = runpy.run_path(str(KOK / "defter.py"))["yaz"]([r["id"] for r in kayit], time.strftime("%Y-%m-%d"), CIKTI)   # izlenen konular: kayıt veri kümesine ne zaman girdi
     J("baslik.json", dict(b=[r["b"] for r in kayit], y=["; ".join(r["y"][:3]) + (" ve diğerleri" if len(r["y"]) > 3 else "") for r in kayit], k=[[ki[k] for k in r["ks"][:6]] for r in kayit]))
     # yazar tablosu: OpenAlex yazar kimliğiyle; kimliği olmayan yazar eşleştirilmez
     yt, yi, ym = [], {}, []
@@ -241,7 +242,7 @@ def metin_yaz():
 if "metin" in sys.argv:   # yalnızca metinleri yeniden yaz; yerleşim, konular ve benzerlik değişmez
     o = json.loads((CIKTI / "ozet.json").read_text(encoding="utf-8")); eski = [r["i"] for q in range((o["n"] + 199) // 200) for r in json.loads((CIKTI / "ayrinti" / f"{q}.json").read_text(encoding="utf-8"))]
     assert eski == [r["id"] for r in kayit], "veri değişmiş, tam hesap gerekir"
-    metin_yaz(); o["kurum"] = kur; J("ozet.json", o); yaz("metinler yazıldı"); raise SystemExit
+    metin_yaz(); o["kurum"] = kur; o["bilgi"]["eklendi"] = EKLENDI; J("ozet.json", o); yaz("metinler yazıldı"); raise SystemExit
 # gerçek atıflar: yalnızca iki ucu da haritada olanlar çizilebilir
 atif = sorted({(i, j) for i, r in enumerate(kayit) for x in r["ref"] or [] if (j := kim.get("https://openalex.org/" + x)) is not None and j != i})
 yaz(len(atif), "harita içi atıf;", sum(len(r["ref"] or []) for r in kayit), "toplam kaynakça kaydı;", sum(r["ref"] is not None for r in kayit), "kayıtta kaynakça alanı alındı")
@@ -421,7 +422,7 @@ bin_yaz("anlam.bin", buy, np.round(T * 127).astype(np.int8), np.round(np.clip(Z 
 J("ozet.json", dict(n=N, bilgi=dict(sayac, atif=len(atif), kaynakcali=sum(r["ref"] is not None for r in kayit), alindi=max(r["alindi"] for r in kayit), hesap=time.strftime("%Y-%m-%d")), konu=[dict(ad=hub_ad[h], ana=int(ana[h]), say=int(say[h]), r=round(float(R[h]), 4), g=cog(uye[h])) for h in range(KONU)],
     ana=[dict(ad=ana_ad[a][0], en=ana_ad[a][1], iz=ana_iz[a], say=int(say[ana == a].sum()), g=cog(np.concatenate([uye[h] for h in np.flatnonzero(ana == a)]))) for a in range(ANA)],
     konubag=sorted({tuple(sorted((h, int(x)))) for h in range(KONU) for x in hk[h, :2]}), kurum=kur, terim=[terim[i] for i in kel], boyut=BOYUT, dilim=200))
-metin_yaz()
+metin_yaz(); o = json.loads((CIKTI / "ozet.json").read_text(encoding="utf-8")); o["bilgi"]["eklendi"] = EKLENDI; J("ozet.json", o)
 yaz("yazıldı", sum(f.stat().st_size for f in CIKTI.rglob("*.*")) // 1000, "KB")
 runpy.run_path(str(KOK / "adalar.py"))
 print(collections.Counter(r["k"] for r in kayit).most_common(12)); print(hub_ad[:12])

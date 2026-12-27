@@ -13,6 +13,7 @@ OpenAlex ──1-cek.py──> veri/*.json.gz ──2-hesapla.py──> web/veri
 | `atif.bin` | pairs of citing and cited records | at start |
 | `kimlik.bin` | OpenAlex IDs, for saved records and links | at start |
 | `doi.bin` | 32-bit hashes of DOIs, checked against the full DOI | at the first DOI search |
+| `eklendi.bin` | the day each record entered the dataset | when a followed topic is older than the data |
 | `ayrinti/*.json` | excerpt, DOI, volume, keywords; 200 records per file | when a record opens |
 | `anlam.bin` | word and record vectors | at first search or connection path |
 | `yazar.json` | author IDs, ORCID, authorship | when a record opens |

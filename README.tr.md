@@ -2,7 +2,7 @@
 
 [English](README.md) · **Türkçe**
 
-> **Deneysel / Beta.** Sürüm 0.8.1. Harita, bilinen eksikleri olan bir örneklemdir; araması ve kümeleri bilimsel olarak değerlendirilmedi. Literatür taramasında tek kaynak olarak ya da yayın performansı ölçmek için kullanmayın. Bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar).
+> **Deneysel / Beta.** Sürüm 0.9.0. Harita, bilinen eksikleri olan bir örneklemdir; araması ve kümeleri bilimsel olarak değerlendirilmedi. Literatür taramasında tek kaynak olarak ya da yayın performansı ölçmek için kullanmayın. Bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar).
 
 Türkçe tez ve makalelerin etkileşimli bilgi haritası. Açık [OpenAlex](https://openalex.org) künyelerinden üretilir.
 
@@ -34,6 +34,8 @@ Bir konu arayın, haritada nerede durduğunu görün, **gerçek atıfları** ve 
 - Yazarların iş birliği ağı, varsa ORCID bağlantısı.
 - Süzgeçler: alan, tez veya makale, kurum, yıl aralığı.
 - Yalnızca tarayıcıda tutulan, okuma durumlu, klasörlü ve notlu kütüphane; dosyaya alınıp başka tarayıcıda yüklenebilir.
+- Karşılaştırma tablosu: yöntem, araştırma alanı, bulgu ve not. Hücreleri siz doldurursunuz; Excel ve CSV olarak indirilir.
+- Konu izleme: veri kümesi güncellenince konunuza eklenen çalışmalar gösterilir. Hesap gerekmez.
 - BibTeX, RIS (Zotero) ve Markdown (Obsidian) olarak dışa aktarma.
 - Açık ve koyu tema, telefon düzeni, Türkçe ve İngilizce arayüz.
 
@@ -77,7 +79,7 @@ Ayrıntı (İngilizce): [METHODS.md](docs/METHODS.md).
 
 ## Bilinen sınırlılıklar
 
-- **Harita bir örneklemdir**, Türkiye'deki bütün yayınları kapsamaz. Burada bulunmaması, çalışmanın olmadığı anlamına gelmez.
+- **Harita bir örneklemdir**, Türkiye'deki bütün yayınları kapsamaz (kaynaklar ve olasılıklar: [VERI-KAYNAKLARI.md](docs/VERI-KAYNAKLARI.md)). Burada bulunmaması, çalışmanın olmadığı anlamına gelmez.
 - Tez ve makaleler bilerek yakın sayıda alındı; aralarındaki oran gerçek oran değildir.
 - Bilgiler OpenAlex'ten gelir, yanlış veya eksik olabilir. Aynı adlı yazarlar karışabilir, seyrek geçen bazı adlarda ı/i yanlışı kalabilir.
 - 115.583 kaydın yalnızca 79.700'ünde kaynakça listesi var. Atıf bağı görünmemesi, atıf olmadığı anlamına gelmez.
@@ -90,7 +92,7 @@ Tam liste (İngilizce): [LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Belgeler
 
-[Mimari](docs/ARCHITECTURE.md) · [Web sürümünü siteye ekleme](docs/HOSTING.md) · [Lisanslar](docs/LICENSING.md) · [Üçüncü taraf içerik](THIRD_PARTY.md) · [Sürüm notları](docs/RELEASE-0.8.1.md) · [Yol haritası](ROADMAP.md) · [Değişiklikler](CHANGELOG.md)
+[Mimari](docs/ARCHITECTURE.md) · [Web sürümünü siteye ekleme](docs/HOSTING.md) · [Lisanslar](docs/LICENSING.md) · [Üçüncü taraf içerik](THIRD_PARTY.md) · [Sürüm notları](docs/RELEASE-0.9.0.md) · [Yol haritası](ROADMAP.md) · [Değişiklikler](CHANGELOG.md)
 
 ## Lisans
 
@@ -112,6 +114,6 @@ Yunus Yıldırım
 
 ## Atıf
 
-Yıldırım, Yunus (2026). *Bilgi Atlası* (sürüm 0.8.1) [Bilgisayar yazılımı, beta]. https://github.com/Sicilyali/bilgi-atlasi
+Yıldırım, Yunus (2026). *Bilgi Atlası* (sürüm 0.9.0) [Bilgisayar yazılımı, beta]. https://github.com/Sicilyali/bilgi-atlasi
 
 BibTeX için [İngilizce README](README.md#citation), makinece okunur künye için [CITATION.cff](CITATION.cff). Veriyi kullanırken OpenAlex'e de atıf verin: [arXiv:2205.01833](https://doi.org/10.48550/arXiv.2205.01833).
