@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Ham kayıtlardan zihin haritasını hesaplar → web/veri/
+"""Ham kayıtlardan zihin haritasını hesaplar → veri/tam/ (sayfanın dosyaları: parca.py → web/veri/)
 
 Metin → TF-IDF → LSA (rastgele SVD) → k-ortalama konular → UMAP benzeri yerleşim. Yalnızca numpy kullanır.
 Kullanım: .venv/Scripts/python -I -X utf8 2-hesapla.py
@@ -9,21 +9,19 @@ import array, runpy, collections, functools, glob, gzip, html, itertools, json, 
 import numpy as np
 
 KOK = pathlib.Path(__file__).resolve().parent
-CIKTI = KOK / "web" / "veri"
+CIKTI = KOK / "veri" / "tam"   # sayfanın dosyalarını parca.py bundan üretir
 BOYUT, KONU, ANA, KOMSU = 96, 800, 28, 12
 rng = np.random.default_rng(2026)
 t0 = time.time()
 if "adlar" in sys.argv:   # yalnızca ana küme adlarını yeniden uygula
     ad = json.loads((KOK / "ana-adlar.json").read_text(encoding="utf-8")); y = CIKTI / "ozet.json"; o = json.loads(y.read_text(encoding="utf-8"))
     for a in o["ana"]: a["ad"], a["en"] = ad.get(a["iz"], [a["ad"]] * 2); print(a["iz"], "→", a["ad"])
-    y.write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); raise SystemExit
+    y.write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); runpy.run_path(str(KOK / "parca.py"))["calistir"](); raise SystemExit
 def yaz(*a): print(f"{time.time()-t0:5.1f}s", *a, flush=True)
 
 # ---------- metin ----------
-KATLA = str.maketrans("çğıöşüâîûÇĞİÖŞÜÂÎÛI", "cgiosuaiucgiosuaiui")
-def katla(s):
-    s = unicodedata.normalize("NFKD", s.translate(KATLA).lower())
-    return "".join(c for c in s if not unicodedata.combining(c))
+PARCA = lambda: runpy.run_path(str(KOK / "parca.py"))["calistir"]()
+katla = runpy.run_path(str(KOK / "dizin.py"))["katla"]
 def kucuk(s): return s.replace("İ", "i").replace("I", "ı").lower()
 def buyukbas(s): return ("İ" if s[0] == "i" else s[0].upper()) + s[1:] if s else s
 def temiz(s):
@@ -242,7 +240,7 @@ def metin_yaz():
 if "metin" in sys.argv:   # yalnızca metinleri yeniden yaz; yerleşim, konular ve benzerlik değişmez
     o = json.loads((CIKTI / "ozet.json").read_text(encoding="utf-8")); eski = [r["i"] for q in range((o["n"] + 199) // 200) for r in json.loads((CIKTI / "ayrinti" / f"{q}.json").read_text(encoding="utf-8"))]
     assert eski == [r["id"] for r in kayit], "veri değişmiş, tam hesap gerekir"
-    metin_yaz(); o["kurum"] = kur; o["bilgi"]["eklendi"] = EKLENDI; J("ozet.json", o); yaz("metinler yazıldı"); raise SystemExit
+    metin_yaz(); o["kurum"] = kur; o["bilgi"]["eklendi"] = EKLENDI; J("ozet.json", o); yaz("metinler yazıldı"); PARCA(); raise SystemExit
 # gerçek atıflar: yalnızca iki ucu da haritada olanlar çizilebilir
 atif = sorted({(i, j) for i, r in enumerate(kayit) for x in r["ref"] or [] if (j := kim.get("https://openalex.org/" + x)) is not None and j != i})
 yaz(len(atif), "harita içi atıf;", sum(len(r["ref"] or []) for r in kayit), "toplam kaynakça kaydı;", sum(r["ref"] is not None for r in kayit), "kayıtta kaynakça alanı alındı")

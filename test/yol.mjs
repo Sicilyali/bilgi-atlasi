@@ -2,14 +2,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Bağlantı yolu denemesi: rastgele kayıt çiftlerinde yol bulunur, her adım ham veriden ayrıca doğrulanır.
 // Kullanım: node test/yol.mjs [çift sayısı] [tohum]   (web/veri gerekir)
-import fs from 'node:fs';
-const kok = new URL('../web/', import.meta.url), { agKur, yolBul, TURLER, ZAYIF } = await import(new URL('yol.js', kok));
-const oku = a => { const f = fs.readFileSync(new URL('veri/' + a, kok)); return f.buffer.slice(f.byteOffset, f.byteOffset + f.length); }, J = a => JSON.parse(fs.readFileSync(new URL('veri/' + a, kok)));
-const O = J('ozet.json'), B = J('baslik.json'), Y = J('yazar.json'), N = O.n, T = N + O.konu.length + O.ana.length, bin = oku('dugum.bin'), kom = new Uint32Array(bin, T * 8, N * 8), atb = new Uint32Array(oku('atif.bin'));
-const eser = new Map(); Y.kayit.forEach((l, i) => new Set(l).forEach(q => eser.has(q) ? eser.get(q).push(i) : eser.set(q, [i])));
-const V = O.terim.length, anlam = new Int8Array(oku('anlam.bin'), 4 * V + V * O.boyut), t = performance.now(), G = agKur({ n: N, kom, atb, yazar: Y.kayit, eser, anlam, boyut: O.boyut }); console.log(`ağ kuruldu: ${(performance.now() - t).toFixed(0)} ms`);
+import { agKur, yolBul, TURLER, ZAYIF } from '../web/yol.js';
+import { O, N, B, J, oku } from './yukle.mjs';
+const kom = new Uint32Array(oku('komsu.bin')), atb = new Uint32Array(oku('atif.bin')), yb = oku('yazarlik.bin'), yazar = { b: new Uint32Array(yb, 0, N + 1), l: new Uint32Array(yb, 4 * N + 4) }, yazarlar = i => yazar.l.subarray(yazar.b[i], yazar.b[i + 1]);
+const V = O.terim.length, anlam = new Int8Array(oku('anlam.bin'), 4 * V + V * O.boyut), t = performance.now(), G = agKur({ n: N, kom, atb, yazar, anlam, boyut: O.boyut }); console.log(`ağ kuruldu: ${(performance.now() - t).toFixed(0)} ms`);
 const cift = new Set(); for (let q = 0; q < atb.length; q += 2) cift.add(atb[q] + ',' + atb[q + 1]);
-const dogru = (p, x) => x.tur === 'atif' ? cift.has(p.i + ',' + x.i) || cift.has(x.i + ',' + p.i) : x.tur === 'yazar' ? Y.kayit[p.i].includes(x.yazar) && Y.kayit[x.i].includes(x.yazar) : kom.subarray(8 * p.i, 8 * p.i + 8).includes(x.i) || kom.subarray(8 * x.i, 8 * x.i + 8).includes(p.i);
+const dogru = (p, x) => x.tur === 'atif' ? cift.has(p.i + ',' + x.i) || cift.has(x.i + ',' + p.i) : x.tur === 'yazar' ? yazarlar(p.i).includes(x.yazar) && yazarlar(x.i).includes(x.yazar) : kom.subarray(8 * p.i, 8 * p.i + 8).includes(x.i) || kom.subarray(8 * x.i, 8 * x.i + 8).includes(p.i);
 let toh = +(process.argv[3] || 2026); const rast = n => (toh = (toh * 48271) % 2147483647) % n, adet = +(process.argv[2] || 100), ort = l => [...l].sort((a, b) => a - b)[l.length >> 1];
 const ciftler = Array.from({ length: adet }, () => [rast(N), rast(N)]).filter(([a, b]) => a !== b);
 for (const [ad, tur] of [['bütün bağlar', TURLER], ['atıf ve yazar', ['atif', 'yazar']], ['yalnızca atıf', ['atif']]]) {
@@ -22,4 +20,4 @@ for (const [ad, tur] of [['bütün bağlar', TURLER], ['atıf ve yazar', ['atif'
   }
   const sik = [...ara].sort((a, b) => b[1] - a[1])[0]; console.log(`${ad}: ${uz.length}/${ciftler.length} çiftte yol, ortanca ${ort(uz)} adım (en çok ${Math.max(0, ...uz)}), adımlar ${JSON.stringify(say)}, zayıf ${zayif}, ikinci yol ${baska}, yanlış adım ${yanlis}, ortanca ${ort(ms)?.toFixed(0)} ms` + (sik ? `, en sık ara kayıt ${sik[1]} yolda: ${B.b[sik[0]].slice(0, 50)}` : ''));
 }
-if (process.argv[4]) for (const [a, b] of ciftler.slice(0, +process.argv[4])) { console.log('\n● ' + B.b[a]); for (const x of (yolBul(G, a, b) || []).slice(1)) console.log(`   ${x.tur} ${x.guc.toFixed(2)}${x.yazar != null ? ' (' + Y.yazar[x.yazar][0] + ')' : ''} → ${B.b[x.i]}`); }
+if (process.argv[4]) for (const [a, b] of ciftler.slice(0, +process.argv[4])) { console.log('\n● ' + B.b[a]); for (const x of (yolBul(G, a, b) || []).slice(1)) console.log(`   ${x.tur} ${x.guc.toFixed(2)}${x.yazar != null ? ' (' + J(`yazar/${x.yazar / O.dilimY | 0}.json`)[x.yazar % O.dilimY][0] + ')' : ''} → ${B.b[x.i]}`); }

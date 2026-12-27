@@ -2,7 +2,7 @@
 
 [English](README.md) · **Türkçe**
 
-> **Deneysel / Beta.** Sürüm 0.9.0. Harita, bilinen eksikleri olan bir örneklemdir; araması ve kümeleri bilimsel olarak değerlendirilmedi. Literatür taramasında tek kaynak olarak ya da yayın performansı ölçmek için kullanmayın. Bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar).
+> **Deneysel / Beta.** Sürüm 0.10.0. Harita, bilinen eksikleri olan bir örneklemdir; araması ve kümeleri bilimsel olarak değerlendirilmedi. Literatür taramasında tek kaynak olarak ya da yayın performansı ölçmek için kullanmayın. Bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar).
 
 Türkçe tez ve makalelerin etkileşimli bilgi haritası. Açık [OpenAlex](https://openalex.org) künyelerinden üretilir.
 
@@ -92,7 +92,7 @@ Tam liste (İngilizce): [LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Belgeler
 
-[Mimari](docs/ARCHITECTURE.md) · [Web sürümünü siteye ekleme](docs/HOSTING.md) · [Lisanslar](docs/LICENSING.md) · [Üçüncü taraf içerik](THIRD_PARTY.md) · [Sürüm notları](docs/RELEASE-0.9.0.md) · [Yol haritası](ROADMAP.md) · [Değişiklikler](CHANGELOG.md)
+[Mimari](docs/ARCHITECTURE.md) · [Web sürümünü siteye ekleme](docs/HOSTING.md) · [Lisanslar](docs/LICENSING.md) · [Üçüncü taraf içerik](THIRD_PARTY.md) · [Sürüm notları](docs/RELEASE-0.10.0.md) · [Yol haritası](ROADMAP.md) · [Değişiklikler](CHANGELOG.md)
 
 ## Lisans
 
@@ -114,6 +114,6 @@ Yunus Yıldırım
 
 ## Atıf
 
-Yıldırım, Yunus (2026). *Bilgi Atlası* (sürüm 0.9.0) [Bilgisayar yazılımı, beta]. https://github.com/Sicilyali/bilgi-atlasi
+Yıldırım, Yunus (2026). *Bilgi Atlası* (sürüm 0.10.0) [Bilgisayar yazılımı, beta]. https://github.com/Sicilyali/bilgi-atlasi
 
 BibTeX için [İngilizce README](README.md#citation), makinece okunur künye için [CITATION.cff](CITATION.cff). Veriyi kullanırken OpenAlex'e de atıf verin: [arXiv:2205.01833](https://doi.org/10.48550/arXiv.2205.01833).

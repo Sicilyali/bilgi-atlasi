@@ -18,7 +18,7 @@ Order: correctness first, then scale, then reach. The project is in beta.
 | Wider data coverage | [sources reviewed](docs/VERI-KAYNAKLARI.md) (Turkish), nothing added yet |
 | BibTeX, RIS, Markdown | done; imported into Zotero 11; Obsidian app not tested |
 | Turkish and English interface | done; topic keywords stay Turkish |
-| Loading only what is visible | partly: details load on demand, titles and points load at once |
+| Loading only what is visible | done for titles, details, search and authors; points load at once (17 bytes per record) |
 | Geographic view | data prepared, no screen yet |
 | Server, millions of records | postponed |
 
@@ -29,8 +29,8 @@ Order: correctness first, then scale, then reach. The project is in beta.
 ## 2. Better meaning, still local
 - Compare a multilingual embedding model with the current method on the query set; adopt it only if it is better.
 
-## 3. Tiles and API
-- Split points and titles into zoom tiles; the first load should stay small at any size.
+## 3. Larger data
+- Page: ready for about a million records ([test](docs/ARCHITECTURE.md)). Next: approximate neighbours in the computation, and a connection path that does not need every vector in the browser.
 - PostgreSQL + pgvector + FastAPI, in Docker; same page, same data format.
 
 ## 4. Geographic view
@@ -38,7 +38,7 @@ Order: correctness first, then scale, then reach. The project is in beta.
 
 ## 5. Publish
 - Source code: public since 0.4.0.
-- Web version: planned as a page under Projects on [yunusyildirim.net](https://yunusyildirim.net). The public build is static (83 MB, no abstracts), so no server is needed.
+- Web version: planned as a page under Projects on [yunusyildirim.net](https://yunusyildirim.net). The public build is static (133 MB, no abstracts), so no server is needed.
 
 ## Later
 - Millions of records from the OpenAlex snapshot, scheduled updates, other countries.

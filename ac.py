@@ -22,6 +22,8 @@ class Tek(http.server.ThreadingHTTPServer):
 
 if not (WEB / "veri" / "ozet.json").exists():
     raise SystemExit("Harita verisi yok. Önce 1-cek.py ve 2-hesapla.py çalıştırılmalı (README.tr.md).")
+if not (WEB / "veri" / "baslik").is_dir():
+    raise SystemExit("Harita verisi eski biçimde. Bir kez parca.py çalıştırın; harita yeniden hesaplanmaz.")
 try:
     s = Tek(("127.0.0.1", 8793), functools.partial(Sunucu, directory=str(WEB)))
 except OSError:

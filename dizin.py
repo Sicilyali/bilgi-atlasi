@@ -6,7 +6,7 @@ Her kayıt için başlık ve anahtar sözcüklerin bütün kökleri, özetten is
 Kök, sözcüğün ilk 5 harfidir. Sıra, sıklık ve cümle bilgisi tutulmaz; özet bu dizinden geri kurulamaz.
 web/arama.js aynı kökü üretmelidir (kokle), test/dizin.mjs denetler.
 """
-import collections, json, math, re, sys
+import collections, json, math, re, sys, unicodedata
 import numpy as np
 
 UZUN, OZET, K1 = 5, 24, 3.0             # kök uzunluğu, özetten alınan kök sayısı, BM25 doygunluğu
@@ -19,6 +19,10 @@ KESME = re.compile(r"([a-z0-9]{2,})['’‘`ʼʿʾʻ]([a-z]+)")
 TEK = re.compile(r"(?<![a-z0-9])(tip|type|hepatit|hepatitis|vitamin|omega)[ -]([a-z0-9])(?![a-z0-9])|(?<![a-z0-9'’])([b-hj-np-tv-z]|a(?=[ -](?:vitam|tipi)))[ -]([a-z]{3,})")
 def _kes(m):
     a, b = m[1], m[2]; return a + " " if a not in ("kur", "vak", "kit", "mer", "ser", "def") and (len(b) < 2 or EK.fullmatch(b)) else a + b
+KATLA = str.maketrans("çğıöşüâîûÇĞİÖŞÜÂÎÛI", "cgiosuaiucgiosuaiui")
+def katla(s):
+    s = unicodedata.normalize("NFKD", s.translate(KATLA).lower())
+    return "".join(c for c in s if not unicodedata.combining(c))
 def duzle(m, tek=True):   # m: katlanmış metin
     m = KESME.sub(_kes, KESME.sub(_kes, m)); return TEK.sub(lambda x: f"{x[2]}{x[1]} {x[1]} {x[2]}" if x[1] else f"{x[3]}{x[4]} {x[4]}", m) if tek else m
 def kokle(w):

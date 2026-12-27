@@ -10,15 +10,16 @@ import json, pathlib, shutil, sys
 
 KOK = pathlib.Path(__file__).resolve().parent
 WEB, CIKTI = KOK / "web", KOK / "yayin"
-IZIN = {"u", "d", "y", "i", "a", "n", "c", "doi"}   # yayımlanan alanlar; bunun dışındaki her şey (özet "o") atılır
+IZIN = {"u", "d", "y", "i", "a", "n", "c", "doi", "q"}   # yayımlanan alanlar; bunun dışındaki her şey (özet "o") atılır
 if not (WEB / "veri" / "ozet.json").exists(): raise SystemExit("Harita verisi yok. Önce 2-hesapla.py çalıştırın.")
+if not (WEB / "veri" / "baslik").is_dir(): raise SystemExit("web/veri eski biçimde. Önce parca.py çalıştırın.")
 if CIKTI.exists(): shutil.rmtree(CIKTI)
-shutil.copytree(WEB, CIKTI, ignore=shutil.ignore_patterns("ayrinti"))
+shutil.copytree(WEB, CIKTI, ignore=shutil.ignore_patterns("ayrinti", "veri.*"))
 yaz = lambda y, v: y.write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 oku = lambda y: json.loads(y.read_text(encoding="utf-8"))
 o = oku(WEB / "veri" / "ozet.json"); o["bilgi"]["ozetsiz"] = True; yaz(CIKTI / "veri" / "ozet.json", o)
 (CIKTI / "veri" / "ayrinti").mkdir(); ozet, n, kaynakli = [], 0, 0
-baslik = oku(WEB / "veri" / "baslik.json")["b"]
+baslik = [x[0] for q in range((o["n"] + o["dilimB"] - 1) // o["dilimB"]) for x in oku(WEB / "veri" / "baslik" / f"{q}.json")]
 for q in range((o["n"] + o["dilim"] - 1) // o["dilim"]):
     l = oku(WEB / "veri" / "ayrinti" / f"{q}.json")
     for i, r in enumerate(l):

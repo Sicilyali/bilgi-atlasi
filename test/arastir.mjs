@@ -9,7 +9,7 @@ assert.deepEqual(G.ilgili, [0, 1, 2, 3, 4, 5, 6, 7]); assert.deepEqual(G.yakin, 
 assert.deepEqual(G.atif, [3, 40, 9]);                      // tek atıf sık sayılmaz; eşitlikte ilgi önde
 assert.deepEqual(G.konular, [[4, 30], [2, 29]]);           // tek kayıtlık konu gösterilmez
 puan[10] = 50; assert.equal(grupla(puan, H).ilgili.length, 8); assert.equal(grupla(new Float32Array(5), H).havuz.length, 0);
-assert.deepEqual(yazarSay([0, 1, 2], [[7, 7, 8], [8], [9]]), [[8, 2]]);   // aynı kayıttaki yinelenen yazar bir kez sayılır
+assert.deepEqual(yazarSay([0, 1, 2], i => [[7, 7, 8], [8], [9]][i]), [[8, 2]]);   // aynı kayıttaki yinelenen yazar bir kez sayılır
 // izlenen konu: yalnızca son bakıştan sonra eklenen ve konuyla yeterince ilgili kayıtlar, ilgi sırasıyla
 { const p = Float32Array.from([1, 2, 0, .9, .1, 1.5, 1, 1]), g = Uint16Array.from([9, 9, 9, 5, 9, 9, 5, 5]); assert.deepEqual(yeniler(p, g, 5), [1, 5, 0]); assert.deepEqual(yeniler(p, g, 9), []); assert.deepEqual(yeniler(new Float32Array(8), g, 0), []); }
 console.log('arastir: bütün denemeler geçti');

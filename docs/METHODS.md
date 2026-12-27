@@ -85,4 +85,4 @@ No person has judged search results or clusters. A blind sheet for people to rat
 ## Followed topics
 `defter.py` keeps a ledger of the day each OpenAlex ID first entered the dataset. A known ID never gets a new date, and a record that leaves and returns is not new. The browser stores a topic with the date of the data last seen. When the data is newer, the topic is searched again; a work is listed if it entered after that date and its score is at least 0.7 of the fifth best result. Result grouping uses 0.4, but in a notification an unrelated work is worse than a missing one. The value was chosen by reading the results of seven topics, not by a labelled test.
 
-An update must add to the existing records. `1-cek.py` draws a random sample; replacing the old sample with a new one would report works as new that are only newly drawn.
+`parca.py` creates the ledger if existing data has none. An update must add to the existing records. `1-cek.py` draws a random sample; replacing the old sample with a new one would report works as new that are only newly drawn.

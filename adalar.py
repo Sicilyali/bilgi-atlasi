@@ -1,15 +1,15 @@
 # SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Konuları sekiz bilim alanının adalarına yerleştirir (web/veri/ içindeki dugum.bin ve ozet.json).
+"""Konuları sekiz bilim alanının adalarına yerleştirir (veri/tam/ içindeki dugum.bin ve ozet.json).
 
 2-hesapla.py sonunda kendiliğinden çalışır. Tek başına da çalışır: .venv/Scripts/python -I -X utf8 adalar.py
 Konular kendi adasında benzerlik haritasındaki göreli yerini korur; kayıtlar konusuyla birlikte taşınır. Adaların
 arasındaki uzaklık okunaklılık içindir, benzerlik ölçüsü değildir. Adalar arası yaylar gerçek benzerlik bağlarının sayısıdır.
 """
-import json, pathlib
+import json, pathlib, runpy
 import numpy as np
 
-VERI = pathlib.Path(__file__).resolve().parent / "web" / "veri"
+KOK = pathlib.Path(__file__).resolve().parent; VERI = KOK / "veri" / "tam"
 O = json.loads((VERI / "ozet.json").read_text(encoding="utf-8"))
 ham = bytearray((VERI / "dugum.bin").read_bytes())
 N, K, A = O["n"], len(O["konu"]), len(O["ana"]); T = N + K + A
@@ -57,3 +57,4 @@ yon = min(((a, b) for a in (1, -1) for b in (1, -1)), key=ortulen); P *= yon
 ham[:T * 8] = P.astype("<f4").tobytes()
 (VERI / "dugum.bin").write_bytes(ham); (VERI / "ozet.json").write_text(json.dumps(O, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("adalar bitti; genişlik, yükseklik", np.round(np.ptp(X, 0), 2), "yay", len(O["yay"]))
+runpy.run_path(str(KOK / "parca.py"))["calistir"]()

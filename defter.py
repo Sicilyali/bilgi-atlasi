@@ -3,11 +3,11 @@
 """Ekleme defteri: her kaydın veri kümesine ilk girdiği gün   (2-hesapla.py çağırır)
 
 Uygulama, izlenen konularda "son bakışınızdan beri eklenenler"i buradan bulur. Defterin aslı veri/eklendi.json dosyasıdır
-ve yayımlanmaz; web/veri/eklendi.bin ondan yazılır (kayıt başına 2 bayt: 1 Ocak 2020'den bu yana gün).
+ve yayımlanmaz; veri/tam/eklendi.bin ondan yazılır (kayıt başına 2 bayt: 1 Ocak 2020'den bu yana gün).
 Tanınan kaydın günü hiç değişmez. Yeni kayda hesabın yapıldığı gün yazılır; indirme günü yazılsaydı, eski bir
 indirmeden gelen kayıt kullanıcıya hiç bildirilmezdi.
 
-Kullanım: python -I -X utf8 defter.py    (defteri olmayan hazır veri için bir kez; var olan defteri değiştirmez)
+Defteri olmayan hazır veri için parca.py kur() işlevini bir kez çağırır; var olan defter değişmez.
 """
 import array, datetime, json, pathlib, sys
 
@@ -27,7 +27,7 @@ def yaz(kimlik, bugun, cikti, dosya=KOK / "veri" / "eklendi.json"):
     a = array.array("H", gun)
     if sys.byteorder == "big": a.byteswap()
     (cikti / "eklendi.bin").write_bytes(a.tobytes()); return son
-if __name__ == "__main__":
-    V = KOK / "web" / "veri"; o = json.loads((V / "ozet.json").read_text(encoding="utf-8"))
-    d = array.array("d", (V / "kimlik.bin").read_bytes()); o["bilgi"]["eklendi"] = yaz([f"W{int(x)}" for x in d], o["bilgi"]["alindi"], V)
-    (V / "ozet.json").write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); print(len(d), "kayıt, son ekleme:", o["bilgi"]["eklendi"])
+def kur(V):
+    """V: 2-hesapla.py çıktısı olan klasör"""
+    o = json.loads((V / "ozet.json").read_text(encoding="utf-8")); d = array.array("d", (V / "kimlik.bin").read_bytes()); o["bilgi"]["eklendi"] = yaz([f"W{int(x)}" for x in d], o["bilgi"]["alindi"], V)
+    (V / "ozet.json").write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); print("ekleme defteri:", len(d), "kayıt, son ekleme", o["bilgi"]["eklendi"])

@@ -165,4 +165,9 @@ export const EN = {
   'Karşılaştırma tablosuna ekle': 'Add to comparison table',
   'İzleniyor': 'Following',
   'Bu konuyu izle': 'Follow this topic',
+  'Başlık yüklenemedi': 'Title could not be loaded',
+  'Kaydedilenlerin bilgisi yüklenemedi. Sayfayı yenileyin.': 'Could not load the saved works. Reload the page.',
+  'Tablo yüklenemedi. Sayfayı yenileyin.': 'Could not load the table. Reload the page.',
+  'Atıf bağları yüklenemedi. Yeniden deneyin.': 'Could not load the citation links. Try again.',
+  'Kurum bilgisi yüklenemedi. Yeniden deneyin.': 'Could not load the institutions. Try again.',
 };

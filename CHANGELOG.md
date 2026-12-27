@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0 beta (2026-12-28)
+Prepares the page for much larger data. No new features. Run `parca.py` once (the map is not computed again), then replace all page files together.
+- **Smaller start:** 2.4 MB instead of 22 MB. Titles, search index, authors and links now load in pieces, when they are needed.
+- **Tested with a million records:** with ten copies of every record (1,155,830) the page opens in 0.7 s and searches take 0.15 to 0.4 s on the author's laptop. The computation and the first connection path (167 MB) are not ready for that size: [details](docs/ARCHITECTURE.md).
+- Search ranks as before with one change: words that stand together in a title now get their bonus with other endings too ("kentsel dönüşüm" / "kentsel dönüşümün"). Scores are identical for 240 of 262 test queries. On the tuning queries, relevant results in the first ten went from 0.888 to 0.879; cited works found 0.123 → 0.122.
+- Number of points and lines per frame is capped, so moving the map stays smooth with more records.
+- If a piece cannot be loaded, the page says so and tries again on the next click.
+
 ## 0.9.0 beta (2026-12-27)
 - **Comparison table** in the library: put saved works side by side with method, research field, findings and your note. These cells start empty and only you fill them in; the app does not guess. The field from the OpenAlex classification is shown separately, with its source.
 - The table can be downloaded as **Excel** (.xlsx) and **CSV**. In CSV, a cell that starts with `=`, `+`, `-` or `@` gets a leading apostrophe so that it cannot run as a formula; Excel files keep the text as it is.

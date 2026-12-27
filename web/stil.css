@@ -40,6 +40,7 @@ select{background:var(--yuz2);border:1px solid var(--cizgi);border-radius:7px;pa
 .oge:hover{background:var(--ust)}.oge.secili{background:var(--ust);border-color:var(--vurgu)}
 .oge i,.renk{width:12px;height:12px;border-radius:50%;background:var(--r);margin-top:5px;display:block;flex:none}
 .oge b{font-weight:500;display:block;overflow-wrap:anywhere;line-height:1.35}
+.oge b.bekler{color:var(--soluk)}
 .oge small{color:var(--soluk);font-size:13px;display:block;margin-top:3px}
 .bos{color:var(--soluk);padding:10px 2px}
 .daha{width:100%}
