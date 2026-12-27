@@ -27,13 +27,13 @@ Bilgi Atlası is **experimental / beta** software.
 - The field of a record comes from its OpenAlex topic. Business, economics and psychology are counted under social sciences.
 - The distance between islands has no meaning, and a flat map always distorts some neighbours.
 - Search was checked with automatic tests and provisional labels prepared with an AI tool ([methods](METHODS.md#search)); no person has judged the relevance of results. Clusters have not been evaluated.
-- Search sees titles, authors, keywords and at most 24 word stems from each abstract, so a common word in an abstract may not be found. Five-letter stems sometimes mix different words. Place names are not a condition: a query with "İzmir" also returns other cities.
+- Search sees titles, authors, keywords and at most 24 word stems from each abstract, so a common word in an abstract may not be found. Five-letter stems sometimes mix different words. Single letters are not searched in abstracts. Place names are not a condition: a query with "İzmir" also returns other cities.
 - "Similar to my own work" compares words. It is not a plagiarism check and proves neither originality nor a research gap.
 
 ## Tested and not tested (26 December 2026)
 | What | Result |
 |---|---|
-| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size; for 0.7.0 folders and notes were tested the same way; for 0.7.1 search, exports, failed downloads and loss of the graphics card were tested on desktop, map links also at phone size; for 0.8.0 also with a phone-sized window held sideways and at 200% zoom; the new research, library and similar-work screens on desktop and at phone size |
+| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size; for 0.7.0 folders and notes were tested the same way; for 0.7.1 search, exports, failed downloads and loss of the graphics card were tested on desktop, map links also at phone size; for 0.8.0 also with a phone-sized window held sideways and at 200% zoom; the new research, library and similar-work screens on desktop and at phone size; for 0.8.1 search and the Back button on desktop and at phone size |
 | Firefox 162, Windows | **0.4.0** tested, not repeated since: opening, three views, search, card, exports, saving, filters, wheel zoom, themes, both languages, phone size |
 | WebKit 27.2, the engine of Safari, on Windows | same steps passed with 0.4.0, not repeated since |
 | **Safari itself on macOS or iOS** | **not tested**; needs an Apple device. Trackpad pinch and touch may behave differently |

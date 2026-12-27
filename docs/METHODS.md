@@ -29,8 +29,9 @@ BM25 over a compact inverted index (`dizin.py`, `web/arama.js`). Words are folde
 - The score is multiplied by the share of the query, by word rarity, that a record covers. Generic words such as "etkisi" or "Türkiye" count a quarter.
 - A word that hardly occurs in the index is also searched as the most common stem one edit away, and the page says so.
 - Concept expansion: the eight most distinctive stems shared by the first ten results are added with weight 0.4. Because most keywords are English, this also links Turkish and English queries.
-- Text in quotation marks is matched exactly, in titles only.
-- Author names work as before: every query word must be found either in the record or as a full word in the author field.
+- Text in quotation marks is matched exactly, in titles only; endings after an apostrophe are ignored.
+- An ending after an apostrophe is dropped (Atatürk'ün); if what follows is not a Turkish ending, the parts are joined (Kur'an, Mu'tezile). A single letter or digit is indexed together with its neighbour (e-ticaret, D vitamini, tip 2) in titles and keywords, not in abstracts, where single letters are mostly units.
+- Author names: every query word must be found either in the record or as a full word in the author field. Given name and surname must belong to the same person. A single word that is at least half as common as a topic as it is as a name is treated as a topic.
 - Long text (more than 15 different words) is reduced to its 15 most distinctive words, without numbers and inflected verbs. It never leaves the browser.
 
 Citation counts do not affect the order. Measured on queries that were not used for tuning, against 0.7.1: relevant results in the first ten 67% → 85% (30 queries, **provisional labels prepared with an AI tool, not independent validation**, and word-based labels favour word-based methods); cited works found in the first ten 0.093 → 0.122 (400 articles, no labels). Methods compared, losses, known-record test and limits: [report (Turkish)](ARASTIRMA-RAPORU.md).

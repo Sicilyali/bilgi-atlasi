@@ -5,7 +5,7 @@
 Metin → TF-IDF → LSA (rastgele SVD) → k-ortalama konular → UMAP benzeri yerleşim. Yalnızca numpy kullanır.
 Kullanım: .venv/Scripts/python -I -X utf8 2-hesapla.py
 """
-import array, runpy, collections, functools, glob, gzip, html, json, pathlib, re, shutil, sys, time, unicodedata
+import array, runpy, collections, functools, glob, gzip, html, itertools, json, pathlib, re, shutil, sys, time, unicodedata
 import numpy as np
 
 KOK = pathlib.Path(__file__).resolve().parent
@@ -36,12 +36,17 @@ def _iki(m):
     try: h = m[0].encode("cp1252").decode("utf-8")
     except UnicodeError: return m[0]
     return h if h.isalpha() else m[0]
+ESKI_YAZI = str.maketrans("›‹¤⁄", "ıİğĞ")   # eski Türkçe yazı tipi: Kullan›lan, ‹liflkiler, Çal›fima
 def onar(s):
     s = re.sub(r"[ÃÄÅ][\u0080-\u00bf€‚ƒ„…†‡ˆ‰Š‹ŒŽ•˜™š›œžŸ]", _iki, s)
+    if (re.search(r"[^\W\d_][›¤][^\W\d_]", s) or s.count("‹") != s.count("›")) and not re.search(r"\b(of|the)\b", s):
+        s = re.sub(r"(?<=[ıa])fi(?=[mt][ıi])", "ş", re.sub(r"(?<=[^\W\d_])(?<!n)(?<![Ll]i(?=fler))(?:fl)+", "ş", s.translate(ESKI_YAZI)))
+    s = re.sub("(?<!Ru)đ", "i", s).replace("Đ", "İ")   # Analđzđ; bu veride Ruđer adı dışında đ hep bozuk i'dir
+    s = re.sub(r"(?<=\d)\?(?=\d)", "-", s)
     return s.translate(ESKI) if len(re.findall("[ýþðÝÞÐ]", s)) > 1 and ("ý" in s and "Ý" in s or re.search("[þð]", s)) else s
 def baslik_onar(s):   # sondaki dipnot işareti ve tek nokta; "vb.", "L." gibi kısaltmalar ve üç nokta kalır
     s = re.sub(r"\s*(?:\(\s*\*+\s*\)|(?<!\()[*†‡]+|(?<=[^\W\d_]{3})[¹²³])$", "", onar(s)); return re.sub(r"(?:(?<=[^\W\d_]{4})|(?<=\)))\.$", "", s)
-for a, b in (("Eðitim, Saðlýk", "Eğitim, Sağlık"), ("RenÃ© Grousset", "René Grousset"), ("Äfsånäläri", "Äfsånäläri"), ("Hafnarfjörður", "Hafnarfjörður"), ("BazÝ TohumlarÝnda", "BazÝ TohumlarÝnda"), ("Iasaýı ýnıversıtetі", "Iasaýı ýnıversıtetі"), ("RÂ’İF", "RÂ’İF"), ("HEVÂ”", "HEVÂ”"), ("MÂVERDÃ’NİN", "MÂVERDÃ’NİN"), ("Değerlendirilmesi*", "Değerlendirilmesi"), ("Önemi (*)", "Önemi"), ("Etkisi.", "Etkisi"), ("arpa vb.", "arpa vb."), ("ve sonra...", "ve sonra..."), ("100 cm²", "100 cm²"), ("İncelenmesi¹", "İncelenmesi"), ("Etkisi (Örnek).", "Etkisi (Örnek)")):
+for a, b in (("Eðitim, Saðlýk", "Eğitim, Sağlık"), ("RenÃ© Grousset", "René Grousset"), ("Äfsånäläri", "Äfsånäläri"), ("Hafnarfjörður", "Hafnarfjörður"), ("BazÝ TohumlarÝnda", "BazÝ TohumlarÝnda"), ("Iasaýı ýnıversıtetі", "Iasaýı ýnıversıtetі"), ("RÂ’İF", "RÂ’İF"), ("Kullan›lan Baz› ‹liflkiler", "Kullanılan Bazı İlişkiler"), ("‹Türk›", "‹Türk›"), ("Analđzđ", "Analizi"), ("Liflerin Baz› Yap›flma", "Liflerin Bazı Yapışma"), ("Nüfûs ‹nfluenza", "Nüfûs İnfluenza"), ("Neden? Nasıl?", "Neden? Nasıl?"), ("(1908?1923)", "(1908-1923)"), ("HEVÂ”", "HEVÂ”"), ("MÂVERDÃ’NİN", "MÂVERDÃ’NİN"), ("Değerlendirilmesi*", "Değerlendirilmesi"), ("Önemi (*)", "Önemi"), ("Etkisi.", "Etkisi"), ("arpa vb.", "arpa vb."), ("ve sonra...", "ve sonra..."), ("100 cm²", "100 cm²"), ("İncelenmesi¹", "İncelenmesi"), ("Etkisi (Örnek).", "Etkisi (Örnek)")):
     assert baslik_onar(a) == b, (a, baslik_onar(a))
 
 EN = set("the of and in to is was with for on by from an as are were this that study analysis between".split())
@@ -168,10 +173,34 @@ for f in (dosya[k] for k in sorted(dosya)):
         kk = kurum(r["kaynak"]); kurs = list(dict.fromkeys(k for _, i in r["yazar"] for x in i if (k := kurum(x)))) or ([kk] if kk else []); kur = kurs[0] if kurs else ""
         kayit.append(dict(b=b, o=ozet, yz=yz, k=kur, ks=kurs, id=r["id"].rsplit("/", 1)[-1], doi=doi, ref=r.get("atif"), anh=r.get("anahtar") or [], c=r.get("cilt") or {}, geri=r.get("geri", False), alindi=r.get("alindi", ""), d="" if kk or "AVES" in r["kaynak"].upper() else temiz(r["kaynak"]), u=url,
             yil=r["yil"], tez=r["tez"], at=r["at"], ac=r["acik"], alan=r["konu"][0], alt=r["konu"][1], konu=r["konu"][2]))
-yazim = {o: yazim_say(c) for o, c in ham_soz.items()}; del ham_soz
+yazim = {o: yazim_say(c) for o, c in ham_soz.items()}
+# Harfi "?" olmuş başlıklar (Ö?retmen, Adana?da): sözcük, derlemdeki yaygın yazımından bulunur; tek ve açık bir aday yoksa olduğu gibi kalır
+sozluk = collections.Counter()
+for w, n in ham_soz[False].items(): sozluk[kucuk(w)] += n
+del ham_soz
+def aday(w, yli):   # yli: aynı yazılarda i de y olmuştur (Müzyk E?ytymy)
+    if w.count("?") > 4 or w.count("y") > 7 or len(w) < 4: return None
+    x = re.sub(r"[gscouı]\?", lambda m: dict(zip("gscouı", "ğşçöüi"))[m[0][0]], w)   # eg?itim: işareti ayrı yazılmış harf
+    if x != w and sozluk[x] >= 10: return x
+    c = {"".join(x) for x in itertools.product(*[("ğ", "ş", "ı", "i") + (("",) if w[i - 1] == "i" else ()) if h == "?" else ("y", "i") if yli and h == "y" else (h,) for i, h in enumerate(w)])}
+    l = sorted(((sozluk[x], x) for x in c), reverse=True)[:2]; return l[0][1] if l[0][0] >= 10 and (len(l) < 2 or l[0][0] >= 5 * l[1][0]) else None
+def soru_onar(s):
+    if not re.search(r"[^\W\d_]\?[^\W\d_]", s): return s
+    bozuk = lambda k: (a := aday(k, True)) and a != k and sozluk[a] >= 20 * (sozluk[k] + 1)
+    yli, en = any(bozuk(k) for k in re.findall(r"[^\W\d_]*y[^\W\d_]*", kucuk(s))), dil(s) == "en"
+    if re.search(r"i\?[bcçdfgğhjklmnprsştvyz]", s): s = re.sub(r"i\?(?=\s|$)(?<!mi\?)", "i", s)
+    def coz(m):
+        w = m[0]; k = kucuk(w)
+        if "?" not in w and not (yli and "y" in k and bozuk(k)): return w
+        a = aday(k, yli)
+        if a is None and "?" in w:
+            if e := re.fullmatch(r"([^\W\d_]{2,})\?(s|[dt][ae]n?|n?[iıuü]n|y[ae]|n[ae])|(Kur)\?(an)", w, re.I): return (e[1] or e[3]) + "'" + (e[2] or e[4])
+            return re.sub(r"(?<=i)\?(?=[a-zçğöşü])" if en else r"(?<=i)\?(?=[bcçdfgğhjklmnprsştvyz])", "", re.sub(r"^I\?(?=[a-zçğöşü])", "İ", w))   # i?le: noktası ayrı yazılmış i
+        return w if a is None else a.replace("i", "İ").upper() if w.replace("?", "").isupper() else a if w[0] == kucuk(w[0]) else buyukbas(a)
+    return re.sub(r"[^\W\d_]+(?:\?[^\W\d_]+)*", coz, s)
 for r in kayit:
     r["h"] = baslik_yaz(r["b"], duz=True)   # hesap düz yazımla yapılır: yazım kuralı iyileşince kümeler ve elle verilen adlar yerinde kalsın
-    r["b"], r["d"] = baslik_onar(baslik_yaz(onar(r["b"]))), baslik_yaz(onar(r["d"])); r["yz"] = [(ad_yaz(y[0]), *y[1:]) for y in r["yz"]]; r["y"] = [y[0] for y in r["yz"]]
+    r["b"], r["d"] = baslik_onar(baslik_yaz(soru_onar(onar(r["b"])))), baslik_yaz(onar(r["d"])); r["yz"] = [(ad_yaz(y[0]), *y[1:]) for y in r["yz"]]; r["y"] = [y[0] for y in r["yz"]]
 N = len(kayit); sayac["haritada"] = N; yaz(N, "kayıt", dict(sayac))
 if "olcum" in sys.argv:   # arama ölçümünün etiketleri için başlık, tam özet ve anahtar sözcükler; yalnızca yerelde kalır (veri/)
     (KOK / "veri" / "olcum-metin.json").write_text(json.dumps([[r["b"], r["o"], r["anh"], [r["alan"], r["alt"], r["konu"]]] for r in kayit], ensure_ascii=False), encoding="utf-8"); raise SystemExit

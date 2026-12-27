@@ -13,6 +13,14 @@ UZUN, OZET, K1 = 5, 24, 3.0             # kök uzunluğu, özetten alınan kök 
 AGIR, BOY = (4.0, 2.0, 0.6), 0.7        # başlık, anahtar sözcük, özet ağırlığı; alan uzunluğunun etkisi
 YUM = {"b": "p", "d": "t", "g": "k"}    # kitap/kitabı, kanat/kanadı, ekmek/ekmeği aynı köke insin
 SOZ = re.compile(r"[a-z0-9]{2,}")
+# Kesme işareti ve tek harfler; kuralların açıklaması web/arama.js içindeki duzle'dedir, ikisi aynı olmalı
+EK = re.compile(r"(l[ae]r)?(l[iu]k?|s[iu]z|c[iu])?(s?[iu]n?|[iu]m[iu]z)?(y[iu]|n?[iu]n|n?[iu]|[yn]?[ae]|n?[dt][ae](n|ki|kiler)?|y?l[ae]|c[ae]|y?[dt][iu]r?)?")
+KESME = re.compile(r"([a-z0-9]{2,})['’‘`ʼʿʾʻ]([a-z]+)")
+TEK = re.compile(r"(?<![a-z0-9])(tip|type|hepatit|hepatitis|vitamin|omega)[ -]([a-z0-9])(?![a-z0-9])|(?<![a-z0-9'’])([b-hj-np-tv-z]|a(?=[ -](?:vitam|tipi)))[ -]([a-z]{3,})")
+def _kes(m):
+    a, b = m[1], m[2]; return a + " " if a not in ("kur", "vak", "kit", "mer", "ser", "def") and (len(b) < 2 or EK.fullmatch(b)) else a + b
+def duzle(m, tek=True):   # m: katlanmış metin
+    m = KESME.sub(_kes, KESME.sub(_kes, m)); return TEK.sub(lambda x: f"{x[2]}{x[1]} {x[1]} {x[2]}" if x[1] else f"{x[3]}{x[4]} {x[4]}", m) if tek else m
 def kokle(w):
     k = w[:UZUN]
     return k[:-1] + YUM[k[-1]] if len(k) == UZUN and k[-1] in YUM else k
@@ -20,16 +28,16 @@ def kokle(w):
 def yaz(kayit, katla, kucuk, cikti):
     """kayit: (başlık, anahtar sözcükler, özet) üçlüleri, harita sırasıyla"""
     no, bellek, N = {}, {}, len(kayit)
-    def coz(m):
+    def coz(m, tek=True):
         r = []
-        for w in SOZ.findall(katla(m)):
+        for w in SOZ.findall(duzle(katla(m), tek)):
             j = bellek.get(w)
             if j is None: j = bellek[w] = no.setdefault(kokle(w), len(no))
             r.append(j)
         return r
     alan, gosterim = [], collections.Counter()
     for b, a, o in kayit:
-        a = " . ".join(a); alan.append((coz(b), coz(a), coz(o)))
+        a = " . ".join(a); alan.append((coz(b), coz(a), coz(o, False)))   # özette tek harfler çoğunlukla birim ve simgedir
         for w in re.findall(r"[^\W_]{2,}", kucuk(b + " " + a)): gosterim[w] += 1
     kok = list(no); hdf = np.zeros(len(kok), np.int64)
     for x in alan:

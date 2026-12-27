@@ -3,13 +3,13 @@
 // Veri gerektirmeyen denemeler: arama puanı, numara tanıma, çeviri eksikleri.   Kullanım: node test/birim.mjs
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const kok = new URL('../web/', import.meta.url), { katla, sozcukler, kokle, duzelt, ara, neden, puanla, sirala, enIyi, dizinAc, kimlikAra, doiOzet } = await import(new URL('arama.js', kok)), { EN } = await import(new URL('dil.js', kok));
+const kok = new URL('../web/', import.meta.url), { katla, duzle, sozcukler, kokle, duzelt, ara, neden, puanla, sirala, enIyi, dizinAc, kimlikAra, doiOzet } = await import(new URL('arama.js', kok)), { EN } = await import(new URL('dil.js', kok));
 
 // küçük bir yapay harita; dizin, dizin.py'nin yazdığı biçimde kurulur
-function dizinYap(l) { const g = new Map(); l.forEach((m, i) => { for (const k of new Set((katla(m).match(/[a-z0-9]{2,}/g) || []).map(kokle))) g.has(k) ? g.get(k).push(i) : g.set(k, [i]); }); const kok = [...g.keys()].sort(), f = [], dz = []; for (const k of kok) { let o = -1; for (const i of g.get(k)) { let d = i - o - 1; o = i; dz.push(9); while (d > 127) { f.push(d & 127 | 128); d >>= 7; } f.push(d); } }
+function dizinYap(l) { const g = new Map(); l.forEach((m, i) => { for (const k of new Set((duzle(m).match(/[a-z0-9]{2,}/g) || []).map(kokle))) g.has(k) ? g.get(k).push(i) : g.set(k, [i]); }); const kok = [...g.keys()].sort(), f = [], dz = []; for (const k of kok) { let o = -1; for (const i of g.get(k)) { let d = i - o - 1; o = i; dz.push(9); while (d > 127) { f.push(d & 127 | 128); d >>= 7; } f.push(d); } }
   const z = []; for (let i = 0; i < dz.length; i += 2) z.push(dz[i] | (dz[i + 1] || 0) << 4); const b = new Uint8Array([...new Uint8Array(new Uint32Array([l.length, kok.length, f.length, ...kok.map(k => g.get(k).length)]).buffer), ...f, ...z]); return dizinAc(b.buffer, { kok: kok.join(' '), ad: kok.map(() => '-').join(' ') }); }
 const kayit = [['Kentsel ısı adası etkisi', 'Ayşe Kaya'], ['Kaya mekaniği deneyleri', 'Ali Demir'], ['Toprak ve su kirliliği', 'Ayşe Kaya; Can Toprak'], ['Isıl işlem', 'Kayahan Er'], ['Adalar ve kentler', ''], ['Son kayıt kentsel', 'Işıl Can']];
-const D = { n: kayit.length, baslik: kayit.map(x => ' ' + katla(x[0])), yazar: kayit.map(x => ' ' + katla(x[1])), dizin: dizinYap(kayit.map(x => x[0])) };
+const D = { n: kayit.length, baslik: kayit.map(x => ' ' + duzle(x[0])), yazar: kayit.map(x => ' ' + katla(x[1])), dizin: dizinYap(kayit.map(x => x[0])) };
 const ilk = q => sirala(puanla(q, D))[0], hepsi = q => sirala(puanla(q, D));
 assert.equal(ilk('kentsel ısı adası'), 0); assert.equal(ilk('KENTSEL ISI ADASI'), 0);
 assert.equal(ilk('Ayşe Kaya toprak'), 2); assert.deepEqual(hepsi('ayşe kaya').slice(0, 2), [0, 2]);
@@ -27,6 +27,11 @@ assert.equal(kokle('kitabi'), kokle('kitap')); assert.equal(kokle('ekmegi'), kok
 assert.deepEqual(hepsi('"kentsel ısı"'), [0]); assert.ok(ara('"ısı kentsel"', D).tamYok); assert.equal(hepsi('"ısı kentsel"')[0], 0);
 
 assert.deepEqual(sozcukler('Isı ve İklim'), ['isi', 'iklim']); assert.deepEqual(sozcukler('ve ile'), ['ve', 'ile']);
+// kesme işareti: ek atılır, sözcüğün parçası birleşir; tek harfler yanındaki sözcükle birlikte tutulur
+for (const [a, b] of [["Atatürk'ün eğitimi", 'ataturk egitimi'], ['Türkiye’deki göç', 'turkiye goc'], ["Kur'an'da adalet", 'kuran adalet'], ['Kur’ânî', 'kurani'], ["Mu'tezile", 'mutezile'], ["children's books", 'children books'], ['e-ticaret', 'eticaret ticaret'], ['Z Kuşağı', 'zkusagi kusagi'], ['D vitamini', 'dvitamini vitamini'], ['vitamin D eksikliği', 'dvitamin vitamin d eksikligi'], ['tip 2 diyabet', '2tip tip 2 diyabet'], ['Ankara’ya e-devlet', 'ankara edevlet devlet'], ['a study', 'a study']]) assert.equal(duzle(a), b);
+// iki ayrı kişinin adı ve soyadı tek kişi sayılmaz; yaygın bir konu sözcüğü soyadı diye öne geçmez
+{ const M = { n: 3, baslik: [' x', ' y', ' z'], yazar: [' ali kaya; can demir', ' ayse er; ali demir', ' '], dizin: dizinYap(['x1', 'y1', 'z1']) }; assert.equal(sirala(puanla('Ali Demir', M))[0], 1);
+  const l = Array.from({ length: 80 }, () => 'göç olgusu'), G = { n: 81, baslik: [...l, 'balık'].map(x => ' ' + duzle(x)), yazar: [...l.map(() => ' '), ' sinem goc'], dizin: dizinYap([...l, 'balık']) }, r = sirala(puanla('göç', G)); assert.equal(r.at(-1), 80); assert.equal(r.length, 81); }
 assert.deepEqual(kimlikAra('https://doi.org/10.1234/AbC'), { doi: '10.1234/abc' }); assert.deepEqual(kimlikAra('10.1234%2Fabc'), { doi: '10.1234/abc' }); assert.deepEqual(kimlikAra('https://openalex.org/w12345'), { w: 'W12345' }); assert.equal(kimlikAra('kentsel %ısı'), null);
 assert.equal(doiOzet('a'), 0xe40c292c);                 // FNV-1a bilinen değeri
 

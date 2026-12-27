@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.1 beta (2026-12-27)
+No new features; search, titles and navigation made more reliable. Run `2-hesapla.py metin` once, then replace all page files together.
+- **Topic words that are also surnames:** a search for "göç", "toprak" or "deniz" began with unrelated works by people with that surname. The topic now comes first; the authors follow at the end of the list. For words that are mostly surnames (Kaya, Yılmaz) authors still come first.
+- **Two people are no longer one author:** "Mehmet Kaplan" also returned joint works of a Mehmet and a Kaplan with the same score as Mehmet Kaplan's own.
+- **Apostrophes:** the ending in "Atatürk'ün" was searched as a word of its own, and "Kur'an" found works on exchange rates (kur). Endings are now dropped, and Kur'an, Kuran and Kur’ân find the same works.
+- **Single letters count:** e-ticaret, e-devlet, Z kuşağı, D vitamini / vitamin D, hepatit B, tip 2. Before, the letter was ignored, so "e-devlet" listed works on the state.
+- Words that say nothing about the topic ("hakkında", "yılında", "istiyorum") no longer weaken a question, and a year narrows it less.
+- General search quality did not change on the tuning queries (relevant results in the first ten 0.894 → 0.888; cited works found 0.118 → 0.123). The gains are in the kinds of query listed here, which those sets hardly contain; they were checked by hand and with unit tests, not measured on new queries.
+- **Back button:** Back and Forward now move between searches, open cards and sections. Before, Back left the page. Moving the map is not a step.
+- **Titles:** 192 titles repaired where letters had turned into other signs ("Kullan›lan", "Analđzđ", "Ö?retmen", "1908?1923"). A letter is restored only if the corpus has one clear candidate; 49 titles with a question mark inside a word remain.
+
 ## 0.8.0 beta (2026-12-27)
 - **Research screen:** the page now opens with three entrances, *Research*, *Explore the map* and *My library*. Describe a topic in your own words; results come in six groups, and each work says why it is shown.
 - **Similar to my own work:** paste a title, question or abstract. The text stays in the browser. This is not a plagiarism check.
