@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.8.0 beta (2026-12-27)
+- **Research screen:** the page now opens with three entrances, *Research*, *Explore the map* and *My library*. Describe a topic in your own words; results come in six groups, and each work says why it is shown.
+- **Similar to my own work:** paste a title, question or abstract. The text stays in the browser. This is not a plagiarism check.
+- **Reading statuses** in the library: to read, reading, read, and a separate "to cite" mark. Older lists load unchanged; their status stays empty.
+- **New search** (BM25 index, typo correction, exact phrases, concept expansion), measured against 0.7.1 with losses and limits: [report](docs/ARASTIRMA-RAPORU.md). The first search downloads 8 MB instead of 13 (compressed).
+- Without WebGL 2 the map is not drawn, but everything else works.
+- Run `2-hesapla.py metin` once to write the new search index.
+
+Fixes:
+- **Low screens** (a phone held sideways, or a page zoomed to 200%): the list had almost no room and the filters covered the map. The panel now scrolls as a whole and the filters take two rows.
+- **Titles:** 618 corrected. Broken encoding is repaired in 22 titles ("Saðlýk" → "Sağlık") and in some abstracts and names; a footnote mark at the end (76) and a single full stop at the end (520) are removed.
+- "Copy citation" no longer writes two marks after a title that ends with a question mark or a full stop.
+- Accessibility: the selected record, the list panel and the main area are announced to screen readers, small controls are at least 24 pixels high, and selected buttons are outlined in high contrast mode. Not yet tried with a real screen reader.
+- To get the corrected titles, run `2-hesapla.py metin`. The layout, topics and similarity do not change.
+
 ## 0.7.1 beta (2026-12-27)
 No new features; fixes and speed.
 - **Author names, also in exports:** "Surname, Given" (668 names) is now "Given Surname". Before, exports turned these around wrongly. Capitalised surnames ("Volkan ALKAN") are written normally.

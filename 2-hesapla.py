@@ -30,6 +30,20 @@ def temiz(s):
     s = unicodedata.normalize("NFC", html.unescape(s or "")).replace("i̇", "i").replace("\u0307", "")
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s.replace("\\'", "'").replace('\\"', '"'))).strip()
 
+# Bozuk kodlama: 1254 yazılıp 1252 okunmuş (Eðitim, Saðlýk) ya da UTF-8 iki kez çözülmüş (RenÃ©). Tek bir ð gerçek olabilir (İzlandaca), iki işaret aranır
+ESKI = str.maketrans("ýþðÝÞÐ", "ışğİŞĞ")
+def _iki(m):
+    try: h = m[0].encode("cp1252").decode("utf-8")
+    except UnicodeError: return m[0]
+    return h if h.isalpha() else m[0]
+def onar(s):
+    s = re.sub(r"[ÃÄÅ][\u0080-\u00bf€‚ƒ„…†‡ˆ‰Š‹ŒŽ•˜™š›œžŸ]", _iki, s)
+    return s.translate(ESKI) if len(re.findall("[ýþðÝÞÐ]", s)) > 1 and ("ý" in s and "Ý" in s or re.search("[þð]", s)) else s
+def baslik_onar(s):   # sondaki dipnot işareti ve tek nokta; "vb.", "L." gibi kısaltmalar ve üç nokta kalır
+    s = re.sub(r"\s*(?:\(\s*\*+\s*\)|(?<!\()[*†‡]+|(?<=[^\W\d_]{3})[¹²³])$", "", onar(s)); return re.sub(r"(?:(?<=[^\W\d_]{4})|(?<=\)))\.$", "", s)
+for a, b in (("Eðitim, Saðlýk", "Eğitim, Sağlık"), ("RenÃ© Grousset", "René Grousset"), ("Äfsånäläri", "Äfsånäläri"), ("Hafnarfjörður", "Hafnarfjörður"), ("BazÝ TohumlarÝnda", "BazÝ TohumlarÝnda"), ("Iasaýı ýnıversıtetі", "Iasaýı ýnıversıtetі"), ("RÂ’İF", "RÂ’İF"), ("HEVÂ”", "HEVÂ”"), ("MÂVERDÃ’NİN", "MÂVERDÃ’NİN"), ("Değerlendirilmesi*", "Değerlendirilmesi"), ("Önemi (*)", "Önemi"), ("Etkisi.", "Etkisi"), ("arpa vb.", "arpa vb."), ("ve sonra...", "ve sonra..."), ("100 cm²", "100 cm²"), ("İncelenmesi¹", "İncelenmesi"), ("Etkisi (Örnek).", "Etkisi (Örnek)")):
+    assert baslik_onar(a) == b, (a, baslik_onar(a))
+
 EN = set("the of and in to is was with for on by from an as are were this that study analysis between".split())
 TR = set("ve bir ile bu için olarak olan da de üzerine göre arasındaki".split())
 BAGLAC = set("ve ile için veya ya da de ki bir olan olarak göre üzerine ait the of and in on for to a an with by from".split())
@@ -150,15 +164,17 @@ for f in (dosya[k] for k in sorted(dosya)):
         if doi: gorulen[doi] = len(kayit)
         yk = r.get("yid") or [("", "")] * len(r["yazar"])
         yz = [(temiz(y), *k) for (y, _), k in zip(r["yazar"], yk) if y]
-        yz = [(a, *y[1:]) for y in yz if (a := ad_sirala(y[0], r["tez"]))]; ham_soz[True].update(w for y in yz for w in HARF.findall(y[0]))
+        yz = [(a, *y[1:]) for y in yz if (a := ad_sirala(onar(y[0]), r["tez"]))]; ham_soz[True].update(w for y in yz for w in HARF.findall(y[0]))
         kk = kurum(r["kaynak"]); kurs = list(dict.fromkeys(k for _, i in r["yazar"] for x in i if (k := kurum(x)))) or ([kk] if kk else []); kur = kurs[0] if kurs else ""
         kayit.append(dict(b=b, o=ozet, yz=yz, k=kur, ks=kurs, id=r["id"].rsplit("/", 1)[-1], doi=doi, ref=r.get("atif"), anh=r.get("anahtar") or [], c=r.get("cilt") or {}, geri=r.get("geri", False), alindi=r.get("alindi", ""), d="" if kk or "AVES" in r["kaynak"].upper() else temiz(r["kaynak"]), u=url,
             yil=r["yil"], tez=r["tez"], at=r["at"], ac=r["acik"], alan=r["konu"][0], alt=r["konu"][1], konu=r["konu"][2]))
 yazim = {o: yazim_say(c) for o, c in ham_soz.items()}; del ham_soz
 for r in kayit:
     r["h"] = baslik_yaz(r["b"], duz=True)   # hesap düz yazımla yapılır: yazım kuralı iyileşince kümeler ve elle verilen adlar yerinde kalsın
-    r["b"], r["d"] = baslik_yaz(r["b"]), baslik_yaz(r["d"]); r["yz"] = [(ad_yaz(y[0]), *y[1:]) for y in r["yz"]]; r["y"] = [y[0] for y in r["yz"]]
+    r["b"], r["d"] = baslik_onar(baslik_yaz(onar(r["b"]))), baslik_yaz(onar(r["d"])); r["yz"] = [(ad_yaz(y[0]), *y[1:]) for y in r["yz"]]; r["y"] = [y[0] for y in r["yz"]]
 N = len(kayit); sayac["haritada"] = N; yaz(N, "kayıt", dict(sayac))
+if "olcum" in sys.argv:   # arama ölçümünün etiketleri için başlık, tam özet ve anahtar sözcükler; yalnızca yerelde kalır (veri/)
+    (KOK / "veri" / "olcum-metin.json").write_text(json.dumps([[r["b"], r["o"], r["anh"], [r["alan"], r["alt"], r["konu"]]] for r in kayit], ensure_ascii=False), encoding="utf-8"); raise SystemExit
 if "gruplar" in sys.argv:   # yalnızca alan renklerini yeniden uygula, sonra adalara yerleştir
     y = CIKTI / "ozet.json"; o = json.loads(y.read_text(encoding="utf-8")); d = bytearray((CIKTI / "dugum.bin").read_bytes())
     assert o["n"] == N and json.loads((CIKTI / "baslik.json").read_text(encoding="utf-8"))["b"] == [r["b"] for r in kayit], "veri değişmiş, tam hesap gerekir"
@@ -190,8 +206,9 @@ def metin_yaz():
         ym.append(s_)
     J("yazar.json", dict(yazar=yt, kayit=ym))
     for a in range(0, N, 200):
-        J(f"ayrinti/{a//200}.json", [dict(o=kisalt(re.sub(r"^(öz|özet|abstract)[\s:.]+", "", r["o"], flags=re.I)), u=r["u"], d=r["d"], y=r["y"][:12], i=r["id"], a=r["anh"], n=None if r["ref"] is None else len(r["ref"]), **({"doi": r["doi"]} if r["doi"] else {}),
+        J(f"ayrinti/{a//200}.json", [dict(o=kisalt(re.sub(r"^(öz|özet|abstract)[\s:.]+", "", onar(r["o"]), flags=re.I)), u=r["u"], d=r["d"], y=r["y"][:12], i=r["id"], a=r["anh"], n=None if r["ref"] is None else len(r["ref"]), **({"doi": r["doi"]} if r["doi"] else {}),
             c=[r["c"].get(x) or "" for x in ("volume", "issue", "first_page", "last_page")]) for r in kayit[a:a+200]])
+    yaz("arama dizini: %d kök, %d gönderi" % runpy.run_path(str(KOK / "dizin.py"))["yaz"]([(r["b"], r["anh"], r["o"]) for r in kayit], katla, kucuk, CIKTI))
 if "metin" in sys.argv:   # yalnızca metinleri yeniden yaz; yerleşim, konular ve benzerlik değişmez
     o = json.loads((CIKTI / "ozet.json").read_text(encoding="utf-8")); eski = [r["i"] for q in range((o["n"] + 199) // 200) for r in json.loads((CIKTI / "ayrinti" / f"{q}.json").read_text(encoding="utf-8"))]
     assert eski == [r["id"] for r in kayit], "veri değişmiş, tam hesap gerekir"

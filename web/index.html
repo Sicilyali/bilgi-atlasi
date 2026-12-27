@@ -8,7 +8,7 @@
 <meta name="author" content="Yunus Yıldırım">
 <title>Bilgi Atlası</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=37">
+<link rel="stylesheet" href="stil.css?v=39">
 </head>
 <body>
 <svg class="gizli" aria-hidden="true"><defs>
@@ -18,7 +18,7 @@
   <g id="i-liste"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></g>
   <g id="i-geri"><path d="M4 5v5h5M4.6 10a8 8 0 1 1-.4 4.5"/></g>
 </defs></svg>
-<canvas id="gl" tabindex="0" aria-label="Araştırma haritası. Sürükleyerek gezin, tekerlekle yakınlaşın. Aynı kayıtlara soldaki listeden de ulaşabilirsiniz."></canvas>
+<canvas id="gl" tabindex="0" role="application" aria-label="Araştırma haritası. Sürükleyerek gezin, tekerlekle yakınlaşın. Aynı kayıtlara soldaki listeden de ulaşabilirsiniz."></canvas>
 <canvas id="yazi" aria-hidden="true"></canvas>
 
 <aside id="panel" aria-label="Arama ve liste">
@@ -27,6 +27,20 @@
     <img src="logo.svg" alt="" width="44" height="44">
     <div><h1>Bilgi Atlası <small>Beta</small></h1><p>Türkçe akademik çalışmaların bağlantı ağı</p></div>
   </header>
+  <nav id="giris" aria-label="Bölümler">
+    <button type="button" data-mod="arastir">Araştır</button><button type="button" data-mod="harita">Haritada keşfet</button><button type="button" data-mod="kitap">Kütüphanem</button>
+  </nav>
+  <section id="arastir" aria-label="Araştırmaya başla">
+    <div class="basla">
+      <h2 id="arbas"></h2><p id="aracik"></p>
+      <div class="tur" role="group" aria-label="Nasıl aransın"><button type="button" data-nasil="konu">Konu yazın</button><button type="button" data-nasil="benzer">Kendi çalışmama benzerleri</button></div>
+      <form id="konuform" role="search"><textarea id="konu" spellcheck="false"></textarea><button type="submit"></button></form>
+      <p id="gizlilik" class="not" hidden>Yazdığınız metin bilgisayarınızda işlenir; hiçbir yere gönderilmez, kaydedilmez ve sayfa adresine eklenmez.</p>
+      <div id="ornek" role="group" aria-label="Örnek konular"></div>
+    </div>
+    <p id="ardurum" role="status"></p>
+    <div id="bulgu"></div>
+  </section>
   <form id="ara" role="search">
     <label class="gizli" for="sorgu">Konu, başlık veya yazar ara</label>
     <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ara"/></svg>
@@ -54,6 +68,7 @@
   </div>
 </aside>
 
+<main>
 <div id="baslik"><h2>Çalışmaların Benzerlik Ağı</h2><p></p></div>
 <div id="gorunumler" class="tur" role="group" aria-label="Görünüm">
   <button type="button" data-gor="ag" aria-pressed="true"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ag"/></svg><span>Ağ</span></button><button type="button" data-gor="kume" aria-pressed="false"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kume"/></svg><span>Konular</span></button><button type="button" data-gor="liste" aria-pressed="false"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-liste"/></svg><span>Liste</span></button>
@@ -80,8 +95,9 @@
   <button type="button" id="eksi" aria-label="Uzaklaş">−</button>
   <button type="button" id="tumu" aria-label="Haritanın tamamını göster"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-geri"/></svg></button>
 </nav>
+</main>
 <p id="durum" role="status">Harita yükleniyor</p>
 <div id="ipucu" hidden></div>
-<script src="harita.js?v=37" type="module"></script>
+<script src="harita.js?v=39" type="module"></script>
 </body>
 </html>

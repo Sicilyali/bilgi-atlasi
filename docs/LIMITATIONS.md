@@ -26,13 +26,14 @@ Bilgi Atlası is **experimental / beta** software.
 - Topics are automatic clusters. Region names are written by hand and simplify what is inside.
 - The field of a record comes from its OpenAlex topic. Business, economics and psychology are counted under social sciences.
 - The distance between islands has no meaning, and a flat map always distorts some neighbours.
-- Search was only checked with an automatic known-record test ([methods](METHODS.md#search)); no person has judged the relevance of results. Clusters have not been evaluated.
-- Search looks at titles, authors and topic similarity. A query made only of words that occur in an abstract usually does not find that exact record.
+- Search was checked with automatic tests and provisional labels prepared with an AI tool ([methods](METHODS.md#search)); no person has judged the relevance of results. Clusters have not been evaluated.
+- Search sees titles, authors, keywords and at most 24 word stems from each abstract, so a common word in an abstract may not be found. Five-letter stems sometimes mix different words. Place names are not a condition: a query with "İzmir" also returns other cities.
+- "Similar to my own work" compares words. It is not a plagiarism check and proves neither originality nor a research gap.
 
 ## Tested and not tested (26 December 2026)
 | What | Result |
 |---|---|
-| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size; for 0.7.0 folders and notes were tested the same way; for 0.7.1 search, exports, failed downloads and loss of the graphics card were tested on desktop, map links also at phone size |
+| Chromium-based browser, Windows | 0.5.0 tested, desktop and phone size; for 0.5.1 search, DOI lookup and links were tested on desktop; for 0.6.0 the connection path was tested on desktop and at phone size; for 0.7.0 folders and notes were tested the same way; for 0.7.1 search, exports, failed downloads and loss of the graphics card were tested on desktop, map links also at phone size; for 0.8.0 also with a phone-sized window held sideways and at 200% zoom; the new research, library and similar-work screens on desktop and at phone size |
 | Firefox 162, Windows | **0.4.0** tested, not repeated since: opening, three views, search, card, exports, saving, filters, wheel zoom, themes, both languages, phone size |
 | WebKit 27.2, the engine of Safari, on Windows | same steps passed with 0.4.0, not repeated since |
 | **Safari itself on macOS or iOS** | **not tested**; needs an Apple device. Trackpad pinch and touch may behave differently |
@@ -40,13 +41,13 @@ Bilgi Atlası is **experimental / beta** software.
 | Zotero 11, RIS (0.4.0 export; the format has not changed) | 500 of 500 records imported with the right type, title and date |
 | Zotero 11, BibTeX | 60 of 60 imported (first 60 of a 500-record file); the other 440 checked for structure only |
 | **Obsidian app** | **not tested**; front matter, link syntax and file names of the Markdown export were checked by script |
-| Screen readers | not tested |
+| Screen readers, high contrast mode | not tested; names, roles and sizes of controls were checked by script |
 
 ## Software
 - A connection path is a reading suggestion, not proof of influence. Most steps are computed similarity; only 6% of random pairs are joined by citations alone. A shared author can be two people with the same name. No person has judged the paths.
-- Folders and notes are stored only in the browser. Clearing its data deletes them, and nothing is synchronised between devices. Save the list to a file as a backup. Exported files contain your notes; check them before sharing.
-- The first load is about 22 MB, and the first search adds about 15 MB. This design suits a few hundred thousand records at most.
-- WebGL 2 is required.
+- Reading statuses, folders and notes are stored only in the browser. Clearing its data deletes them, and nothing is synchronised between devices. Save the list to a file as a backup. Exported files contain your notes; check them before sharing.
+- The first load is about 22 MB, the first search adds about 10 MB and the first connection path about 15 MB (8 and 13 MB compressed). This design suits a few hundred thousand records at most.
+- The map needs WebGL 2. Without it, research, list and library still work.
 - An export holds at most 500 records. In a Markdown export of many records, links point to notes that exist only if you exported those records too.
 - The map canvas is not readable by screen readers; the list view shows the same records.
 - `2-hesapla.py` needs about 5 GB of free memory for 120,000 records.

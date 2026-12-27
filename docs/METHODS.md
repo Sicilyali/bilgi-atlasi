@@ -7,6 +7,7 @@ OpenAlex records with `language:tr`, type `dissertation` or `article`, and an ab
 - Duplicates: same OpenAlex ID, same DOI, or same normalised title. The first record is kept and citations to its copies are redirected to it. Different works with an identical title are merged by mistake.
 - Records without a usable title or topic are dropped, as are records whose title and abstract are both English.
 - All-caps titles and names are re-cased with Turkish rules. A capital I can stand for ı or i, so the more common lower-case spelling of the same word in this data is used. If the text also contains İ, the writer told the two apart, and I becomes i only when that spelling is more than 20 times as common. Without evidence it stays ı. Names need at least three examples, and vowel harmony decides when there are none. Clustering still uses the plain Turkish rule, so the layout does not move when the spelling rule improves. Institutions in Türkiye get their Turkish name; foreign ones keep the name in OpenAlex. Missing values stay empty; nothing is filled in by guessing.
+- Titles with broken encoding are repaired only when the pattern is clear (at least two signs of a wrong code page, or a double-encoded letter). A footnote mark or a single full stop at the end is removed. Clustering uses the title before these repairs.
 - Author names written "Surname, Given" or "Given;Surname" are put in the order given name, surname. Titles before a name are removed in articles; in theses a name with a title is usually the supervisor and is left out. "SURNAME Given" is not turned around, because the capitalised word is often the given name. A single name field that holds several people is left out when titles show it.
 
 ## Two kinds of link
@@ -23,22 +24,16 @@ Citation *counts* shown in lists are OpenAlex totals from all works, not only th
 Words are folded to ASCII and cut to six letters (a common shortcut for Turkish suffixes), weighted by TF-IDF, and reduced to 96 dimensions with a randomised SVD (LSA). Neighbours use 0.5 × LSA cosine + 0.8 × cosine of a 1,024-column count-sketch of the words. No language model is used yet.
 
 ## Search
-Score = LSA cosine between query and record + 1.4 × share of query words found in the title, where rare words weigh more + bonuses for an exact phrase and for an author name. When every query word is either in the title or a full word in the author field, the author words count too: 0.9 of their weight for two or more, 0.6 for one, because a surname such as Kaya ("rock") can also be a topic word. Common words such as "ve" and "için" are ignored. Equal scores keep the record order of the map. The code is in `web/arama.js`. A DOI or OpenAlex ID is looked up directly.
+BM25 over a compact inverted index (`dizin.py`, `web/arama.js`). Words are folded to ASCII and cut to five letters; a final b, d or g becomes p, t or k, so that "kitap" and "kitabı" meet. For each record the index holds all stems of the title (weight 4) and the OpenAlex keywords (weight 2), and the 24 most distinctive stems of the abstract (weight 0.6). It keeps no word order and no sentences.
 
-Known-record test on this data: a query is built from a random record and we look at where that record appears.
+- The score is multiplied by the share of the query, by word rarity, that a record covers. Generic words such as "etkisi" or "Türkiye" count a quarter.
+- A word that hardly occurs in the index is also searched as the most common stem one edit away, and the page says so.
+- Concept expansion: the eight most distinctive stems shared by the first ten results are added with weight 0.4. Because most keywords are English, this also links Turkish and English queries.
+- Text in quotation marks is matched exactly, in titles only.
+- Author names work as before: every query word must be found either in the record or as a full word in the author field.
+- Long text (more than 15 different words) is reduced to its 15 most distinctive words, without numbers and inflected verbs. It never leaves the browser.
 
-| Query | In first 10 |
-|---|---|
-| three title words | 96% |
-| two title words, connectives and one abstract word | 69% |
-| author name and one title word | 97% (0.5.0: 11%) |
-| author surname and two title words | 94% (0.5.0: 64%) |
-
-260 queries per type: `node test/arama.mjs 65 <seed>` with seeds 2026, 11, 12 and 13. The 0.5.0 values in brackets come from 250 queries with seed 2026. Results move by a few points between query sets. The weights for author words were chosen on seed 2026; the other three seeds alone give the same picture (96%, 70%, 97%, 95%).
-
-The queries are built from the records themselves, so this shows whether a known work can be found again, not whether results are relevant. Queries made only of abstract words usually do not find the exact record (2% in an earlier test).
-
-**Correction to 0.5.0.** The 0.5.0 notes gave 95% and 73% for the first two rows, against 86% and 27% for 0.4.0. Those came from queries that were partly used for tuning. The public test gives 94% and 67% for the same 0.5.0 code on 250 queries. The 0.4.0 values were not measured again.
+Citation counts do not affect the order. Measured on queries that were not used for tuning, against 0.7.1: relevant results in the first ten 67% → 85% (30 queries, **provisional labels prepared with an AI tool, not independent validation**, and word-based labels favour word-based methods); cited works found in the first ten 0.093 → 0.122 (400 articles, no labels). Methods compared, losses, known-record test and limits: [report (Turkish)](ARASTIRMA-RAPORU.md).
 
 ## Connection path
 Between two chosen works, the page looks for the cheapest chain (Dijkstra) over three kinds of link, which are always labelled and drawn differently:
@@ -84,4 +79,4 @@ Authors are matched by OpenAlex author ID, which can merge or split people. All 
 ## Checks still missing
 See also [known limitations](LIMITATIONS.md).
 
-No person has judged search results or clusters. Planned: a hand-labelled Turkish query set, and cluster stability across seeds.
+No person has judged search results or clusters. A blind sheet for people to rate old and new results exists locally. Planned: those ratings, and cluster stability across seeds.

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Not ve klasör denemesi: node test/liste.mjs   (veri gerekmez)
 import assert from 'node:assert/strict';
-import { listeOku, listeYaz, dosyaYap, dosyaEkle, notYaz, cikar, adDegis, klasorleri, klasorAdi } from '../web/liste.js';
+import { listeOku, listeYaz, dosyaYap, dosyaEkle, notYaz, cikar, adDegis, klasorleri, klasorAdi, kaydetL } from '../web/liste.js';
 const bos = () => listeOku(null, null);
 // eski liste (yalnızca kimlikler) ve bozuk veri
 assert.deepEqual([...listeOku('["W1","W2"]', null).kayit], ['W1', 'W2']);
@@ -20,4 +20,9 @@ for (const v of [null, [], {}, { tur: 'baska', kayit: [] }, { tur: 'bilgi-atlasi
 // ad değiştirme sırayı korur, var olan adı ezmez; çıkarma notu ve klasör üyeliğini de alır
 assert.equal(adDegis(L, 'constructor', '__proto__'), false); assert.equal(adDegis(L, 'constructor', '  '), false); assert.equal(adDegis(L, 'constructor', 'Yöntem'), true); assert.deepEqual([...L.klasor.keys()], ['__proto__', 'Yöntem', 'Tez 2. bölüm']);
 cikar(L, 'W1'); assert.equal(L.not.size, 0); assert.deepEqual(klasorleri(L, 'W1'), []); assert.equal(L.klasor.size, 3); notYaz(L, 'W2', '  '); assert.equal(L.not.size, 0);
+// okuma durumu: yeni kayıt okunacak olur, eski kayda durum uydurulmaz; bozuk değer atılır; dosyadaki durum buradakini ezmez
+{ const O = listeOku('["W1","W2"]', '{"durum":[["W1","okundu"],["W2","bitti"],["W9","okundu"]],"kaynak":["W1","W9"]}'); assert.deepEqual([...O.durum], [['W1', 'okundu']]); assert.deepEqual([...O.kaynak], ['W1']);
+  kaydetL(O, 'W3'); kaydetL(O, 'W1'); assert.equal(O.durum.get('W3'), 'okunacak'); assert.equal(O.durum.get('W1'), 'okundu'); assert.deepEqual(listeOku(...listeYaz(O)), O);
+  const f = JSON.parse(JSON.stringify(dosyaYap(O))), Y = listeOku('["W1"]', '{"durum":[["W1","okunuyor"]]}'); dosyaEkle(Y, f); assert.equal(Y.durum.get('W1'), 'okunuyor'); assert.equal(Y.durum.get('W3'), 'okunacak'); assert.ok(Y.kaynak.has('W1')); assert.equal(Y.durum.has('W2'), false);
+  cikar(O, 'W1'); assert.equal(O.kaynak.size + O.durum.size, 1); }
 console.log('liste: bütün denemeler geçti');

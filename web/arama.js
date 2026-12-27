@@ -4,8 +4,32 @@
 const HARF = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
 export const katla = m => m.replace(/[Iİ]/g, 'i').toLowerCase().replace(/[çğıöşüâîû]/g, h => HARF[h]).normalize('NFKD').replace(/\p{M}/gu, '');
 // tek başına konu belirtmeyen sözcükler
-export const DUR = new Set('ve veya ya da de ki ile icin bir bu olan olarak uzerine uzerinde uzerindeki arasinda arasindaki gore the of and in for to an with by from'.split(' '));
+export const DUR = new Set('ve veya ya da de ki ile icin bir bu olan olarak uzerine uzerinde uzerindeki arasinda arasindaki gore the of and in for to an with by from on nasil nedir neden hangi midir how what why which does'.split(' '));
+// başlıklarda çok geçen, konuyu az daraltan sözcükler: aramaya katılır ama az tutar
+const AZ = new Set('turkiye turkiyede turkiyenin turkiyedeki turkey turkish etki etkisi etkileri etkilerinin iliski iliskisi effect effects impact impacts ozellikleri sonrasi calisma calismasi arastirma arastirmasi inceleme incelenmesi incelemesi degerlendirilmesi belirlenmesi study analysis'.split(' '));
+// uzun metinde aranmayanlar: sayılar, çekimli fiiller (incelenmiştir, azalmaktadır, arttıkça) ve özetlerin kalıp sözcükleri
+const BOS = /^\d+$|(m[ae]kt[ae]d[iu]r(lar|ler)?|m[iu]st[iu]r|m[iu]sl[ae]rd[iu]r|[dt][iu]kc[ae]|[ae]c[ae]kt[iu]r)$|^(yapan|yapilan|gorev|ilinde|ilindeki|elde|edilen|sonuc|sonuclar|sonucunda|amac|amaci|amaciyla|kullanilan|kullanilarak|arasinda|bulunan|ilgili|farkli|onemli|olup|uygulanan|calismada|arastirmada|results|used|using|study|between|were|was|this|that|have|has|been|which|significant|significantly)$/;
 export const sozcukler = m => { const l = katla(m).match(/[a-z0-9]{2,}/g) || [], k = l.filter(w => !DUR.has(w)); return k.length ? k : l; };
+
+// ---------- dizin (dizin.py yazar) ----------
+// kök: ilk 5 harf; sondaki b/d/g, p/t/k ile birleşir (kitap/kitabı). dizin.py ile aynı olmalı
+const YUM = { b: 'p', d: 't', g: 'k' };
+export const kokle = w => { const k = w.slice(0, 5); return k.length === 5 && YUM[k[4]] ? k.slice(0, 4) + YUM[k[4]] : k; };
+export function dizinAc(bin, { kok, ad }) {
+  const [n, K, F] = new Uint32Array(bin, 0, 3), sik = new Uint32Array(bin, 12, K), f = new Uint8Array(bin, 12 + 4 * K, F), z = new Uint8Array(bin, 12 + 4 * K + F), bas = new Uint32Array(K + 1); kok = kok.split(' ');
+  for (let j = 0; j < K; j++) bas[j + 1] = bas[j] + sik[j];
+  if (kok.length !== K || z.length !== bas[K] + 1 >> 1) throw Error('dizin uyuşmuyor');
+  const kay = new Uint32Array(bas[K]), duz = new Uint8Array(bas[K]);
+  for (let j = 0, p = 0, r = 0; j < K; j++) for (let i = -1; r < bas[j + 1]; r++) { let d = 0, u = 0, b; do { b = f[p++]; d |= (b & 127) << u; u += 7; } while (b > 127); kay[r] = i += d + 1; duz[r] = r & 1 ? z[r >> 1] >> 4 : z[r >> 1] & 15; }
+  return { n, kok, ad: ad.split(' '), no: new Map(kok.map((k, j) => [k, j])), sik, bas, kay, duz };
+}
+// Dizinde yok denecek kadar az geçen sözcük için bir harf uzaktaki yaygın kökü önerir (eksik, fazla, yanlış ya da yer değiştirmiş harf)
+export function duzelt(w, X) {
+  const k = kokle(w), d = X.sik[X.no.get(k)] || 0, c = new Set(); if (w.length < 5 || d >= 8 || /\d/.test(w)) return -1;
+  for (let i = 0; i < Math.min(w.length, 6); i++) { const a = w.slice(0, i), b = w.slice(i + 1); c.add(a + b); if (b) c.add(a + b[0] + w[i] + b.slice(1)); for (let h = 97; h < 123; h++) { const x = String.fromCharCode(h); c.add(a + x + b); c.add(a + x + w.slice(i)); } }
+  let en = -1, ed = Math.max(30, d * 30); for (const x of c) { const s = kokle(x), j = X.no.get(s); if (s === k || s.length < 4 || j == null) continue; const v = X.sik[j] * (s[0] === k[0] ? 1 : .1); if (v > ed) { ed = v; en = j; } }   // ilk harf nadiren yanlış yazılır
+  return en;
+}
 
 // satırlar tek metinde aranır: yüz bin ayrı aramadan daha hızlı
 const bitisik = l => { const b = new Uint32Array(l.length + 1); l.forEach((x, i) => b[i + 1] = b[i] + x.length + 1); return { m: l.join('\n'), b }; };
@@ -15,35 +39,63 @@ function tara({ m, b }, w, f) {
   }
 }
 
-// D: { n, baslik, yazar (katlanmış, başında boşluk), terim: Map, anlam: { buy, t, d }, boyut }
-export function puanla(m, D, AGIR = 1.4) {
-  const { n: N, boyut: B, anlam: A } = D, sz = sozcukler(m), q = new Float32Array(B), puan = new Float32Array(N); let bilinen = 0;
-  if (!sz.length) return puan;
-  for (const w of sz) { const i = D.terim.get(w.slice(0, 6)); if (i == null) continue; bilinen++; for (let k = 0; k < B; k++) q[k] += A.t[i * B + k] / 127 * A.buy[i]; }
-  const boy = Math.hypot(...q) || 1, kk = sz.map(w => ' ' + w.slice(0, 6)), n = kk.length, tam = ' ' + sz.join(' ');
-  D.uzun ||= Float32Array.from({ length: N }, (_, i) => { let u = 0; for (let k = i * B; k < i * B + B; k++) u += A.d[k] * A.d[k]; return Math.sqrt(u || 1); });
-  // hangi sözcük hangi başlıkta: bit bit tutulur; seyrek geçen sözcük daha çok şey söyler
-  const TB = D.tb ||= bitisik(D.baslik), TY = D.ty ||= bitisik(D.yazar), var_ = new Uint32Array(N), yvar = new Uint32Array(N), ytam = new Uint32Array(N);
-  const ag = kk.slice(0, 32).map((w, j) => {
-    let c = 0; const u = ' ' + sz[j]; tara(TB, w, i => { var_[i] |= 1 << j; c++; });
-    tara(TY, w, i => { yvar[i] |= 1 << j; const y = D.yazar[i]; for (let a = y.indexOf(u); a >= 0; a = y.indexOf(u, a + 1)) if (!/[a-z0-9]/.test(y[a + u.length] || '')) { ytam[i] |= 1 << j; break; } });
-    return Math.log(1 + N / (1 + c));
-  }), top = ag.reduce((a, b) => a + b, 0);
-  const hepsi = ag.length === 32 ? 0xffffffff : 2 ** ag.length - 1;
-  for (let i = 0; i < N; i++) {
-    let b = 0, c = 0; if (var_[i]) for (let j = 0; j < ag.length; j++) if (var_[i] >>> j & 1) b += ag[j];
-    // yazar ve konu birlikte yazılmış olabilir: her sözcük ya başlıkta ya da tam olarak yazar adında bulunuyorsa
-    // yazar sözcükleri de sayılır. Tek soyadı bir konu sözcüğü de olabilir (Kaya, Toprak), bu yüzden daha az tutar
-    const yz = ytam[i] & ~var_[i]; if (var_[i] && yz && (var_[i] | yz) >>> 0 === hepsi) for (let j = 0; j < ag.length; j++) if (yz >>> j & 1) b += (yz & (yz - 1) ? .9 : .6) * ag[j];
-    const y = n <= 32 && yvar[i] >>> 0 === hepsi;
-    if (bilinen) { for (let k = 0, o = i * B; k < B; k++) c += A.d[o + k] * q[k]; c /= boy * D.uzun[i]; }
-    const p = Math.max(0, c) + AGIR * b / top + (y ? 1.5 : 0) + (b && D.baslik[i].includes(tam) ? .5 : 0);
-    if (p > .75 || c >= .55) puan[i] = p;   // tek bir yaygın sözcüğün tutması yetmez
+// ---------- puan ----------
+const K1 = 3, GENIS = 8, ORNEK = 10, UZUN = 15;
+const idf = (X, j) => Math.log(1 + (X.n - X.sik[j] + .5) / (X.sik[j] + .5));
+// D: { n, baslik, yazar (katlanmış, başında boşluk), dizin }
+// Sonuç: puan (kayıt başına), soz: [{ w, j: kökler, duz: düzeltilen kök ya da -1 }], ek: genişletme kökleri, tam: tırnak içindeki ifadeler
+export function ara(m, D) {
+  const { n: N, dizin: X } = D, puan = new Float32Array(N), tam = [...m.matchAll(/["“”«»]([^"“”«»]+)["“”«»]/g)].map(x => sozler(x[1])).filter(Boolean), bos = { puan, soz: [], ek: [], tam: [], tamYok: false };
+  let sz = [...new Set(sozcukler(m))], uzun = sz.length > UZUN; if (!sz.length) return bos;
+  if (uzun) {   // uzun metin (özet, araştırma sorusu): yalnızca en ayırt edici sözcükler aranır
+    const say = new Map(); for (const w of sozcukler(m)) { const k = kokle(w); say.set(k, (say.get(k) || 0) + 1); } const gor = new Set(), a = w => { const j = X.no.get(kokle(w)); return j == null || BOS.test(w) ? 0 : (1 + Math.log(say.get(kokle(w)))) * idf(X, j); };
+    sz = sz.filter(w => { const k = kokle(w); return a(w) && !gor.has(k) && gor.add(k); }).sort((x, y) => a(y) - a(x)).slice(0, UZUN); if (!sz.length) return bos;
   }
-  return puan;
+  const TB = D.tb ||= bitisik(D.baslik), kap = new Float32Array(N), gecici = new Float32Array(N), var_ = new Uint32Array(N), yvar = new Uint32Array(N), ytam = new Uint32Array(N); let top = 0;
+  // bir sözcüğün kökleri içinde en çok tutan sayılır; doygunluk K1: aynı sözcüğün üst üste geçmesi giderek az ekler
+  const ekle = (kokler, P, bit) => { const l = []; let en = 0; for (const [j, a] of kokler) { const g = idf(X, j) * a; en = Math.max(en, g); for (let r = X.bas[j]; r < X.bas[j + 1]; r++) { const i = X.kay[r], y = g * (K1 + 1) * X.duz[r] / 15; if (!gecici[i]) l.push(i); if (y > gecici[i]) gecici[i] = y; } } for (const i of l) { P[i] += gecici[i]; gecici[i] = 0; if (bit != null) { kap[i] += en; if (bit < 32) var_[i] |= 1 << bit; } } return en; };
+  const soz = sz.map((w, b) => { const j = X.no.get(kokle(w)), duz = uzun ? -1 : duzelt(w, X), a = AZ.has(w) ? .25 : 1, kokler = []; if (j != null) kokler.push([j, a]); if (duz >= 0) kokler.push([duz, .9 * a]); const g = kokler.length ? ekle(kokler, puan, b) : Math.log(N) * a; top += g; return { w, j: kokler.map(x => x[0]), duz, g }; });
+  // yazar: her sözcük bir yazar adında bulunuyorsa ya da kalan sözcükleri konu karşılıyorsa
+  const n = sz.length, hepsi = n >= 32 ? 0xffffffff : 2 ** n - 1;
+  if (!uzun) { const TY = D.ty ||= bitisik(D.yazar); sz.slice(0, 32).forEach((w, b) => { const u = ' ' + w; tara(TY, ' ' + w.slice(0, 6), i => { yvar[i] |= 1 << b; const y = D.yazar[i]; for (let a = y.indexOf(u); a >= 0; a = y.indexOf(u, a + 1)) if (!/[a-z0-9]/.test(y[a + u.length] || '')) { ytam[i] |= 1 << b; break; } }); }); }
+  const ifade = ' ' + sozler(m); let yz_ = false;
+  for (let i = 0; i < N; i++) {
+    let p = puan[i], k = kap[i]; const yz = ytam[i] & ~var_[i];
+    // tek soyadı bir konu sözcüğü de olabilir (Kaya, Toprak), bu yüzden tek başına daha az tutar
+    if (var_[i] && yz && (var_[i] | yz) >>> 0 === hepsi) for (let b = 0; b < n; b++) if (yz >>> b & 1) { p += soz[b].g * (yz & (yz - 1) ? 2.6 : 1.8); k += soz[b].g; }
+    if (p) p = uzun ? p / top : p / top * (k / top);   // sorgunun ne kadarının karşılandığı
+    if (n <= 32 && yvar[i] >>> 0 === hepsi && !uzun) { p += ytam[i] >>> 0 === hepsi ? 4 : 1.5; yz_ = true; }
+    puan[i] = p;
+  }
+  if (n > 1 && !uzun) tara(TB, ifade, i => { puan[i] += .5; });
+  // Kavram genişletme: ilk sonuçlarda ortak ve ayırt edici kökler az bir ağırlıkla eklenir. Anahtar sözcükler İngilizce olduğundan diller arasında da köprü kurar
+  const ek = [];
+  if (!yz_) {
+    const ilk = enIyi(puan, ORNEK, .3); if (ilk.length >= 3) {
+      const P2 = new Float32Array(N), gor = new Set(soz.flatMap(x => x.j)), is = new Float32Array(N), l = []; for (const i of ilk) is[i] = puan[i];
+      for (let j = 0; j < X.sik.length; j++) if (X.sik[j] >= 10 && X.sik[j] < N * .1 && !gor.has(j)) { let v = 0; for (let r = X.bas[j]; r < X.bas[j + 1]; r++) if (is[X.kay[r]]) v += is[X.kay[r]] * X.duz[r]; if (v) l.push([j, v * Math.log(N / X.sik[j])]); }
+      l.sort((a, b) => b[1] - a[1] || a[0] - b[0]); let t = 0; for (const [j] of l.slice(0, GENIS)) { ek.push(j); t += ekle([[j, 1]], P2); }
+      const a = uzun ? .3 : .4; if (t) for (let i = 0; i < N; i++) if (P2[i]) puan[i] += a * P2[i] / t;
+    }
+  }
+  // sorgunun yarısını karşılamayan ya da en iyiye göre çok zayıf kalan kayıt sonuç sayılmaz
+  const en = enIyi(puan, 1, 0)[0], esik = Math.max(.25, Math.min(.35, .2 * (puan[en] || 0))); for (let i = 0; i < N; i++) if (puan[i] < esik) puan[i] = 0;
+  let tamYok = false; if (tam.length) { const v = new Uint8Array(N); for (const t of tam) tara(TB, ' ' + t, i => { v[i]++; }); if (v.some(x => x === tam.length)) { for (let i = 0; i < N; i++) puan[i] = v[i] === tam.length ? puan[i] + 1 : 0; } else tamYok = true; }
+  return { puan, soz, ek, tam, tamYok };
+}
+const sozler = m => (katla(m).match(/[a-z0-9]+/g) || []).join(' ');
+// en yüksek puanlı n kayıt; bütün listeyi sıralamadan
+export function enIyi(puan, n, alt = 0) { const l = []; let e = alt; const s = () => { l.sort((a, b) => puan[b] - puan[a] || a - b); if (l.length >= n) { l.length = n; e = puan[l[n - 1]]; } }; for (let i = 0; i < puan.length; i++) if (puan[i] > e && l.push(i) > 4 * n + 50) s(); s(); return l; }
+export const puanla = (m, D) => ara(m, D).puan;
+// Bir kayıt neden listede: { baslik: başlığında geçen, ic: anahtar sözcüklerinde ya da özetinde geçen, ek: ilk sonuçlarla ortak kavram }
+export function neden(i, S, D) {
+  const X = D.dizin, varmi = j => { let a = X.bas[j], b = X.bas[j + 1]; while (a < b) { const o = a + b >> 1; X.kay[o] < i ? a = o + 1 : b = o; } return a < X.bas[j + 1] && X.kay[a] === i; };
+  const bk = new Set((D.baslik[i].match(/[a-z0-9]{2,}/g) || []).map(kokle)), r = { baslik: [], ic: [], ek: [] }, ad = j => X.ad[j] === '-' ? X.kok[j] : X.ad[j];
+  for (const s of S.soz) for (const j of s.j) if (varmi(j)) { (bk.has(X.kok[j]) ? r.baslik : r.ic).push(j === s.duz ? ad(j) : s.w); break; }
+  for (const j of S.ek) if (varmi(j)) r.ek.push(ad(j)); return r;
 }
 // sonuç sırası: sayfa da ölçüm de bunu kullanır; eşit puanda haritadaki kayıt sırası geçerlidir
-export const sirala = puan => [...puan.keys()].filter(i => puan[i] > .5).sort((a, b) => puan[b] - puan[a] || a - b);
+export const sirala = puan => { const l = []; for (let i = 0; i < puan.length; i++) if (puan[i] > 0) l.push(i); return l.sort((a, b) => puan[b] - puan[a] || a - b); };
 // DOI ya da OpenAlex numarası yazıldıysa (bağlantı olarak da) onu ayırır: { doi } | { w } | null
 export function kimlikAra(m) {
   m = m.trim(); try { m = decodeURIComponent(m); } catch { } const w = m.match(/^(?:https?:\/\/(?:api\.)?openalex\.org\/(?:works\/)?)?(W\d{4,15})$/i); if (w) return { w: w[1].toUpperCase() };

@@ -12,9 +12,10 @@ The result is `yayin/`: static files only, no server program, database, cookies 
 |---|---|---|
 | Abstract excerpt | up to 280 characters | removed |
 | Title, authors, year, institution, journal, keywords, DOI | yes | yes |
+| Search index: up to 24 five-letter word stems per abstract, unordered | yes | yes |
 | Link to the source | yes | yes, with a note that the abstract is there |
 
-The script searches the output for text from the removed abstracts and deletes the build if it finds any. Abstracts were still used on the author's computer to compute similarity; the published vectors are numbers, not text.
+The script searches the output for text from the removed abstracts and deletes the build if it finds any. Abstracts were still used on the author's computer to compute similarity; the published vectors are numbers, and the search index holds unordered word beginnings, not sentences.
 
 ## Türkçe: siteye ekleme
 1. `yayin/` klasörünün **içindekileri** sitede bir alt klasöre koyun, örneğin `/projeler/bilgi-atlasi/`. Bütün yollar görelidir, ayar gerekmez.
