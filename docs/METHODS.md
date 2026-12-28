@@ -21,7 +21,7 @@ OpenAlex records with `language:tr`, type `dissertation` or `article`, and an ab
 Citation *counts* shown in lists are OpenAlex totals from all works, not only those on the map.
 
 ## Similarity
-Words are folded to ASCII and cut to six letters (a common shortcut for Turkish suffixes), weighted by TF-IDF, and reduced to 96 dimensions with a randomised SVD (LSA). Neighbours use 0.5 × LSA cosine + 0.8 × cosine of a 1,024-column count-sketch of the words. No language model is used yet.
+Words are folded to ASCII and cut to six letters (a common shortcut for Turkish suffixes), weighted by TF-IDF, and reduced to 96 dimensions with a randomised SVD (LSA). Neighbours use 0.5 × LSA cosine + 0.8 × cosine of a 1,024-column count-sketch of the words. No language model is used yet. Above 200,000 records neighbours are searched approximately and the 96 dimensions and topic centres come from a sample of 250,000 ([how, and how well](ARCHITECTURE.md)).
 
 ## Search
 BM25 over a compact inverted index (`dizin.py`, `web/arama.js`). Words are folded to ASCII and cut to five letters; a final b, d or g becomes p, t or k, so that "kitap" and "kitabı" meet. For each record the index holds all stems of the title (weight 4) and the OpenAlex keywords (weight 2), and the 24 most distinctive stems of the abstract (weight 0.6). It keeps no word order and no sentences.

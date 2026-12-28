@@ -41,7 +41,7 @@ Clean install check: an empty folder, a new virtual environment and the same raw
 | What | Result |
 |---|---|
 | Computation | 10 min 34 s to 17 min 18 s in five runs; texts only, 2 min |
-| Peak memory of the computation | 4.4 to 5.1 GB |
+| Peak memory of the computation | 4.4 to 5.1 GB; 3.5 GB since 0.10.1 |
 | Disk | page files 168 MB, public build without abstracts 133 MB (more than in 0.9.0: neighbours and references are stored with the titles) |
 
 
@@ -60,7 +60,7 @@ The 0.3 values are single frames, not medians. Before any level of detail, a fra
 Not measured: a discrete GPU, a real phone, or loading over the internet.
 
 ## Larger data: test of 28 December 2026
-To see whether the page itself would hold, every record was copied ten times (1,155,830 records; 150,000 invented rare words added to the dictionary). This is a load test, not real data: search quality, topics and the computation were not tested at that size. Same laptop, files served from the same computer.
+To see whether the page itself would hold, every record was copied ten times (1,155,830 records; 150,000 invented rare words added to the dictionary). This is a load test, not real data: search quality, topics and the computation were not part of this test. Same laptop, files served from the same computer.
 
 | | 0.9.0 | now, 115,583 records | now, 1,155,830 copies |
 |---|---|---|---|
@@ -73,9 +73,43 @@ To see whether the page itself would hold, every record was copied ten times (1,
 
 Start-up still grows with the record count, by 17 bytes per record. Loading over a real, slow connection was not measured.
 
+## Computing a larger map: test of 28 December 2026
+Up to 200,000 records every record is compared with every other. Above that, `2-hesapla.py` switches to three approximations; the words `yaklasik` and `kesin` on the command line force one or the other.
+
+1. **Neighbours** (`komsu.py`): records are grouped into cells of about 400. Each cell is compared with its nearest cells, about 20,000 records, and then with the neighbours of the neighbours found. The score is the same as in the exact search. Every run checks 1,000 records against the exact search and stores the share found as `isabet` in `ozet.json`.
+2. **Meaning space**: computed from a random sample of 250,000 records, then applied to all.
+3. **Topic centres**: found in the same sample; every record is then assigned to its nearest centre.
+
+**Real data, 115,583 records.** Below the limit the new code gives the same map as 0.10.0, byte for byte, except that words with equal scores in a topic name could change places between runs (one or two of 800 topics); their order is now fixed. For the comparison, the large-data path was forced, with a sample of 50,000:
+
+| | exact | large-data path |
+|---|---|---|
+| Neighbours that the exact search also finds, same vectors | 100 % | 98.5 % |
+| Neighbours in the same OpenAlex subfield | 0.740 | 0.742 |
+| Citing and cited work in the same topic | 0.210 | 0.214 |
+| Citing and cited work in the same region | 0.535 | 0.597 |
+| Citation length on the map ÷ distance of random pairs | 0.21 | 0.21 |
+
+So the map is about as good, but it is **not the same map**: only 64 % of the eight neighbours agree, mostly because the meaning space comes from a sample, and topics and region names change. Going above 200,000 records means naming the regions again.
+
+**Synthetic data, 1,109,000 records.** Titles and sentences of two real works from the same subfield were mixed, with two invented words per abstract. This tests speed and memory, not quality.
+
+| Step | Time |
+|---|---|
+| Reading, cleaning | 11 min |
+| Word counts | 5 min |
+| Search index and text files | 17 min |
+| Meaning space | 4 min |
+| Neighbours (96.9 % of the exact ones) | 17 min |
+| Topics, layout, page files | 8 min |
+| **Total** | **63 min** |
+
+Memory stayed below 9 GB except in the accuracy check, which briefly asked for 23 GB. That check was then rewritten to work in slices and measured alone at the same size (1.4 GB); the whole run was not repeated. Comparing all pairs at this size would take about ninety times as long as at 115,583 records.
+
 ## Where this design stops
 - **Connection path.** It needs all neighbours and vectors in the browser. At a million records that is 167 MB, too much for visitors, and `anlam.bin` (115 MB) exceeds the 25 MB file limit of some hosts. The path must then be split up or moved to a server.
-- **Computation.** `2-hesapla.py` compares every record with every other, so its time grows with the square of the count. It has not been run above 120,000 records.
+- **Computation.** Runs with 1.1 million synthetic records (see below), but needs about 9 GB of memory there. Real data of that size may contain far more different words than the synthetic set.
+- **Topics.** There are always 800. At a million records a topic holds about 1,150 works instead of 116; whether the map needs more topics or a second level is undecided.
 - Beyond roughly two million records the start-up file itself needs zoom tiles.
 
 ## Options for the next stage

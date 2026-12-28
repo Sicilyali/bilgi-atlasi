@@ -4,15 +4,18 @@
 
 Metin → TF-IDF → LSA (rastgele SVD) → k-ortalama konular → UMAP benzeri yerleşim. Yalnızca numpy kullanır.
 Kullanım: .venv/Scripts/python -I -X utf8 2-hesapla.py
+KESIN kayıttan sonra komşular yaklaşık aranır (komsu.py), anlam uzayı ve konu merkezleri ORNEK kayıttan çıkarılır; her kayıt yine
+haritada ve kendi konusundadır. "yaklasik" sözcüğü bu yolu küçük veride de açar, "kesin" kapatır.
 """
-import array, runpy, collections, functools, glob, gzip, html, itertools, json, pathlib, re, shutil, sys, time, unicodedata
+import array, runpy, collections, functools, gc, glob, gzip, html, itertools, json, pathlib, re, shutil, sys, time, unicodedata, zlib
 import numpy as np
 
 KOK = pathlib.Path(__file__).resolve().parent
 CIKTI = KOK / "veri" / "tam"   # sayfanın dosyalarını parca.py bundan üretir
 BOYUT, KONU, ANA, KOMSU = 96, 800, 28, 12
+KESIN, ORNEK = 200_000, 250_000
 rng = np.random.default_rng(2026)
-t0 = time.time()
+t0 = time.time(); gc.disable()   # döngülü nesne yok; milyonlarca kaydı tekrar tekrar taramak okumayı üç kat yavaşlatıyordu
 if "adlar" in sys.argv:   # yalnızca ana küme adlarını yeniden uygula
     ad = json.loads((KOK / "ana-adlar.json").read_text(encoding="utf-8")); y = CIKTI / "ozet.json"; o = json.loads(y.read_text(encoding="utf-8"))
     for a in o["ana"]: a["ad"], a["en"] = ad.get(a["iz"], [a["ad"]] * 2); print(a["iz"], "→", a["ad"])
@@ -145,6 +148,12 @@ def alan_no(r):
     if a in ("Engineering", "Computer Science", "Energy", "Materials Science", "Chemical Engineering"): return 0
     return 1   # toplum, ekonomi, işletme, psikoloji
 
+class Kayit:   # sözlük gibi okunur, sözlükten beş kat az yer tutar
+    __slots__ = "b oz yz k ks id doi ref anh c geri alindi d u yil tez at ac alan alt konu h y".split()
+    def __init__(s, **a):
+        for k, v in a.items(): setattr(s, k, v)
+    def __getitem__(s, k): return zlib.decompress(s.oz).decode() if k == "o" else getattr(s, k)   # özet bellekte sıkıştırılmış durur
+    def __setitem__(s, k, v): setattr(s, k, v)
 yaz("ham kayıtlar okunuyor")
 kayit, gorulen, kim = [], {}, {}   # kim: OpenAlex kimliği → sıra (yinelenenler tutulan kayda bağlanır)
 sayac = collections.Counter()
@@ -169,13 +178,14 @@ for f in (dosya[k] for k in sorted(dosya)):
         yz = [(temiz(y), *k) for (y, _), k in zip(r["yazar"], yk) if y]
         yz = [(a, *y[1:]) for y in yz if (a := ad_sirala(onar(y[0]), r["tez"]))]; ham_soz[True].update(w for y in yz for w in HARF.findall(y[0]))
         kk = kurum(r["kaynak"]); kurs = list(dict.fromkeys(k for _, i in r["yazar"] for x in i if (k := kurum(x)))) or ([kk] if kk else []); kur = kurs[0] if kurs else ""
-        kayit.append(dict(b=b, o=ozet, yz=yz, k=kur, ks=kurs, id=r["id"].rsplit("/", 1)[-1], doi=doi, ref=r.get("atif"), anh=r.get("anahtar") or [], c=r.get("cilt") or {}, geri=r.get("geri", False), alindi=r.get("alindi", ""), d="" if kk or "AVES" in r["kaynak"].upper() else temiz(r["kaynak"]), u=url,
-            yil=r["yil"], tez=r["tez"], at=r["at"], ac=r["acik"], alan=r["konu"][0], alt=r["konu"][1], konu=r["konu"][2]))
+        ortak = [sys.intern(x) for x in r["konu"][:3]]; c = r.get("cilt") or {}
+        kayit.append(Kayit(b=b, oz=zlib.compress(ozet.encode(), 1), yz=yz, k=kur, ks=kurs, id=r["id"].rsplit("/", 1)[-1], doi=doi, ref=None if r.get("atif") is None else array.array("q", [int(x[1:]) for x in r["atif"]]), anh=[sys.intern(x) for x in r.get("anahtar") or []], c=tuple(c.get(x) or "" for x in ("volume", "issue", "first_page", "last_page")), geri=r.get("geri", False), alindi=sys.intern(r.get("alindi", "")), d="" if kk or "AVES" in r["kaynak"].upper() else temiz(r["kaynak"]), u=url,
+            yil=r["yil"], tez=r["tez"], at=r["at"], ac=r["acik"], alan=ortak[0], alt=ortak[1], konu=ortak[2]))
 yazim = {o: yazim_say(c) for o, c in ham_soz.items()}
 # Harfi "?" olmuş başlıklar (Ö?retmen, Adana?da): sözcük, derlemdeki yaygın yazımından bulunur; tek ve açık bir aday yoksa olduğu gibi kalır
 sozluk = collections.Counter()
 for w, n in ham_soz[False].items(): sozluk[kucuk(w)] += n
-del ham_soz
+del ham_soz, gorulen
 def aday(w, yli):   # yli: aynı yazılarda i de y olmuştur (Müzyk E?ytymy)
     if w.count("?") > 4 or w.count("y") > 7 or len(w) < 4: return None
     x = re.sub(r"[gscouı]\?", lambda m: dict(zip("gscouı", "ğşçöüi"))[m[0][0]], w)   # eg?itim: işareti ayrı yazılmış harf
@@ -211,17 +221,18 @@ if "gruplar" in sys.argv:   # yalnızca alan renklerini yeniden uygula, sonra ad
     runpy.run_path(str(KOK / "adalar.py")); raise SystemExit
 # ---------- metin dosyaları: başlık, yazar, kurum, ayrıntı ----------
 kur = [k for k, _ in collections.Counter(k for r in kayit for k in r["ks"][:6]).most_common()]; ki = {k: i for i, k in enumerate(kur)}
-J = lambda ad, v: (CIKTI / ad).write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-def bin_yaz(ad, *d): (CIKTI / ad).write_bytes(b"".join(x.tobytes() for x in d))
+HEDEF = CIKTI   # tam hesap önce veri/tam.yeni içine yazar: yarıda kesilirse eski harita durur
+J = lambda ad, v: (HEDEF / ad).write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+def bin_yaz(ad, *d): (HEDEF / ad).write_bytes(b"".join(x.tobytes() for x in d))
 def kisalt(s, m=280): return s if len(s) <= m else s[:m].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
 def doi_ozet(d):   # web/arama.js içindeki doiOzet ile aynı (FNV-1a)
     h = 0x811c9dc5
     for b in d.lower().encode(): h = (h ^ b) * 0x01000193 & 0xffffffff
     return h
+def defter_yaz(): return runpy.run_path(str(KOK / "defter.py"))["yaz"]([r["id"] for r in kayit], time.strftime("%Y-%m-%d"), HEDEF)   # izlenen konular: kayıt veri kümesine ne zaman girdi
 def metin_yaz():
     bin_yaz("doi.bin", np.array([doi_ozet(r["doi"]) if r["doi"] else 0 for r in kayit], "<u4"))   # DOI ile arama; tam DOI ayrinti dosyasından doğrulanır
     bin_yaz("kimlik.bin", np.array([int(r["id"][1:]) for r in kayit], "<f8"))   # OpenAlex W numarası: kaydedilenler ve bağlantılar veri yenilenince de bozulmaz
-    global EKLENDI; EKLENDI = runpy.run_path(str(KOK / "defter.py"))["yaz"]([r["id"] for r in kayit], time.strftime("%Y-%m-%d"), CIKTI)   # izlenen konular: kayıt veri kümesine ne zaman girdi
     J("baslik.json", dict(b=[r["b"] for r in kayit], y=["; ".join(r["y"][:3]) + (" ve diğerleri" if len(r["y"]) > 3 else "") for r in kayit], k=[[ki[k] for k in r["ks"][:6]] for r in kayit]))
     # yazar tablosu: OpenAlex yazar kimliğiyle; kimliği olmayan yazar eşleştirilmez
     yt, yi, ym = [], {}, []
@@ -235,14 +246,14 @@ def metin_yaz():
     J("yazar.json", dict(yazar=yt, kayit=ym))
     for a in range(0, N, 200):
         J(f"ayrinti/{a//200}.json", [dict(o=kisalt(re.sub(r"^(öz|özet|abstract)[\s:.]+", "", onar(r["o"]), flags=re.I)), u=r["u"], d=r["d"], y=r["y"][:12], i=r["id"], a=r["anh"], n=None if r["ref"] is None else len(r["ref"]), **({"doi": r["doi"]} if r["doi"] else {}),
-            c=[r["c"].get(x) or "" for x in ("volume", "issue", "first_page", "last_page")]) for r in kayit[a:a+200]])
-    yaz("arama dizini: %d kök, %d gönderi" % runpy.run_path(str(KOK / "dizin.py"))["yaz"]([(r["b"], r["anh"], r["o"]) for r in kayit], katla, kucuk, CIKTI))
+            c=r["c"]) for r in kayit[a:a+200]])
+    yaz("arama dizini: %d kök, %d gönderi" % runpy.run_path(str(KOK / "dizin.py"))["yaz"](((r["b"], r["anh"], r["o"]) for r in kayit), katla, kucuk, HEDEF))
 if "metin" in sys.argv:   # yalnızca metinleri yeniden yaz; yerleşim, konular ve benzerlik değişmez
     o = json.loads((CIKTI / "ozet.json").read_text(encoding="utf-8")); eski = [r["i"] for q in range((o["n"] + 199) // 200) for r in json.loads((CIKTI / "ayrinti" / f"{q}.json").read_text(encoding="utf-8"))]
     assert eski == [r["id"] for r in kayit], "veri değişmiş, tam hesap gerekir"
-    metin_yaz(); o["kurum"] = kur; o["bilgi"]["eklendi"] = EKLENDI; J("ozet.json", o); yaz("metinler yazıldı"); PARCA(); raise SystemExit
+    metin_yaz(); o["kurum"] = kur; o["bilgi"]["eklendi"] = defter_yaz(); J("ozet.json", o); yaz("metinler yazıldı"); PARCA(); raise SystemExit
 # gerçek atıflar: yalnızca iki ucu da haritada olanlar çizilebilir
-atif = sorted({(i, j) for i, r in enumerate(kayit) for x in r["ref"] or [] if (j := kim.get("https://openalex.org/" + x)) is not None and j != i})
+atif = sorted({(i, j) for i, r in enumerate(kayit) for x in r["ref"] or [] if (j := kim.get(f"https://openalex.org/W{x}")) is not None and j != i}); del kim
 yaz(len(atif), "harita içi atıf;", sum(len(r["ref"] or []) for r in kayit), "toplam kaynakça kaydı;", sum(r["ref"] is not None for r in kayit), "kayıtta kaynakça alanı alındı")
 
 DUR = set(katla(x) for x in """ve bir ile bu icin olarak olan da de daha cok en gibi kadar sonra once ancak ise her hem veya ya ki ne o iki uc tum bazi gore uzerine uzerinde arasinda
@@ -255,7 +266,7 @@ the of and in to is was with for on by from an as are were this that study analy
 KEL = re.compile(r"[^\W\d_]{3,}")
 def kok(k): return sys.intern(k[:6])
 DURK = {kok(k) for k in DUR if len(k) >= 6} | {k for k in DUR if len(k) < 6}
-@functools.lru_cache(None)
+@functools.lru_cache(1_000_000)
 def kok_bul(w):
     k = katla(w)
     return kok(k) if k not in DUR and kok(k) not in DURK else None
@@ -264,29 +275,41 @@ def kelime(s):
         k = kok_bul(w)
         if k: yield k, w
 
-yuzey = collections.defaultdict(collections.Counter); belge = []; bkok = []
+yuzey = collections.defaultdict(collections.Counter); bkok = []; tno, tk, tn, boy = {}, array.array("i"), array.array("i"), array.array("i")   # terim numarası; kayıtların terimleri, sayıları, uzunlukları
 for r in kayit:
-    c = collections.Counter(); bk = []
+    c = collections.Counter(); bk = []; o = r["o"]
     en = dil(r["h"]) == "en"
     for k, w in kelime(r["h"]):
         c[k] += 3; bk.append(k)
         if not en: yuzey[k][kucuk(w)] += 1 if w.isupper() else 20   # COVID → covıd yanlışı: büyük harfli yazım yalnızca başka örnek yoksa belirler
-    if not (dil(r["o"]) == "en" and dil(r["h"]) == "tr"):
-        for k, _ in kelime(r["o"][:2500]): c[k] += 1
+    if not (dil(o) == "en" and dil(r["h"]) == "tr"):
+        for k, _ in kelime(o[:2500]): c[k] += 1
     for k, _ in kelime(" ".join(r["anh"])): c[k] += 1
     c["§" + r["alan"]] = 3; c["§§" + r["alt"]] = 3; c["§§§" + r["konu"]] = 2
-    belge.append(c); bkok.append(bk)
-df = collections.Counter(k for c in belge for k in c)
-terim = [k for k, n in df.items() if 8 <= n < .12 * N or (k[0] == "§" and n > 3)]
-ti = {k: i for i, k in enumerate(terim)}; V = len(terim)
-idf = np.array([np.log(N / df[k]) for k in terim], np.float32)
-sat, sut, deg = array.array('i'), array.array('i'), array.array('f')
-for i, c in enumerate(belge):
-    ix = [(ti[k], (1 + np.log(n)) * idf[ti[k]]) for k, n in c.items() if k in ti] or [(0, 1e-3)]
-    b = np.sqrt(sum(v * v for _, v in ix))
-    for j, v in ix: sat.append(i); sut.append(j); deg.append(v / b)
-sat, sut, deg = np.array(sat), np.array(sut), np.array(deg, np.float32)
-yaz(V, "terim,", len(deg), "değer")
+    for k, n in c.items(): tk.append(tno.setdefault(k, len(tno))); tn.append(n)
+    boy.append(len(c)); bkok.append(bk)
+yaz("sözcükler sayıldı")
+YENI = CIKTI.with_name("tam.yeni")
+if YENI.exists(): shutil.rmtree(YENI)
+(YENI / "ayrinti").mkdir(parents=True); HEDEF = YENI; metin_yaz()
+refli = np.array([r["ref"] is not None for r in kayit])
+for r in kayit: r.oz = r.yz = r.y = r.ref = r.anh = r.c = r.u = r.d = r.h = None   # bundan sonrası sayılarla sürer
+kok_bul.cache_clear(); yaz("metinler yazıldı")
+tk, tn, boy = (np.frombuffer(x, np.int32) for x in (tk, tn, boy))
+EN_AZ = max(8, N // 14000)   # terim sayısı veriyle birlikte büyümesin: sayfaya da iner
+df = np.bincount(tk).tolist(); terim = [k for k, j in tno.items() if EN_AZ <= df[j] < .12 * N or (k[0] == "§" and df[j] > 3)]; V = len(terim)
+idf = np.array([np.log(N / df[tno[k]]) for k in terim], np.float32)
+yer = np.full(len(tno), -1, np.int32); yer[[tno[k] for k in terim]] = np.arange(V)
+sut = yer[tk]; m = sut >= 0; sat = np.repeat(np.arange(N, dtype=np.int32), boy)[m]; sut, tn = sut[m], tn[m]; del tk, tno, m, yer
+deg = np.empty(len(sut), np.float32); kare = np.zeros(N)
+def agirlik(a): return (1 + np.log(tn[a:a+2**24])) * idf[sut[a:a+2**24]].astype(float)
+for a in range(0, len(sut), 2**24): kare += np.bincount(sat[a:a+2**24], agirlik(a) ** 2, N)
+bos = np.flatnonzero(kare == 0); kare[bos] = 1; kare = np.sqrt(kare)
+for a in range(0, len(sut), 2**24): deg[a:a+2**24] = agirlik(a) / kare[sat[a:a+2**24]]
+if len(bos): w = np.searchsorted(sat, bos); sat, sut, deg = np.insert(sat, w, bos), np.insert(sut, w, 0), np.insert(deg, w, 1)   # terimi kalmayan kayıt
+del tn, kare; yaz(V, "terim,", len(deg), "değer")
+YAKLASIK = "kesin" not in sys.argv and (N > KESIN or "yaklasik" in sys.argv)
+orn = np.sort(rng.choice(N, ORNEK, replace=False)) if YAKLASIK and N > ORNEK else None   # anlam uzayı ve konu merkezleri bu kayıtlardan
 
 def carp(ix, jx, v, X, n):
     """Seyrek çarpım: çıktı[ix] += v * X[jx]; ix sıralı."""
@@ -296,26 +319,40 @@ def carp(ix, jx, v, X, n):
         bas = np.flatnonzero(np.r_[True, np.diff(ix[a:b]) > 0])
         Y[ix[a:b][bas]] = np.add.reduceat(v[a:b, None] * X[jx[a:b]], bas, axis=0)
     return Y
-s2 = np.argsort(sut, kind="stable"); ts, tj, tv = sut[s2], sat[s2], deg[s2]
 A = lambda X: carp(sat, sut, deg, X, N)
+if orn is None: os_, oj, ov, ON = sat, sut, deg, N
+else: y_ = np.full(N, -1, np.int32); y_[orn] = np.arange(len(orn)); m = y_[sat] >= 0; os_, oj, ov, ON = y_[sat[m]], sut[m], deg[m], len(orn); del y_, m
+s2 = np.argsort(oj, kind="stable"); ts, tj, tv = oj[s2], os_[s2], ov[s2]; del s2
+Ao = lambda X: carp(os_, oj, ov, X, ON)
 At = lambda X: carp(ts, tj, tv, X, V)
 Q = rng.standard_normal((V, BOYUT + 12)).astype(np.float32)
-for _ in range(5): Q = np.linalg.qr(At(A(Q)))[0]
-_, _, W = np.linalg.svd(A(Q), full_matrices=False)
+for _ in range(5): Q = np.linalg.qr(At(Ao(Q)))[0]
+_, _, W = np.linalg.svd(Ao(Q), full_matrices=False); del os_, oj, ov, ts, tj, tv
 Vt = Q @ W[:BOYUT].T                               # terim vektörleri
 Z = A(Vt); Z /= np.linalg.norm(Z, axis=1, keepdims=True) + 1e-9
 yaz("LSA bitti")
 
 # ---------- komşular ve konular ----------
-kom = np.zeros((N, KOMSU), np.int32); ben = np.zeros((N, KOMSU), np.float32)
-# LSA geneli, taslak (count-sketch) ortak kelimeleri yakalar; ikisinin ortalaması daha isabetli
-sozcuk = np.array([k[0] != "§" for k in terim]); m = sozcuk[sut]
-K = np.zeros((N, 1024), np.float32); kova = rng.integers(0, 1024, V); isa = rng.choice([-1, 1], V).astype(np.float32)
-np.add.at(K, (sat[m], kova[sut[m]]), deg[m] * isa[sut[m]]); K /= np.linalg.norm(K, axis=1, keepdims=True) + 1e-9
-for a in range(0, N, 1000):
-    S = .5 * (Z[a:a+1000] @ Z.T) + .8 * (K[a:a+1000] @ K.T); S[np.arange(len(S)), np.arange(a, a+len(S))] = -1
-    p = np.argpartition(-S, KOMSU, axis=1)[:, :KOMSU]; v = np.take_along_axis(S, p, 1); o = np.argsort(-v, 1)
-    kom[a:a+1000] = np.take_along_axis(p, o, 1); ben[a:a+1000] = np.take_along_axis(v, o, 1)
+# LSA geneli, taslak (count-sketch) ortak kelimeleri yakalar; ikisinin birleşimi daha isabetli
+KM = runpy.run_path(str(KOK / "komsu.py")); taslak = KM["Taslak"](sat, sut, deg, V, N, np.array([k[0] != "§" for k in terim]), rng)
+def merkezle(X, k, r=np.random.default_rng(7)):   # hücreler: örnekten hızlı k-ortalama, sonra bütün kayıtlar
+    Y = X[r.choice(len(X), min(len(X), 100 * k), replace=False)]; C = Y[r.choice(len(Y), k, replace=False)]
+    for _ in range(12):
+        e = ata(Y, C)[0]; M = np.stack([np.bincount(e, Y[:, q], k) for q in range(Y.shape[1])], 1).astype(np.float32); b = np.linalg.norm(M, axis=1) < 1e-6; M[b] = Y[r.choice(len(Y), b.sum())]; C = M / np.linalg.norm(M, axis=1, keepdims=True)
+    return ata(X, C)[0], C
+def ata(X, C, haric=None):
+    """her satırın en yakın merkezi ve benzerliği, dilim dilim"""
+    e, v, d = np.empty(len(X), np.int64), np.empty(len(X), np.float32), 200_000 * KONU // max(KONU, len(C))
+    for a in range(0, len(X), d):
+        S = X[a:a+d] @ C.T
+        if haric is not None: S[np.arange(len(S)), haric[a:a+d]] = -1
+        e[a:a+d] = S.argmax(1); v[a:a+d] = S.max(1)
+    return e, v
+if YAKLASIK:
+    kom = KM["yaklasik"](Z, taslak, KOMSU, merkezle, yaz=yaz); q = np.sort(np.random.default_rng(11).choice(N, min(N, 1000), replace=False)); d = KM["kesin"](Z, taslak, KOMSU, q)
+    isabet = float(np.mean([len(set(a) & set(b)) / KOMSU for a, b in zip(kom[q].tolist(), d.tolist())])); yaz(f"yaklaşık komşular: {len(q)} kayıtlık örnekte kesin aramayla %{100 * isabet:.1f} aynı")
+else: kom = KM["kesin"](Z, taslak, KOMSU); isabet = 1.
+del sat, sut, deg, taslak; yaz("komşular bitti")
 
 def kort(X, k, w=None, tur=40):
     C = X[rng.choice(len(X), 1)]
@@ -328,7 +365,9 @@ def kort(X, k, w=None, tur=40):
         bos = np.linalg.norm(M, axis=1) < 1e-6; M[bos] = X[rng.choice(len(X), bos.sum())]
         C = M / np.linalg.norm(M, axis=1, keepdims=True)
     return (X @ C.T).argmax(1), C
-etk, C = kort(Z, KONU); say = np.bincount(etk, minlength=KONU)
+if orn is None: etk, C = kort(Z, KONU)
+else: C = kort(Z[orn], KONU)[1]; etk = ata(Z, C)[0]
+say = np.bincount(etk, minlength=KONU)
 ana, D = kort(C, ANA, np.sqrt(say).astype(np.float32))
 yaz("konular bitti, boyutlar", np.percentile(say, [0, 25, 50, 75, 100]))
 
@@ -344,7 +383,7 @@ def konu_adi(ids, n, ayirt=False):
     c = collections.Counter(k for i in ids for k in set(bkok[i]))
     puan = {k: m * np.log(N / dt[k]) ** 1.2 * (np.log(KONU / max(1, yaygin[k])) ** 1.5 if ayirt else 1) for k, m in c.items() if m > 1 and len(goster(k)) > 3}
     sec = []
-    for k in sorted(puan, key=puan.get, reverse=True):
+    for k in sorted(puan, key=lambda k: (-puan[k], k)):   # eşit puanda sıra çalıştırmaya göre değişmesin
         g = goster(k)
         if not any(katla(g)[:4] == katla(x)[:4] for x in sec) or not ayirt: sec.append(g)
         if len(sec) == n: break
@@ -389,7 +428,7 @@ for tur in range(900):
     X += F
     d = X[:, None] - X[None]; u = np.sqrt((d * d).sum(2)) + 1e-9; ust = np.clip((R[:, None] + R[None]) * (1.12 + .25 * (ana[:, None] != ana[None])) - u, 0, None); np.fill_diagonal(ust, 0)
     X += np.clip((d / u[..., None] * ust[..., None]).sum(1) * .35, -.05, .05)
-P = np.vstack([np.zeros((N, 2)), X, np.zeros((ANA, 2))]); G += N; hz = Z @ C.T; hz[np.arange(N), etk] = -1; iki = hz.argmax(1); yakin = hz.max(1) / (Z * C[etk]).sum(1).clip(.05)
+P = np.vstack([np.zeros((N, 2)), X, np.zeros((ANA, 2))]); G += N; iki, yakin = ata(Z, C, etk); yakin = yakin / (Z * C[etk]).sum(1).clip(.05)
 for h, u in enumerate(uye):
     m = len(u); aci = np.arctan2(*(X[iki[u]] - X[h]).T[::-1]) + rng.normal(0, .9, m)
     sira = np.argsort(-(Z[u] @ C[h]) + rng.normal(0, .05, m)); r = R[h] * np.sqrt((np.arange(m) + 2.5) / (m + 2))
@@ -408,26 +447,25 @@ yaz("yerleşim bitti", np.abs(P).max(0))
 # ---------- çıktı ----------
 grup = np.array([alan_no(r) for r in kayit], np.uint8)
 cog = lambda ids: int(np.bincount(grup[ids], minlength=8).argmax())
-if CIKTI.exists(): shutil.rmtree(CIKTI)
-(CIKTI / "ayrinti").mkdir(parents=True)
 bin_yaz("dugum.bin", P.astype("<f4"), kom[:, :8].astype("<u4"), etk.astype("<u2"), np.array([r["yil"] for r in kayit], "<u2"),
-        np.array([min(r["at"], 65535) for r in kayit], "<u2"), grup, np.array([r["tez"] + 2 * r["ac"] + 4 * r["geri"] + 8 * (r["ref"] is not None) for r in kayit], np.uint8))
+        np.array([min(r["at"], 65535) for r in kayit], "<u2"), grup, np.array([r["tez"] + 2 * r["ac"] + 4 * r["geri"] + 8 * int(x) for r, x in zip(kayit, refli)], np.uint8))
 at = np.array(atif, "<u4").reshape(-1, 2)
 bin_yaz("atif.bin", at)
 kel = [i for i, k in enumerate(terim) if k[0] != "§"]; T = Vt[kel] * idf[kel, None]; T = T / np.abs(T).max(1, keepdims=True).clip(1e-9) 
 buy = np.abs(Vt[kel] * idf[kel, None]).max(1).astype("<f4")
 bin_yaz("anlam.bin", buy, np.round(T * 127).astype(np.int8), np.round(np.clip(Z / .5, -1, 1) * 127).astype(np.int8))
-J("ozet.json", dict(n=N, bilgi=dict(sayac, atif=len(atif), kaynakcali=sum(r["ref"] is not None for r in kayit), alindi=max(r["alindi"] for r in kayit), hesap=time.strftime("%Y-%m-%d")), konu=[dict(ad=hub_ad[h], ana=int(ana[h]), say=int(say[h]), r=round(float(R[h]), 4), g=cog(uye[h])) for h in range(KONU)],
+J("ozet.json", dict(n=N, bilgi=dict(sayac, atif=len(atif), kaynakcali=int(refli.sum()), alindi=max(r["alindi"] for r in kayit), hesap=time.strftime("%Y-%m-%d"), eklendi=defter_yaz(), **({} if isabet == 1 else dict(isabet=round(isabet, 3)))), konu=[dict(ad=hub_ad[h], ana=int(ana[h]), say=int(say[h]), r=round(float(R[h]), 4), g=cog(uye[h])) for h in range(KONU)],
     ana=[dict(ad=ana_ad[a][0], en=ana_ad[a][1], iz=ana_iz[a], say=int(say[ana == a].sum()), g=cog(np.concatenate([uye[h] for h in np.flatnonzero(ana == a)]))) for a in range(ANA)],
     konubag=sorted({tuple(sorted((h, int(x)))) for h in range(KONU) for x in hk[h, :2]}), kurum=kur, terim=[terim[i] for i in kel], boyut=BOYUT, dilim=200))
-metin_yaz(); o = json.loads((CIKTI / "ozet.json").read_text(encoding="utf-8")); o["bilgi"]["eklendi"] = EKLENDI; J("ozet.json", o)
+if CIKTI.exists(): shutil.rmtree(CIKTI)
+YENI.rename(CIKTI)
 yaz("yazıldı", sum(f.stat().st_size for f in CIKTI.rglob("*.*")) // 1000, "KB")
 runpy.run_path(str(KOK / "adalar.py"))
 print(collections.Counter(r["k"] for r in kayit).most_common(12)); print(hub_ad[:12])
 for i in rng.choice(N, 6): print(kayit[i]["b"][:90], "→", [kayit[j]["b"][:60] for j in kom[i, :2]])
 
-if sys.platform == "win32":   # en yüksek bellek
+if sys.platform == "win32":   # en yüksek bellek; diske taşan da sayılır
     import ctypes, ctypes.wintypes as wt
     class Olcum(ctypes.Structure): _fields_ = [("cb", wt.DWORD), ("f", wt.DWORD)] + [(x, ctypes.c_size_t) for x in "tepe is_ a b c d e g".split()]
     o = Olcum(); o.cb = ctypes.sizeof(o); ctypes.windll.kernel32.GetCurrentProcess.restype = wt.HANDLE
-    ctypes.windll.psapi.GetProcessMemoryInfo(wt.HANDLE(ctypes.windll.kernel32.GetCurrentProcess()), ctypes.byref(o), o.cb); yaz("en yüksek bellek", o.tepe // 2**20, "MB")
+    ctypes.windll.psapi.GetProcessMemoryInfo(wt.HANDLE(ctypes.windll.kernel32.GetCurrentProcess()), ctypes.byref(o), o.cb); yaz("en yüksek bellek", o.g // 2**20, "MB")

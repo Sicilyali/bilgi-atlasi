@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.1 beta (2026-12-28)
+Prepares the computation for much larger data. The page, the data and the current map do not change; nothing has to be replaced or recomputed.
+- **Approximate neighbours above 200,000 records:** the time no longer grows with the square of the count. 1.1 million synthetic records took 63 minutes on the author's laptop. On the real data the approximate search finds 98.5 % of the exact neighbours: [details](docs/ARCHITECTURE.md).
+- **Less memory:** 3.5 GB instead of more than 5 GB for the current data.
+- An interrupted computation no longer leaves a half-written map: the old one stays until the new one is complete.
+- Topic names no longer depend on chance when two words score the same.
+
 ## 0.10.0 beta (2026-12-28)
 Prepares the page for much larger data. No new features. Run `parca.py` once (the map is not computed again), then replace all page files together.
 - **Smaller start:** 2.4 MB instead of 22 MB. Titles, search index, authors and links now load in pieces, when they are needed.

@@ -1,6 +1,6 @@
 # Installation
 
-Requirements: Python 3.11+, NumPy, a browser with WebGL 2, about 5 GB of free memory for the full computation. No account, database or GPU is needed.
+Requirements: Python 3.11+, NumPy, a browser with WebGL 2, about 4 GB of free memory for the full computation. No account, database or GPU is needed.
 
 ```
 python -m venv .venv

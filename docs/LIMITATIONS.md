@@ -53,5 +53,5 @@ Bilgi Atlası is **experimental / beta** software.
 - The map needs WebGL 2. Without it, research, list and library still work.
 - An export holds at most 500 records. In a Markdown export of many records, links point to notes that exist only if you exported those records too.
 - The map canvas is not readable by screen readers; the list view shows the same records.
-- `2-hesapla.py` needs about 5 GB of free memory for 120,000 records.
+- `2-hesapla.py` needs about 4 GB of free memory for 120,000 records and about 9 GB for a million. Above 200,000 records neighbours are approximate; a few percent of the nearest works are missed ([measurements](ARCHITECTURE.md)).
 - Results are not guaranteed to be identical on another computer or NumPy version, although the random seed is fixed.
