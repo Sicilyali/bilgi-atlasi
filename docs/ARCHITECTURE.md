@@ -71,7 +71,7 @@ To see whether the page itself would hold, every record was copied ten times (1,
 | Frame while moving | – | – | mostly under 30 ms, up to about 100 ms when many lines are in view |
 | Files for the first connection path (0.10; since reduced, see below) | 15 MB | 20 MB | 167 MB |
 
-Start-up still grows with the record count, by 17 bytes per record. Loading over a real, slow connection was not measured.
+Start-up still grows with the record count, by 17 bytes per record. For a slow connection, see the last test below.
 
 ## Computing a larger map: test of 28 December 2026
 Up to 200,000 records every record is compared with every other. Above that, `2-hesapla.py` switches to three approximations; the words `yaklasik` and `kesin` on the command line force one or the other.
@@ -114,14 +114,22 @@ The path used to need every neighbour, vector and author in the browser. Now `pa
 | Link data for the first path, median | 20 MB | 2.5 MB | 14 MB (before: 167 MB) |
 | One path in ten needs more than | 20 MB | 4 MB | 26 MB |
 | Pieces, median | 4 files | about 140 | 487 |
-| Rounds of requests, median | 1 | 16 to 24 | 91 |
+| Rounds of requests, median (since reduced, see below) | 1 | 16 to 24 | 91 |
 
-The next path reuses the pieces already loaded. In the tenfold network every record was copied ten times and the links were spread at random over the copies, so it tests size, not quality. Against the 0.10 code, 250 random pairs gave the same chain in 243 cases; in the others the cost was at most 0.1 % higher, from rounding, or lower, because the old search looked at each author only once. Files were served from the same computer; the delay of the extra rounds over a real connection was not measured.
+The next path reuses the pieces already loaded. In the tenfold network every record was copied ten times and the links were spread at random over the copies, so it tests size, not quality. Against the 0.10 code, 250 random pairs gave the same chain in 243 cases; in the others the cost was at most 0.1 % higher, from rounding, or lower, because the old search looked at each author only once. Files were served from the same computer.
+
+**Fewer rounds, and a simulated slow connection.** Each round used to look only at the front of the queue, whose pieces were mostly there already. It now takes the 32 nearest missing pieces of the whole queue. On 120 random pairs this needs 6 rounds instead of 23 (median; one in ten: 9 instead of 57) with the same paths and the same amount of data. Measured in a Chromium browser against a local server with 150 ms delay per request and 4 Mbit/s; single runs, not a real connection:
+
+| | before | after |
+|---|---:|---:|
+| Page ready | 3.5 s | 3.4 s |
+| First search, a few seconds after the page is ready | 6.2 s | 4.8 s |
+| Opening a link to one long path, until the path shows | over 20 s | 12.4 s |
 
 Tried and dropped: landmark distances (only about 30 % fewer records to read), steering by a table of topic distances (fewer pieces, but paths typically 10 to 25 % more expensive), and stopping early (other, more expensive chains in some cases).
 
 ## Where this design stops
-- **Connection path.** At a million records one path loads about 14 MB, one in ten more than 26 MB, in some ninety rounds of requests (see above). Usable, but slow on a mobile connection.
+- **Connection path.** At a million records one path loads about 14 MB, one in ten more than 26 MB, in some ninety rounds of requests before the change below; not measured again. Usable, but slow on a mobile connection.
 - **Computation.** Runs with 1.1 million synthetic records (see below), but needs about 9 GB of memory there. Real data of that size may contain far more different words than the synthetic set.
 - **Topics.** There are always 800. At a million records a topic holds about 1,150 works instead of 116; whether the map needs more topics or a second level is undecided.
 - Beyond roughly two million records the start-up file itself needs zoom tiles.

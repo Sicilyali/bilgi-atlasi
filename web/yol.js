@@ -41,8 +41,10 @@ export async function yolBul(V, a, b, turler = new Set(TURLER), kacin = new Set(
     if (!A.y.bas || !B.y.bas || A.y.bas[0] + B.y.bas[0] >= en) break;   // bundan sonra bulunacak hiçbir yol daha ucuz olamaz
     const t = A.y.bas[0] <= B.y.bas[0] ? A : B, o = t === A ? B : A, q = parca(t.y.bas[1]);
     if (!V.hazir(q)) {   // sıradaki kayıtların eksik parçaları da birlikte istenir
-      const l = new Set([q]); for (let k = 0; k < 64 && l.size < TOPLU; k++) for (const y of [t.y.h, o.y.h]) if (y[k] && l.size < TOPLU && !V.hazir(parca(y[k][1]))) l.add(parca(y[k][1]));
-      await V.yukle([...l]); if (birak()) return; continue;
+      const g = new Map([[q, -1]]), ust = en - (A.y.bas[0] + B.y.bas[0]);   // ust: bundan uzaktaki kayda sıra gelmez
+      for (const y of [A.y, B.y]) for (const [u, i] of y.h) { const p = parca(i); if (u - y.bas[0] < ust && !(g.get(p) <= u) && !V.hazir(p)) g.set(p, u); }
+      const l = [...g].sort((x, y) => x[1] - y[1]).slice(0, TOPLU).map(x => x[0]);
+      await V.yukle(l); if (birak()) return; continue;
     }
     const [u, i] = t.y.al(), k = baglar(V.hazir(q), Math.min(V.boy, V.n - q * V.boy), i - q * V.boy, i), kendi = i === a || i === b ? 0 : k.ara + (kacin.has(i) ? 6 : 0); t.bit.set(i, kendi); bulus(i, kendi);
     const t0 = u + (i === t.x ? 0 : kendi);

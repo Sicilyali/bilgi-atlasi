@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırmaya başla: arama sonucunu okunacak öbeklere ayırır. Sayfadan bağımsızdır, test/arastir.mjs dener.
-import { enIyi } from './arama.js?v=43';
+import { enIyi } from './arama.js?v=44';
 export const HAVUZ = 100, YAKIN = 5;   // öbekler en ilgili 100 kayıttan kurulur; "yakın tarihli" son beş yıldır
 
 // puan: kayıt başına ilgi; H: { YIL, KONU, tez(i), alinan(i): veri kümesi içinde kaç çalışma atıf yapıyor, sonYil }

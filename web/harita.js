@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırma haritası: bağımlılıksız WebGL2 zihin haritası
-import { EN } from './dil.js?v=43';
-import { DUR, katla, duzle, ara as puanAra, sirala, enIyi, neden, sozlukAc, ileriCoz, kokle, kimlikAra, doiOzet } from './arama.js?v=43';
-import { listeOku, listeYaz, dosyaYap, dosyaEkle, klasorleri, klasorAdi, cikar, notYaz, adDegis, kaydetL, tabloyaEkle, hucreYaz, konuAdi, DURUMLAR, SUTUNLAR, NOT_UZUN, AD_UZUN, HUCRE_UZUN } from './liste.js?v=43';
-import { grupla, yazarSay, yeniler, YAKIN } from './arastir.js?v=43';
-import { csvYap, xlsxYap } from './tablo.js?v=43';
-import { yolBul, TURLER, ZAYIF } from './yol.js?v=43';
+import { EN } from './dil.js?v=44';
+import { DUR, katla, duzle, ara as puanAra, sirala, enIyi, neden, sozlukAc, ileriCoz, kokle, kimlikAra, doiOzet } from './arama.js?v=44';
+import { listeOku, listeYaz, dosyaYap, dosyaEkle, klasorleri, klasorAdi, cikar, notYaz, adDegis, kaydetL, tabloyaEkle, hucreYaz, konuAdi, DURUMLAR, SUTUNLAR, NOT_UZUN, AD_UZUN, HUCRE_UZUN } from './liste.js?v=44';
+import { grupla, yazarSay, yeniler, YAKIN } from './arastir.js?v=44';
+import { csvYap, xlsxYap } from './tablo.js?v=44';
+import { yolBul, TURLER, ZAYIF } from './yol.js?v=44';
 const $ = s => document.querySelector(s), kok = document.documentElement;
 const KOYU = ['#4de0f5', '#f7cf74', '#58e294', '#ee79c4', '#9d7dfa', '#f68c85', '#b4ea66', '#6b9ff6'];
 const ACIK = ['#0a7f95', '#946200', '#11804a', '#b02a80', '#6b45d0', '#bd3f35', '#4f7d0a', '#2b61c4'];
@@ -26,9 +26,15 @@ try { koyu = localStorage.getItem('harita-tema') !== 'acik'; } catch { }
 
 // ---------- veri ----------
 const bekle = ms => new Promise(r => setTimeout(r, ms));
-const al = async (u, t, yine = 1) => { try { const r = await fetch('veri/' + u + (O ? '?s=' + O.surum : ''), O ? {} : { cache: 'no-cache' }); if (!r.ok) throw Error(u + ' ' + r.status); return await r[t](); } catch (h) { if (!yine) throw h; await bekle(700); return al(u, t, yine - 1); } };   // geçici kopmada bir kez daha dener; veri değişince adres de değişir, eski parça önbellekten gelmez
+const al = async (u, t, yine = 1, izle) => { try { const r = await fetch('veri/' + u + (O ? '?s=' + O.surum : ''), O ? {} : { cache: 'no-cache' }); if (!r.ok) throw Error(u + ' ' + r.status); return izle && r.body ? await akis(r, izle) : await r[t](); } catch (h) { if (!yine) throw h; await bekle(700); return al(u, t, yine - 1, izle); } };   // geçici kopmada bir kez daha dener; veri değişince adres de değişir, eski parça önbellekten gelmez
+const akis = async (r, izle) => { const o = r.body.getReader(), l = []; let n = 0; for (;;) { const { done, value } = await o.read(); if (done) return new Blob(l).arrayBuffer(); l.push(value); izle(n += value.length); } };
+// veri inerken sayfa kullanılabilir görünür: bölüm şimdiden seçilir, o sırada gönderilen arama veri gelince başlar
+{ const p = new URLSearchParams(location.hash.slice(1)), m = p.get('m'); kok.dataset.mod = m === 'arastir' || m === 'kitap' ? m : location.hash ? 'harita' : 'arastir'; if (kok.dataset.mod !== 'harita') kok.dataset.gorunum = 'liste'; }
+let erken = null; const erkenAl = e => { if (e.type === 'keydown' && (e.target.id !== 'konu' || e.key !== 'Enter' || e.shiftKey || e.isComposing)) return; e.preventDefault(); erken = e.target.form || e.target; $(erken.id === 'ara' ? '#durum' : '#ardurum').textContent = _('Veri iniyor; aramanız birazdan başlayacak.'); };
+for (const t of ['submit', 'keydown']) document.addEventListener(t, erkenAl);
 let O, bin;
-try { O = await al('ozet.json', 'json'); bin = await al('dugum.bin', 'arrayBuffer'); }
+try { O = await al('ozet.json', 'json'); const boy = (O.n + O.konu.length + O.ana.length) * 8 + O.n * 9; let son = 0;
+  bin = await al('dugum.bin', 'arrayBuffer', 1, n => { const y = Math.min(80, Math.floor(5 * n / boy) * 20); if (y > son && !erken) $('#durum').textContent = _('Harita yükleniyor, %{n}', { n: son = y }); }); }
 catch (h) { $('#durum').textContent = _('Harita verisi yüklenemedi. Bağlantınızı denetleyip sayfayı yenileyin.'); throw h; }
 const N = O.n, K = O.konu.length, A = O.ana.length, T = N + K + A;
 if (O.bicim !== 2 || bin.byteLength !== T * 8 + N * 9) { $('#durum').textContent = _('Harita dosyaları birbirini tutmuyor. Sayfayı yenileyin; düzelmezse klasörün tamamı yeniden kopyalanmalı.'); throw Error('veri uyuşmuyor'); }
@@ -285,7 +291,9 @@ async function ara(m) {
 // ---------- liste ----------
 const altyazi = i => [_(tez(i) ? 'Tez' : 'Makale'), YIL[i], O.kurum[kurumu(i)[0]], ATIF[i] ? _('{n} atıf', { n: tr.format(ATIF[i]) }) : null].filter(Boolean).join(', ');
 const ogeYap = i => el('button', { type: 'button', 'data-i': i, className: 'oge' + (i === s.sec ? ' secili' : ''), ...(i === s.sec && { 'aria-current': 'true' }), r: RENK[GRUP[i]], onclick: e => { sec(i, true); if (!e.detail) kartaGec(i); else donus = -1; }, onmouseenter: () => ustu(i), onmouseleave: () => ustu(-1) }, el('i'), el('span', {}, el('b', { textContent: adi(i) }), el('small', { textContent: altyazi(i) })));
-const oge = i => { const e = ogeYap(i); if (!kyt(i)) { const [b, k] = e.lastChild.children; b.className = 'bekler'; getir([i]).then(() => { b.className = ''; b.textContent = adi(i); k.textContent = altyazi(i); }, h => { console.warn(h); b.textContent = _('Başlık yüklenemedi'); }); } return e; };   // başlığı henüz inmediyse yeri durur, gelince dolar
+const doldur = e => { const i = +e.dataset.i, [b, k] = e.lastChild.children; getir([i])?.then(() => { b.className = ''; b.textContent = adi(i); k.textContent = altyazi(i); }, h => { console.warn(h); b.textContent = _('Başlık yüklenemedi'); }) ?? (b.className = '', b.textContent = adi(i), k.textContent = altyazi(i)); };
+const GOZ = new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting) { GOZ.unobserve(x.target); doldur(x.target); } }, { rootMargin: '400px', scrollMargin: '400px' });
+const oge = i => { const e = ogeYap(i); if (!kyt(i)) { e.lastChild.firstChild.className = 'bekler'; GOZ.observe(e); } return e; };   // başlığı henüz inmediyse yeri durur; ekrana yaklaşınca iner
 const kartaGec = i => { donus = i; $('#kart').focus({ preventScroll: true }); }; let donus = -1;   // klavyeyle açıldıysa hangi kayda dönülecek
 const sekmeIsaret = () => document.querySelectorAll('[role=tab]').forEach(t => { const v = t.id === 's-' + s.sekme; t.setAttribute('aria-selected', v); t.tabIndex = v ? 0 : -1; if (v) $('#icerik').setAttribute('aria-labelledby', t.id); });
 function sekme(a) { s.sekme = a; s.sinir = 60; sekmeIsaret(); if (mobil() && a !== 'gorunum') panelAc(true); listele(); $('#icerik').scrollTop = 0; }
@@ -471,7 +479,8 @@ async function yolAc(a, b, tur = new Set(TURLER), no = 0, gitsin = true) {
   modAc('harita'); const bu = { a, b, tur, no, l: null, durum: 'Yol aranıyor' }, once = s.yol; s.yol = bu; s.sec = s.ust = s.yazar = donus = -1; $('#yolbar').hidden = true; if (s.gor !== 'ag') $('[data-gor=ag]').click(); if (mobil()) panelAc(false); yolKart(); boya(); listeIsaret();
   try {
     const gor = new Set(), kacin = new Set(); let l; for (let q = 0; q <= no; q++) { l = await yolBul(YOLV, a, b, tur, kacin, () => s.yol !== bu); if (s.yol !== bu) return; const k = l?.map(x => x.i).join(); if (!l || gor.has(k)) { if (q) { bildir(_('Başka yol bulunamadı.')); s.yol = once?.l ? once : null; if (s.yol) { yolKart(); boya(); adresYaz(); } else yolAc(a, b, tur); return; } break; } gor.add(k); l.slice(1, -1).forEach(x => kacin.add(x.i)); }
-    await getir(l ? l.map(x => x.i) : [a, b]); if (l) await Promise.all(l.slice(1).map(async (x, q) => { x.yad = x.yazar != null ? (await yazarAl(x.yazar)).ad : ''; if (x.tur === 'benzer') x.soz = await ortakSoz(l[q].i, x.i).catch(() => []); })); if (s.yol !== bu) return;
+    await getir(l ? l.map(x => x.i) : [a, b]); if (l) await Promise.all(l.slice(1).map(async (x, q) => { x.yad = x.yazar != null ? (await yazarAl(x.yazar)).ad : ''; })); if (s.yol !== bu) return;
+    l?.forEach((x, q) => { if (x.tur === 'benzer') ortakSoz(l[q].i, x.i).catch(() => []).then(z => { x.soz = z; if (x.yer) x.yer.textContent = sozYazi(x); }); });   // yol hemen gösterilir, açıklaması ardından dolar
     bu.l = l; bu.durum = l ? '' : 'Seçilen bağ türleriyle bu iki çalışma arasında yol yok.';
   } catch (h) { console.error(h); if (s.yol !== bu) return; bu.durum = 'Yol verisi yüklenemedi. Yeniden deneyin.'; }
   if (s.sec < 0) { yolKart(); $('#kart').focus({ preventScroll: true }); } boya(); if (bu.l && gitsin) sigdir(bu.l.map(x => x.i), true); adresYaz();
@@ -483,13 +492,14 @@ async function ortakSoz(i, j) {
   const X = ARAMA.dizin, say = w => X.sik[X.no.get(kokle(w))] ?? N;   // kaç kaydın dizininde geçtiği
   return [...a.keys()].filter(w => b.has(w)).map(w => [w, say(w)]).filter(x => x[1] < N * .08).sort((x, y) => x[1] - y[1]).slice(0, 3).map(x => a.get(x[0]));
 }
+const sozYazi = x => !x.soz ? _('Ortak sözcüklere bakılıyor') : x.soz.length ? _('Ortak sözcükler: {s}', { s: x.soz.join(', ') }) : _('Başlık ve özetteki sözcükler benziyor.');
 function yolKart() {
   const y = s.yol, k = $('#kart'), l = y.l, d = (m, f, o = {}) => el('button', { type: 'button', textContent: _(m), onclick: f, ...o }); k.hidden = false; k.scrollTop = 0;
   const neden = (x, q) => {
     const o = l[q].i, zay = x.guc < ZAYIF, p = (...c) => el('div', { className: 'bagi b-' + x.tur }, ...c.filter(Boolean).map((m, n) => el(n ? 'small' : 'b', { textContent: m })));
     if (x.tur === 'atif') return p(_('Gerçek atıf'), _(kaynakca(o).includes(x.i) ? 'Üstteki çalışma alttakini kaynak gösteriyor.' : 'Alttaki çalışma üsttekini kaynak gösteriyor.'));
     if (x.tur === 'yazar') return p(_('Ortak yazar: {a}', { a: x.yad }), zay && _('Konuları uzak; aynı adlı iki kişi karışmış olabilir.'));
-    return p(_('Hesaplanan benzerlik'), x.soz?.length ? _('Ortak sözcükler: {s}', { s: x.soz.join(', ') }) : _('Başlık ve özetteki sözcükler benziyor.'), zay && _('Zayıf bağ.'));
+    const e = p(_('Hesaplanan benzerlik'), sozYazi(x), zay && _('Zayıf bağ.')); x.yer = e.children[1]; return e;
   };
   const say = t => l.filter(x => x.tur === t).length, AD = { atif: 'Atıf', yazar: 'Ortak yazar', benzer: 'Benzerlik' };
   k.replaceChildren(...[ustBolum(GRUP[y.a], _('Bağlantı yolu')), el('h2', { textContent: l ? _('{n} adımda bağlanıyor', { n: l.length - 1 }) : _(y.durum) }),
@@ -594,7 +604,7 @@ async function arastir() {
 }
 document.querySelectorAll('nav [data-mod]').forEach(b => b.onclick = () => modAc(b.dataset.mod, true)); document.querySelectorAll('[data-nasil]').forEach(b => b.onclick = () => { nasilAc(b.dataset.nasil); $('#konu').focus(); adresYaz(); });
 $('#konuform').onsubmit = e => { e.preventDefault(); arastir(); }; $('#konu').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && s.nasil === 'konu') { e.preventDefault(); arastir(); } };
-$('#konu').onfocus = () => { hazirla().catch(() => { }); };   // yazmaya başlanınca dizin arkada iner
+$('#konu').onfocus = $('#sorgu').onfocus = () => { hazirla().catch(() => { }); };   // yazmaya başlanınca dizin arkada iner
 $('#ornek').append(...ORNEK.map(m => dug(_(m), () => { $('#konu').value = _(m); arastir(); }, { className: 'klasor' })));
 
 // ---------- künye ve dışa aktarma ----------
@@ -721,5 +731,7 @@ async function adresAc(adr, ilk) {
     if (i1 >= 0) await sec(i1, true); else if (s0) bildir(_(eski ? 'Bu bağlantı eski bir sürümden; gösterdiği kayıt bulunamıyor. Çalışmayı başlığıyla arayın.' : 'Bağlantıdaki kayıt bu haritada yok.'));
   } catch (h) { console.error(h); if (!sonra()) bildir(_('Harita verisi yüklenemedi. Bağlantınızı denetleyip sayfayı yenileyin.')); } finally { if (!sonra()) { gezi = 0; simdi = null; adresYaz(); } }
 }
-eskiListe().catch(h => console.error(h)).then(kayitCoz); await adresAc(adr, true);
+for (const t of ['submit', 'keydown']) document.removeEventListener(t, erkenAl); if (erken) { adr.delete('a'); adr.delete('q'); $('#ardurum').textContent = ''; }
+eskiListe().catch(h => console.error(h)).then(kayitCoz); await adresAc(adr, true); erken?.requestSubmit();
+if (s.mod === 'arastir' && !navigator.connection?.saveData) hazirla().catch(() => { });   // arama sözlükleri kullanıcı konusunu yazarken iner
 kok.dataset.hazir = '1'; performance.mark('hazir');

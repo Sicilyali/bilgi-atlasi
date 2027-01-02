@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.3 beta (2027-01-02)
+Shorter waits on a slow connection. No new features and no new data files: coming from 0.10.2, replace all page files together and run nothing. [Measurements](docs/ARCHITECTURE.md).
+- **Connection path:** the search asks for more useful pieces at once: 6 rounds of requests instead of 23 (median), with the same paths and the same amount of data. The path appears first; its shared words follow.
+- **First search:** the search dictionaries (0.6 MB) load quietly once the research screen is ready, unless the browser asks to save data.
+- A search sent while the page is still loading is no longer lost; it starts when the data is there.
+- Lists load titles only for the rows near the screen.
+- While loading, the page shows the right section, its texts and the progress. On phones the loading message no longer covers the buttons.
+- `.env.example` no longer says that a `.env` file is read.
+
 ## 0.10.2 beta (2027-01-02)
 - **Lighter connection path:** the first path loads about 2.5 MB of links instead of 20 MB. Paths are as good as before: still the cheapest one, and the same chain in 243 of 250 test pairs. The page files take 15 MB less disk space. [Measurements](docs/ARCHITECTURE.md).
 - Run `parca.py` once (the map is not computed again), then replace all page files together.
