@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırma haritası: bağımlılıksız WebGL2 zihin haritası
-import { EN } from './dil.js?v=42';
-import { DUR, katla, duzle, ara as puanAra, sirala, enIyi, neden, sozlukAc, ileriCoz, kokle, kimlikAra, doiOzet } from './arama.js?v=42';
-import { listeOku, listeYaz, dosyaYap, dosyaEkle, klasorleri, klasorAdi, cikar, notYaz, adDegis, kaydetL, tabloyaEkle, hucreYaz, konuAdi, DURUMLAR, SUTUNLAR, NOT_UZUN, AD_UZUN, HUCRE_UZUN } from './liste.js?v=42';
-import { grupla, yazarSay, yeniler, YAKIN } from './arastir.js?v=42';
-import { csvYap, xlsxYap } from './tablo.js?v=42';
-import { agKur, yolBul, TURLER, ZAYIF } from './yol.js?v=42';
+import { EN } from './dil.js?v=43';
+import { DUR, katla, duzle, ara as puanAra, sirala, enIyi, neden, sozlukAc, ileriCoz, kokle, kimlikAra, doiOzet } from './arama.js?v=43';
+import { listeOku, listeYaz, dosyaYap, dosyaEkle, klasorleri, klasorAdi, cikar, notYaz, adDegis, kaydetL, tabloyaEkle, hucreYaz, konuAdi, DURUMLAR, SUTUNLAR, NOT_UZUN, AD_UZUN, HUCRE_UZUN } from './liste.js?v=43';
+import { grupla, yazarSay, yeniler, YAKIN } from './arastir.js?v=43';
+import { csvYap, xlsxYap } from './tablo.js?v=43';
+import { yolBul, TURLER, ZAYIF } from './yol.js?v=43';
 const $ = s => document.querySelector(s), kok = document.documentElement;
 const KOYU = ['#4de0f5', '#f7cf74', '#58e294', '#ee79c4', '#9d7dfa', '#f68c85', '#b4ea66', '#6b9ff6'];
 const ACIK = ['#0a7f95', '#946200', '#11804a', '#b02a80', '#6b45d0', '#bd3f35', '#4f7d0a', '#2b61c4'];
@@ -51,7 +51,7 @@ async function kimlikCoz(l) {   // numaraların kayıtlarını bulur; parçalar 
   const g = new Map(); for (const k of new Set(l)) if (!/^W\d+$/.test(k)) YOK.add(k); else if (!kimlik.has(k) && !YOK.has(k)) { const w = +k.slice(1); let a = 0, b = O.kimlik.length; while (b - a > 1) { const o = a + b >> 1; O.kimlik[o] <= w ? a = o : b = o; } g.has(a) ? g.get(a).push(k) : g.set(a, [k]); }
   await Promise.all([...g].map(async ([q, ks]) => { const h = await kimlikParca(q), n = h.byteLength / 12, W = new Float64Array(h, 0, n), I = new Uint32Array(h, 8 * n); for (const k of ks) { const w = +k.slice(1); let a = 0, b = n; while (a < b) { const o = a + b >> 1; W[o] < w ? a = o + 1 : b = o; } W[a] === w ? (kimlik.set(k, I[a]), TERS.set(I[a], k)) : YOK.add(k); } }));
 }
-let ATB; const atifYukle = birKez(async () => { ATB = new Uint32Array(await al('atif.bin', 'arrayBuffer')); atifKur(); });   // [atıf yapan, atıf alan] çiftleri: atıf görünümü ve bağlantı yolu
+let ATB; const atifYukle = birKez(async () => { ATB = new Uint32Array(await al('atif.bin', 'arrayBuffer')); atifKur(); });   // [atıf yapan, atıf alan] çiftleri: atıf görünümü
 let BAG; const bagYukle = birKez(async () => { BAG = new Uint32Array(await al('bag.bin', 'arrayBuffer')); cizgiKur(); });   // en yakın iki komşu: benzerlik çizgileri
 let KUR; const kurumYukle = birKez(async () => { const b = await al('kurum.bin', 'arrayBuffer'), n = new Uint8Array(b, 0, N), y = new Uint32Array(N + 1); for (let i = 0; i < N; i++) y[i + 1] = y[i] + n[i]; KUR = { y, l: new Uint32Array(b, N + 3 & ~3) }; });   // kurum süzgeci ve sayılar
 const kurumda = (i, k) => { for (let q = KUR.y[i]; q < KUR.y[i + 1]; q++) if (KUR.l[q] === k) return true; return false; };
@@ -459,7 +459,7 @@ async function kartYenile() {
 }
 
 // ---------- iki kayıt arasında yol ----------
-const yolAg = birKez(async () => { const [b, k, y] = await Promise.all([al('anlam.bin', 'arrayBuffer'), al('komsu.bin', 'arrayBuffer'), al('yazarlik.bin', 'arrayBuffer'), atifYukle(), hazirla()]); return agKur({ n: N, kom: new Uint32Array(k), atb: ATB, yazar: { b: new Uint32Array(y, 0, N + 1), l: new Uint32Array(y, 4 * N + 4) }, anlam: new Int8Array(b, (4 + O.boyut) * O.terim.length), boyut: O.boyut }); });
+const YOLP = [], yolParca = parcaOnbellek(async q => { YOLP[q] = await al(`yol/${q}.bin`, 'arrayBuffer'); }), YOLV = { n: N, boy: O.dilimYol, hazir: q => YOLP[q], yukle: l => Promise.all(l.map(yolParca)) };   // kayıtların bağları; arama ilerledikçe iner
 const yolDugme = i => { const y = s.yol, d = (m, f, c = '') => el('button', { type: 'button', className: c, textContent: _(m), onclick: f }); return [y && y.b < 0 && y.a !== i ? d('Buraya yol bul', () => yolAc(y.a, i), 'ana') : null, y?.b >= 0 ? d('Yola dön', () => kapat()) : null, !y || y.b >= 0 ? d('Buradan yol bul', () => yolSec(i)) : null].filter(Boolean); };
 // başlangıç seçilir; bitiş kaydı açılana kadar arama kutusunun altında durur
 function yolSec(i) {
@@ -470,8 +470,7 @@ function yolSec(i) {
 async function yolAc(a, b, tur = new Set(TURLER), no = 0, gitsin = true) {
   modAc('harita'); const bu = { a, b, tur, no, l: null, durum: 'Yol aranıyor' }, once = s.yol; s.yol = bu; s.sec = s.ust = s.yazar = donus = -1; $('#yolbar').hidden = true; if (s.gor !== 'ag') $('[data-gor=ag]').click(); if (mobil()) panelAc(false); yolKart(); boya(); listeIsaret();
   try {
-    const G = await yolAg(); await new Promise(r => setTimeout(r, 30)); if (s.yol !== bu) return;
-    const gor = new Set(), kacin = new Set(); let l; for (let q = 0; q <= no; q++) { l = yolBul(G, a, b, tur, kacin); const k = l?.map(x => x.i).join(); if (!l || gor.has(k)) { if (q) { bildir(_('Başka yol bulunamadı.')); s.yol = once?.l ? once : null; if (s.yol) { yolKart(); boya(); adresYaz(); } else yolAc(a, b, tur); return; } break; } gor.add(k); l.slice(1, -1).forEach(x => kacin.add(x.i)); }
+    const gor = new Set(), kacin = new Set(); let l; for (let q = 0; q <= no; q++) { l = await yolBul(YOLV, a, b, tur, kacin, () => s.yol !== bu); if (s.yol !== bu) return; const k = l?.map(x => x.i).join(); if (!l || gor.has(k)) { if (q) { bildir(_('Başka yol bulunamadı.')); s.yol = once?.l ? once : null; if (s.yol) { yolKart(); boya(); adresYaz(); } else yolAc(a, b, tur); return; } break; } gor.add(k); l.slice(1, -1).forEach(x => kacin.add(x.i)); }
     await getir(l ? l.map(x => x.i) : [a, b]); if (l) await Promise.all(l.slice(1).map(async (x, q) => { x.yad = x.yazar != null ? (await yazarAl(x.yazar)).ad : ''; if (x.tur === 'benzer') x.soz = await ortakSoz(l[q].i, x.i).catch(() => []); })); if (s.yol !== bu) return;
     bu.l = l; bu.durum = l ? '' : 'Seçilen bağ türleriyle bu iki çalışma arasında yol yok.';
   } catch (h) { console.error(h); if (s.yol !== bu) return; bu.durum = 'Yol verisi yüklenemedi. Yeniden deneyin.'; }
@@ -479,6 +478,7 @@ async function yolAc(a, b, tur = new Set(TURLER), no = 0, gitsin = true) {
 }
 // iki kaydın başlık, anahtar sözcük ve özet parçasında ortak olan en seyrek sözcükler
 async function ortakSoz(i, j) {
+  await hazirla();
   const [a, b] = await Promise.all([i, j].map(async k => { const v = await ayrintiAl(k), m = new Map(); for (const w of [adi(k), ...v.a, v.o || ''].join(' ').match(/\p{L}{4,}/gu) || []) { const x = katla(w).slice(0, 6); if (!DUR.has(katla(w)) && !m.has(x)) m.set(x, w); } return m; }));
   const X = ARAMA.dizin, say = w => X.sik[X.no.get(kokle(w))] ?? N;   // kaç kaydın dizininde geçtiği
   return [...a.keys()].filter(w => b.has(w)).map(w => [w, say(w)]).filter(x => x[1] < N * .08).sort((x, y) => x[1] - y[1]).slice(0, 3).map(x => a.get(x[0]));

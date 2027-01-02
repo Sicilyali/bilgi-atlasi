@@ -13,7 +13,7 @@ Açılışta yalnızca ozet.json ve dugum.bin (kayıt başına 17 bayt) iner. Ö
   ayrinti/  özet parçası, DOI, dergi     ileri/  kaydın dizindeki kökleri     yazar/  yazar, çalışmaları, ortakları
   dizin/    arama dizini, köklere göre   adlar/  yazar adları dizini          kimlik/ OpenAlex numarası → kayıt
   bag.bin   yakından görünen benzerlik çizgileri      kurum.bin  kurum süzgeci ve sayılar      atif.bin  atıf görünümü
-  komsu.bin, anlam.bin, yazarlik.bin    bağlantı yolu
+  yol/      kaydın bütün bağları: atıf, ortak yazar, benzerlik (bağlantı yolu)
 """
 import array, collections, json, math, pathlib, re, runpy, shutil, time, zlib
 import numpy as np
@@ -57,6 +57,31 @@ def parcala(yer, ad, veri, boy, sik, ek):
     (yer / f"{ad}.json").write_text(json.dumps(ek, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+YAZAR_SINIR = 150   # bu kadar çok kaydı olan "yazar" büyük olasılıkla karışmış birkaç kişidir, yolda kullanılmaz
+def yol_yaz(yer, N, boy, kom, atb, eser, anlam):
+    """Kaydın bütün bağları, iki yönde: [fark << 2 | tür] [yakınlık] ve ortak yazarda [yazar] [çalışma sayısı]. Çözen: web/yol.js baglar()"""
+    def cift(a, b): k = np.unique(np.concatenate([a * N + b, b * N + a])); return k[k // N != k % N]
+    i = np.repeat(np.arange(N, dtype=np.int64), kom.shape[1]); k0, k2 = cift(atb[:, 0], atb[:, 1]), cift(i, kom.ravel().astype(np.int64)); del i
+    ya, yq, ys = array.array("q"), array.array("q"), array.array("q")
+    for q, l in enumerate(eser):
+        if 1 < len(l) <= YAZAR_SINIR:
+            for a in l:
+                for b in l:
+                    if a != b: ya.append(a * N + b); yq.append(q); ys.append(len(l))
+    ya, yq, ys = (np.array(x, np.int64) for x in (ya, yq, ys)); s = np.lexsort((yq, ys, ya)); ya, yq, ys = ya[s], yq[s], ys[s]; s = np.diff(ya, prepend=-1) > 0; k1, yq, ys = ya[s], yq[s], ys[s]   # birkaç ortak yazar varsa en az yayınlısı
+    k = np.concatenate([k0, k1, k2]); tur = np.repeat([0, 1, 2], [len(k0), len(k1), len(k2)]); Q, S = (np.concatenate([np.zeros(len(k0), np.int64), x, np.zeros(len(k2), np.int64)]) for x in (yq, ys))
+    s = np.lexsort((tur, k)); k, tur, Q, S = k[s], tur[s], Q[s], S[s]; a, b = k // N, k % N; del k, k0, k1, k2, s
+    uz = np.sqrt((anlam.astype(np.int32) ** 2).sum(1).clip(1)); c = np.empty(len(a), np.float32)
+    for m in range(0, len(a), 500_000): x, z = a[m:m+500_000], b[m:m+500_000]; c[m:m+500_000] = np.einsum("ij,ij->i", anlam[x].astype(np.int32), anlam[z].astype(np.int32)) / uz[x] / uz[z]
+    c = np.where(c < 0, np.round(50 + 50 * c), np.round(50 + 200 * c)).clip(0, 250).astype(np.uint8)   # 0–50: eksi, 50–250: 0–1
+    ilk = np.diff(a, prepend=-1) > 0; d = np.diff(b, prepend=0); f = b - a; d = np.where(ilk, np.where(f < 0, -2 * f - 1, 2 * f), d)   # ilk bağ kaydın kendisine göre, ötekiler öncekine göre
+    vb, vu = varintler(d << 2 | tur); qb, qu = varintler(Q); w = tur == 1; boyu = vu + 1 + np.where(w, qu + 1, 0); bas = basla(boyu); veri = np.empty(int(bas[-1]), np.uint8)
+    yaz = lambda nere, n, ne: veri.__setitem__(np.repeat(nere - basla(n)[:-1], n) + np.arange(int(n.sum())), ne)
+    yaz(bas[:-1], vu, vb); veri[bas[:-1] + vu] = c; yaz((bas[:-1] + vu + 1)[w], qu[w], qb[np.repeat(w, qu)]); veri[bas[1:][w] - 1] = S[w]
+    kb = bas[np.searchsorted(a, np.arange(N + 1))]; yer.mkdir()
+    for m in range(0, N, boy): e = min(N, m + boy); (yer / f"{m // boy}.bin").write_bytes((kb[m:e + 1] - kb[m]).astype("<u4").tobytes() + veri[kb[m]:kb[e]].tobytes())
+
+
 def sirala(P, KONU, ATIF, N, K):
     """yeni sıra → eski sıra. Konular haritada birbirine en yakın olandan ilerleyerek dizilir; konunun içinde en çok atıf alan başta"""
     m = P[N:N + K].astype(np.float64); kalan = np.ones(K, bool); h = int(np.argmin(m.sum(1))); yer = np.zeros(K, np.int64)
@@ -83,8 +108,7 @@ def uret(tam, web, yaz=print):
 
     # açılış: konum, konu, yıl, atıf, alan, bayrak; sonda veri kümesi içinden kaç çalışmanın atıf yaptığı
     (yer / "dugum.bin").write_bytes(b"".join(x.tobytes() for x in (P[sira], P[N:], KONU[sira], YIL[sira], ATIF[sira], GRUP[sira], BAYRAK[sira], np.minimum(np.diff(ab), 255).astype(np.uint8))))
-    (yer / "bag.bin").write_bytes(kom[:, :2].tobytes()); (yer / "komsu.bin").write_bytes(kom.tobytes()); (yer / "atif.bin").write_bytes(atb.astype("<u4").tobytes()); (yer / "sira.bin").write_bytes(yeni.astype("<u4").tobytes())
-    ham2 = (tam / "anlam.bin").read_bytes(); V = (4 + O["boyut"]) * len(O["terim"]); (yer / "anlam.bin").write_bytes(ham2[:V] + np.frombuffer(ham2, np.int8, N * O["boyut"], V).reshape(N, -1)[sira].tobytes())
+    (yer / "bag.bin").write_bytes(kom[:, :2].tobytes()); (yer / "atif.bin").write_bytes(atb.astype("<u4").tobytes()); (yer / "sira.bin").write_bytes(yeni.astype("<u4").tobytes())
     for ad, tur in (("doi.bin", "<u4"), ("eklendi.bin", "<u2")): (yer / ad).write_bytes(np.frombuffer((tam / ad).read_bytes(), tur)[sira].tobytes())
     (yer / "kurum.bin").write_bytes(np.array([len(k) for k in B["k"]], np.uint8).tobytes() + b"\0" * (-N % 4) + np.array([x for k in B["k"] for x in k], "<u4").tobytes())
     s = np.argsort(wn); (yer / "kimlik").mkdir(); O["kimlik"] = [int(wn[s[a]]) for a in range(0, N, KIMLIK)]
@@ -109,8 +133,9 @@ def uret(tam, web, yaz=print):
         c = collections.Counter(o for i in eser[q] for o in tek[i] if o != q); l = sorted(c.items(), key=lambda x: -x[1]); u = [o for o, _ in l[:14]]
         return [*Z["yazar"][q], eser[q], [[o, n, Z["yazar"][o][0], eser[o][0]] for o, n in l[:25]], len(l), [[a, b] for a in range(len(u)) for b in range(a + 1, len(u)) if not kume[u[a]].isdisjoint(kume[u[b]])]]
     for a in range(0, len(eser), dy): Y(f"yazar/{a // dy}.json", [ortak(q) for q in range(a, min(len(eser), a + dy))])
-    (yer / "yazarlik.bin").write_bytes(np.cumsum([0] + [len(l) for l in tek]).astype("<u4").tobytes() + np.array([q for l in tek for q in l], "<u4").tobytes())
     yaz("yazar parçaları yazıldı")
+    O["dilimYol"] = max(400, dl); anlam = np.frombuffer((tam / "anlam.bin").read_bytes(), np.int8, N * O["boyut"], (4 + O["boyut"]) * len(O["terim"])).reshape(N, -1)[sira]
+    yol_yaz(yer / "yol", N, O["dilimYol"], kom, atb, eser, anlam); del anlam; yaz("yol parçaları yazıldı")
 
     # arama dizini: kök başına [boşluk << 1 | başlıkta mı] …, düzeyler (yarım bayt), başlıktaki sıraları (son baytta 128 yok)
     n, bas, kay, duz = dizin_coz((tam / "dizin.bin").read_bytes()); sz = J("dizin.json"); kokler = sz["kok"].split(" "); no = {k: j for j, k in enumerate(kokler)}; assert n == N

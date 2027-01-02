@@ -30,7 +30,7 @@ Order: correctness first, then scale, then reach. The project is in beta.
 - Compare a multilingual embedding model with the current method on the query set; adopt it only if it is better.
 
 ## 3. Larger data
-- Page: ready for about a million records ([test](docs/ARCHITECTURE.md)). Computation: runs with 1.1 million synthetic records in about an hour. Next: a connection path that does not need every vector in the browser.
+- Page: ready for about a million records ([test](docs/ARCHITECTURE.md)). Computation: runs with 1.1 million synthetic records in about an hour. The connection path loads only the links it needs. Next: more records from OpenAlex.
 - PostgreSQL + pgvector + FastAPI, in Docker; same page, same data format.
 
 ## 4. Geographic view

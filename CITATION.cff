@@ -8,8 +8,8 @@ authors:
     given-names: "Yunus"
     email: "yunus@yunusyildirim.net"
     website: "https://yunusyildirim.net"
-version: "0.10.1"
-date-released: "2026-12-28"
+version: "0.10.2"
+date-released: "2027-01-02"
 license: AGPL-3.0-only
 url: "https://yunusyildirim.net"
 repository-code: "https://github.com/Sicilyali/bilgi-atlasi"

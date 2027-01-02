@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.2 beta (2027-01-02)
+- **Lighter connection path:** the first path loads about 2.5 MB of links instead of 20 MB. Paths are as good as before: still the cheapest one, and the same chain in 243 of 250 test pairs. The page files take 15 MB less disk space. [Measurements](docs/ARCHITECTURE.md).
+- Run `parca.py` once (the map is not computed again), then replace all page files together.
+
 ## 0.10.1 beta (2026-12-28)
 Prepares the computation for much larger data. The page, the data and the current map do not change; nothing has to be replaced or recomputed.
 - **Approximate neighbours above 200,000 records:** the time no longer grows with the square of the count. 1.1 million synthetic records took 63 minutes on the author's laptop. On the real data the approximate search finds 98.5 % of the exact neighbours: [details](docs/ARCHITECTURE.md).

@@ -22,12 +22,12 @@ OpenAlex ──1-cek.py──> veri/*.json.gz ──2-hesapla.py──> veri/tam
 | `yazar/*.json` | author: works, co-authors, ORCID | when an author opens |
 | `kimlik/*` | OpenAlex ID → record | for saved works and links |
 | `bag.bin` | two nearest neighbours, for similarity lines | when zoomed in, or with results on the map |
-| `atif.bin` | pairs of citing and cited records | citation view, connection path |
+| `atif.bin` | pairs of citing and cited records | citation view |
 | `kurum.bin` | institutions per record | institution filter, numbers |
-| `komsu.bin`, `anlam.bin`, `yazarlik.bin` | neighbours, vectors, authorship | connection path |
+| `yol/*` | 400 records each: all links of a record, with closeness and author | connection path, only the pieces the search reaches |
 | `doi.bin`, `eklendi.bin`, `sira.bin` | DOI hashes; day of entry; old record order (links from 0.4.0) | when needed |
 
-File addresses carry a data stamp, so a browser never mixes a cached file with newer data. The number of files stays bounded: 2,514 now, 13,531 in the test with 1.16 million records.
+File addresses carry a data stamp, so a browser never mixes a cached file with newer data. The number of files stays bounded: about 2,800 now; 13,531 in the page test with 1.16 million records, before `yol/` added up to 2,500.
 
 The page has no dependencies and calls no third-party service. Text is inserted as text, never as HTML, and a content security policy allows only its own files.
 
@@ -42,7 +42,7 @@ Clean install check: an empty folder, a new virtual environment and the same raw
 |---|---|
 | Computation | 10 min 34 s to 17 min 18 s in five runs; texts only, 2 min |
 | Peak memory of the computation | 4.4 to 5.1 GB; 3.5 GB since 0.10.1 |
-| Disk | page files 168 MB, public build without abstracts 133 MB (more than in 0.9.0: neighbours and references are stored with the titles) |
+| Disk | page files 153 MB, public build without abstracts 118 MB (168 and 133 MB in 0.10; more than in 0.9.0: neighbours and references are stored with the titles) |
 
 
 Frame time at 1440×900 on the integrated Intel UHD GPU, including a forced GPU wait:
@@ -69,7 +69,7 @@ To see whether the page itself would hold, every record was copied ten times (1,
 | First search in the map, results visible | – | 0.5 s | 0.4 s |
 | Script memory after five searches | – | – | about 200 MB |
 | Frame while moving | – | – | mostly under 30 ms, up to about 100 ms when many lines are in view |
-| Files for the first connection path | 15 MB | 20 MB | **167 MB** |
+| Files for the first connection path (0.10; since reduced, see below) | 15 MB | 20 MB | 167 MB |
 
 Start-up still grows with the record count, by 17 bytes per record. Loading over a real, slow connection was not measured.
 
@@ -106,8 +106,22 @@ So the map is about as good, but it is **not the same map**: only 64 % of the ei
 
 Memory stayed below 9 GB except in the accuracy check, which briefly asked for 23 GB. That check was then rewritten to work in slices and measured alone at the same size (1.4 GB); the whole run was not repeated. Comparing all pairs at this size would take about ninety times as long as at 115,583 records.
 
+## Connection path in pieces: test of 2 January 2027
+The path used to need every neighbour, vector and author in the browser. Now `parca.py` stores all links of each record with their closeness, and the search starts from both ends at once (bidirectional Dijkstra), loading only the pieces it reaches. It still finds the cheapest path: `test/yol.mjs` compares every result with a plain search over the whole network.
+
+| | before | now, 115,583 records | now, tenfold network |
+|---|---|---|---|
+| Link data for the first path, median | 20 MB | 2.5 MB | 14 MB (before: 167 MB) |
+| One path in ten needs more than | 20 MB | 4 MB | 26 MB |
+| Pieces, median | 4 files | about 140 | 487 |
+| Rounds of requests, median | 1 | 16 to 24 | 91 |
+
+The next path reuses the pieces already loaded. In the tenfold network every record was copied ten times and the links were spread at random over the copies, so it tests size, not quality. Against the 0.10 code, 250 random pairs gave the same chain in 243 cases; in the others the cost was at most 0.1 % higher, from rounding, or lower, because the old search looked at each author only once. Files were served from the same computer; the delay of the extra rounds over a real connection was not measured.
+
+Tried and dropped: landmark distances (only about 30 % fewer records to read), steering by a table of topic distances (fewer pieces, but paths typically 10 to 25 % more expensive), and stopping early (other, more expensive chains in some cases).
+
 ## Where this design stops
-- **Connection path.** It needs all neighbours and vectors in the browser. At a million records that is 167 MB, too much for visitors, and `anlam.bin` (115 MB) exceeds the 25 MB file limit of some hosts. The path must then be split up or moved to a server.
+- **Connection path.** At a million records one path loads about 14 MB, one in ten more than 26 MB, in some ninety rounds of requests (see above). Usable, but slow on a mobile connection.
 - **Computation.** Runs with 1.1 million synthetic records (see below), but needs about 9 GB of memory there. Real data of that size may contain far more different words than the synthetic set.
 - **Topics.** There are always 800. At a million records a topic holds about 1,150 works instead of 116; whether the map needs more topics or a second level is undecided.
 - Beyond roughly two million records the start-up file itself needs zoom tiles.
@@ -127,7 +141,7 @@ Memory stayed below 9 GB except in the accuracy check, which briefly asked for 2
 WebGL stays: a million points work.
 
 ## Server option (postponed: not built, not purchased)
-The public build is static (133 MB, 2,527 files, largest about 15 MB) and can be hosted as plain files. A server is needed only for millions of records.
+The public build is static (118 MB, 2,813 files, largest 2 MB) and can be hosted as plain files. A server is needed only for millions of records.
 
 Docker Compose on one VDS: `web` (static files and TLS), `api` (FastAPI, read-only database user), `db` (PostgreSQL + pgvector, not reachable from outside). Heavy computation stays on the home computer; only results are uploaded.
 

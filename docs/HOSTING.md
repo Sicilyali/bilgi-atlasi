@@ -23,7 +23,7 @@ The script searches the output for text from the removed abstracts and deletes t
 3. Sıkıştırma açık olmalı (gzip veya Brotli). `.json` ve `.bin` dosyaları da sıkıştırılırsa ilk yükleme yaklaşık yarıya iner.
 4. `iframe` yerine ayrı sayfa olarak bağlantı verin; harita ekranın tamamını kullanır.
 5. `veri/` güncellenince klasörü bütünüyle değiştirin; eski ve yeni parçalar karışmasın. `index.html` ve `veri/ozet.json` için uzun önbellek süresi vermeyin, öteki veri dosyalarının adresi veriyle birlikte değişir.
-   Klasörde yaklaşık 2.500 dosya vardır; barındırma hizmetinin dosya sayısı sınırına bakın.
+   Klasörde yaklaşık 2.800 dosya vardır; barındırma hizmetinin dosya sayısı sınırına bakın.
 6. Klasör `web/` değil, `yayin/` olmalı. `web/` özet parçaları içerir.
 
 Third-party rights and removal requests: yunus@yunusyildirim.net

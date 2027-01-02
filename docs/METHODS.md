@@ -45,7 +45,7 @@ Between two chosen works, the page looks for the cheapest chain (Dijkstra) over 
 | Shared author | same OpenAlex author ID | 1.2 or more; grows with the number of the author's works, and when the two texts are far apart |
 | Similarity | the eight nearest neighbours of each work | 1.4 + 3.5 × (1 − LSA cosine) |
 
-Works with many citation links cost more to pass through; otherwise most paths would run through a few methods papers. Author IDs with more than 150 works are skipped, because they are probably several people. A similarity or author link with cosine under 0.5 is marked in the card. "Another path" makes the works already used expensive and searches again. The costs were set by hand while looking at examples. The code is in `web/yol.js`.
+Works with many citation links cost more to pass through; otherwise most paths would run through a few methods papers. Author IDs with more than 150 works are skipped, because they are probably several people. A similarity or author link with cosine under 0.5 is marked in the card. "Another path" makes the works already used expensive and searches again. The costs were set by hand while looking at examples. The code is in `web/yol.js`; `test/yol.mjs` checks that no cheaper path exists.
 
 `node test/yol.mjs 70 <seed>` with seeds 11, 12 and 13, 210 random pairs:
 
