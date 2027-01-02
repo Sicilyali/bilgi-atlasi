@@ -27,7 +27,7 @@ OpenAlex ──1-cek.py──> veri/*.json.gz ──2-hesapla.py──> veri/tam
 | `yol/*` | 400 records each: all links of a record, with closeness and author | connection path, only the pieces the search reaches |
 | `doi.bin`, `eklendi.bin`, `sira.bin` | DOI hashes; day of entry; old record order (links from 0.4.0) | when needed |
 
-File addresses carry a data stamp, so a browser never mixes a cached file with newer data. The number of files stays bounded: about 2,800 now; 13,531 in the page test with 1.16 million records, before `yol/` added up to 2,500.
+File addresses carry a data stamp, so a browser never mixes a cached file with newer data. The number of files stays bounded: about 3,400 now; 13,531 in the page test with 1.16 million records, before `yol/` added up to 2,500.
 
 The page has no dependencies and calls no third-party service. Text is inserted as text, never as HTML, and a content security policy allows only its own files.
 
@@ -128,6 +128,13 @@ The next path reuses the pieces already loaded. In the tenfold network every rec
 
 **Smaller start file.** Most of it was point coordinates, stored far more precisely than a screen can show. Each point is now stored in 14 bits per axis relative to the centre of its topic; the largest shift is 0.000004 on a map two units wide. Topic numbers follow from the record order, so only the order and size of the topics are stored. `ozet.json` no longer carries the term list, which only the computation needs. Start-up data: 1.2 MB instead of 2.4 MB, compressed 0.6 MB instead of 1.2 MB. One after the other on the same simulated connection, the published 0.10.3 was ready in 4.2 s and this version in 2.6 s (one run each; the two files alone, twice each: 3.2 s and 1.7 s).
 
+**Smaller word-list files.** Over 45 test queries a search needs 40 KB of word lists (median), but the files around them added up to 1,280 KB. With 16 KB files instead of 128 KB it is about 175 KB in the same number of requests; the limit of about 600 files per index still holds for larger data. All scores of 69 queries are identical. The four example topics of the page, one after the other on the same simulated connection, one run each:
+
+| | 0.10.4 | 0.10.5 |
+|---|---:|---:|
+| First search | 4.9 s, 1.9 MB | 2.4 s, 0.5 MB |
+| Next three searches | 3.0 to 3.4 s, 1.0 to 1.2 MB | 1.7 to 2.0 s, 0.4 to 0.5 MB |
+
 Tried and dropped: landmark distances (only about 30 % fewer records to read), steering by a table of topic distances (fewer pieces, but paths typically 10 to 25 % more expensive), and stopping early (other, more expensive chains in some cases).
 
 ## Where this design stops
@@ -151,7 +158,7 @@ Tried and dropped: landmark distances (only about 30 % fewer records to read), s
 WebGL stays: a million points work.
 
 ## Server option (postponed: not built, not purchased)
-The public build is static (118 MB, 2,813 files, largest 2 MB) and can be hosted as plain files. A server is needed only for millions of records.
+The public build is static (117 MB, about 3,400 files, largest 1.1 MB) and can be hosted as plain files. A server is needed only for millions of records.
 
 Docker Compose on one VDS: `web` (static files and TLS), `api` (FastAPI, read-only database user), `db` (PostgreSQL + pgvector, not reachable from outside). Heavy computation stays on the home computer; only results are uploaded.
 

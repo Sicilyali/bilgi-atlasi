@@ -19,7 +19,7 @@ import array, collections, json, math, pathlib, re, runpy, shutil, time, zlib
 import numpy as np
 
 KOK = pathlib.Path(__file__).resolve().parent
-BICIM, BASLIK, KIMLIK, AYIR = 3, 200, 4096, re.compile(r"[^a-z0-9]+")
+BICIM, LISTE, BASLIK, KIMLIK, AYIR = 3, 16384, 200, 4096, re.compile(r"[^a-z0-9]+")
 
 
 def dilimle(n, dosya=2500): return max(200, math.ceil(n / dosya / 100) * 100)   # büyük veride dosya sayısı sınırlı kalsın
@@ -49,7 +49,8 @@ def dizin_coz(ham):
 
 def parcala(yer, ad, veri, boy, sik, ek):
     """Köklerin bloklarını sırayla dosyalara böler: ad/0.bin … ; ad.bin: [kök, dosya sayısı], sıklık, blok boyu, dosyanın ilk kökü"""
-    (yer / ad).mkdir(); b = basla(boy); hedef, ilk = max(131072, int(b[-1]) // 600), [0]
+    # bir arama on kadar kök ister; dosya küçük olursa yanında gereksiz kök az iner
+    (yer / ad).mkdir(); b = basla(boy); hedef, ilk = max(LISTE, int(b[-1]) // 600), [0]
     for j in range(1, len(boy)):
         if b[j + 1] - b[ilk[-1]] > hedef: ilk.append(j)
     for q, j in enumerate(ilk): (yer / ad / f"{q}.bin").write_bytes(veri[b[j]:b[ilk[q + 1] if q + 1 < len(ilk) else len(boy)]].tobytes())
@@ -181,7 +182,7 @@ def uret(tam, web, yaz=print):
     say = np.bincount(a // N, minlength=len(ad)); ab_ = basla(say); f, uz = varintler(bosluk(a % N, ab_) << 3 | m)
     parcala(yer, "adlar", f, topla(uz, ab_), say, {"kok": " ".join(sira_)}); yaz("yazar adları dizini", len(sira_), "ad parçası")
 
-    damga = zlib.crc32(bytes([BICIM]) + b"".join((tam / a).read_bytes() for a in ("dugum.bin", "dizin.bin", "baslik.json", "yazar.json", "eklendi.bin")))   # veri ya da biçim değişince parçaların adresi de değişir
+    damga = zlib.crc32(bytes([BICIM, LISTE >> 10]) + b"".join((tam / a).read_bytes() for a in ("dugum.bin", "dizin.bin", "baslik.json", "yazar.json", "eklendi.bin")))   # veri, biçim ya da bölme değişince parçaların adresi de değişir
     O.update(dilim=dl, dilimY=dy, dilimB=BASLIK, dilimK=KIMLIK, bicim=BICIM, surum=f"{damga:08x}"); O.pop("terim")   # terimler yalnızca hesapta gerekir
     Y("ozet.json", O)
     eski = web.with_name(web.name + ".eski")

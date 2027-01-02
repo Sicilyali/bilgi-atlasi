@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.5 beta (2027-01-02)
+- **Faster searches on a slow connection:** a search downloads a third or less of what it did, because the word lists now come in 16 KB files instead of 128 KB files. On a simulated slow connection the first search took 2.4 s instead of 4.9 s. Results and scores are identical. [Details](docs/ARCHITECTURE.md).
+- The page has about 600 more small files (3,400 in all). Run `parca.py` once (the map is not computed again), then replace all page files together.
+
 ## 0.10.4 beta (2027-01-02)
 - **Smaller start:** 1.2 MB instead of 2.4 MB (0.6 MB instead of 1.2 MB compressed). Over a simulated slow connection the page was ready in 2.6 s instead of 4.2 s. The map, years, topics and citations are the same; points move by less than half a pixel at the deepest zoom. [Details](docs/ARCHITECTURE.md).
 - Run `parca.py` once (the map is not computed again), then replace all page files together.
