@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.4 beta (2027-01-02)
+- **Smaller start:** 1.2 MB instead of 2.4 MB (0.6 MB instead of 1.2 MB compressed). Over a simulated slow connection the page was ready in 2.6 s instead of 4.2 s. The map, years, topics and citations are the same; points move by less than half a pixel at the deepest zoom. [Details](docs/ARCHITECTURE.md).
+- Run `parca.py` once (the map is not computed again), then replace all page files together.
+- New test: `node test/dugum.mjs` compares what the page reads with the computed data.
+
 ## 0.10.3 beta (2027-01-02)
 Shorter waits on a slow connection. No new features and no new data files: coming from 0.10.2, replace all page files together and run nothing. [Measurements](docs/ARCHITECTURE.md).
 - **Connection path:** the search asks for more useful pieces at once: 6 rounds of requests instead of 23 (median), with the same paths and the same amount of data. The path appears first; its shared words follow.

@@ -1,12 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Yunus Yıldırım <https://yunusyildirim.net>
 // SPDX-License-Identifier: AGPL-3.0-only
 // Araştırma haritası: bağımlılıksız WebGL2 zihin haritası
-import { EN } from './dil.js?v=44';
-import { DUR, katla, duzle, ara as puanAra, sirala, enIyi, neden, sozlukAc, ileriCoz, kokle, kimlikAra, doiOzet } from './arama.js?v=44';
-import { listeOku, listeYaz, dosyaYap, dosyaEkle, klasorleri, klasorAdi, cikar, notYaz, adDegis, kaydetL, tabloyaEkle, hucreYaz, konuAdi, DURUMLAR, SUTUNLAR, NOT_UZUN, AD_UZUN, HUCRE_UZUN } from './liste.js?v=44';
-import { grupla, yazarSay, yeniler, YAKIN } from './arastir.js?v=44';
-import { csvYap, xlsxYap } from './tablo.js?v=44';
-import { yolBul, TURLER, ZAYIF } from './yol.js?v=44';
+import { EN } from './dil.js?v=45';
+import { DUR, katla, duzle, ara as puanAra, sirala, enIyi, neden, sozlukAc, ileriCoz, kokle, kimlikAra, doiOzet } from './arama.js?v=45';
+import { listeOku, listeYaz, dosyaYap, dosyaEkle, klasorleri, klasorAdi, cikar, notYaz, adDegis, kaydetL, tabloyaEkle, hucreYaz, konuAdi, DURUMLAR, SUTUNLAR, NOT_UZUN, AD_UZUN, HUCRE_UZUN } from './liste.js?v=45';
+import { grupla, yazarSay, yeniler, YAKIN } from './arastir.js?v=45';
+import { VERI_BICIMI, dugumBoy, dugumOku } from './dugum.js?v=45';
+import { csvYap, xlsxYap } from './tablo.js?v=45';
+import { yolBul, TURLER, ZAYIF } from './yol.js?v=45';
 const $ = s => document.querySelector(s), kok = document.documentElement;
 const KOYU = ['#4de0f5', '#f7cf74', '#58e294', '#ee79c4', '#9d7dfa', '#f68c85', '#b4ea66', '#6b9ff6'];
 const ACIK = ['#0a7f95', '#946200', '#11804a', '#b02a80', '#6b45d0', '#bd3f35', '#4f7d0a', '#2b61c4'];
@@ -33,13 +34,12 @@ const akis = async (r, izle) => { const o = r.body.getReader(), l = []; let n = 
 let erken = null; const erkenAl = e => { if (e.type === 'keydown' && (e.target.id !== 'konu' || e.key !== 'Enter' || e.shiftKey || e.isComposing)) return; e.preventDefault(); erken = e.target.form || e.target; $(erken.id === 'ara' ? '#durum' : '#ardurum').textContent = _('Veri iniyor; aramanız birazdan başlayacak.'); };
 for (const t of ['submit', 'keydown']) document.addEventListener(t, erkenAl);
 let O, bin;
-try { O = await al('ozet.json', 'json'); const boy = (O.n + O.konu.length + O.ana.length) * 8 + O.n * 9; let son = 0;
+try { O = await al('ozet.json', 'json'); let son = 0; const boy = dugumBoy(O);
   bin = await al('dugum.bin', 'arrayBuffer', 1, n => { const y = Math.min(80, Math.floor(5 * n / boy) * 20); if (y > son && !erken) $('#durum').textContent = _('Harita yükleniyor, %{n}', { n: son = y }); }); }
 catch (h) { $('#durum').textContent = _('Harita verisi yüklenemedi. Bağlantınızı denetleyip sayfayı yenileyin.'); throw h; }
 const N = O.n, K = O.konu.length, A = O.ana.length, T = N + K + A;
-if (O.bicim !== 2 || bin.byteLength !== T * 8 + N * 9) { $('#durum').textContent = _('Harita dosyaları birbirini tutmuyor. Sayfayı yenileyin; düzelmezse klasörün tamamı yeniden kopyalanmalı.'); throw Error('veri uyuşmuyor'); }
-let kay = 0; const oku = (D, n) => { const d = new D(bin, kay, n); kay += d.byteLength; return d; };
-const P = oku(Float32Array, T * 2), KONU = oku(Uint16Array, N), YIL = oku(Uint16Array, N), ATIF = oku(Uint16Array, N), GRUP = oku(Uint8Array, N), BAYRAK = oku(Uint8Array, N), IC = oku(Uint8Array, N);   // IC: veri kümesi içinden kaç çalışma atıf yapıyor (en çok 255)
+if (O.bicim !== VERI_BICIMI || bin.byteLength !== dugumBoy(O)) { $('#durum').textContent = _('Harita dosyaları birbirini tutmuyor. Sayfayı yenileyin; düzelmezse klasörün tamamı yeniden kopyalanmalı.'); throw Error('veri uyuşmuyor'); }
+const { P, KONU, YIL, ATIF, GRUP, BAYRAK, IC } = dugumOku(bin, O);   // IC: veri kümesi içinden kaç çalışma atıf yapıyor (en çok 255)
 const tez = i => BAYRAK[i] & 1, grupOf = i => i < N ? GRUP[i] : i < N + K ? O.konu[i - N].g : O.ana[i - N - K].g;
 const YOG = Math.sqrt(N / 19300);   // yoğunluk: kayıt arttıkça daha derine inilir, noktalar küçülür
 // dik ekranda harita yan yatırılır ki adalar ekrana sığsın

@@ -8,7 +8,7 @@
 Kayıtlar konuya, konunun içinde atıfa göre yeniden sıralanır ve yakın konular art arda gelir: bir aramanın sonuçları,
 haritada görünen yazılar ve benzer çalışmalar az sayıda parçada toplanır. Eski sıra sira.bin içindedir (0.4.0 bağlantıları).
 
-Açılışta yalnızca ozet.json ve dugum.bin (kayıt başına 17 bayt) iner. Ötekiler gerektikçe gelir:
+Açılışta yalnızca ozet.json ve dugum.bin (kayıt başına 9 bayt) iner. Ötekiler gerektikçe gelir:
   baslik/   200 kayıt: başlık, yazarlar, kurumlar, OpenAlex numarası, yazar sıraları, komşular, kaynakçası, atıf yapanlar
   ayrinti/  özet parçası, DOI, dergi     ileri/  kaydın dizindeki kökleri     yazar/  yazar, çalışmaları, ortakları
   dizin/    arama dizini, köklere göre   adlar/  yazar adları dizini          kimlik/ OpenAlex numarası → kayıt
@@ -19,7 +19,7 @@ import array, collections, json, math, pathlib, re, runpy, shutil, time, zlib
 import numpy as np
 
 KOK = pathlib.Path(__file__).resolve().parent
-BASLIK, KIMLIK, AYIR = 200, 4096, re.compile(r"[^a-z0-9]+")
+BICIM, BASLIK, KIMLIK, AYIR = 3, 200, 4096, re.compile(r"[^a-z0-9]+")
 
 
 def dilimle(n, dosya=2500): return max(200, math.ceil(n / dosya / 100) * 100)   # büyük veride dosya sayısı sınırlı kalsın
@@ -91,6 +91,19 @@ def sirala(P, KONU, ATIF, N, K):
     i = np.arange(N); return np.lexsort((i * 7919 % 1009, -ATIF.astype(np.int64), yer[KONU]))   # eşit atıfta sıra rastgeleye yakın
 
 
+INCE = 8191   # konum, konunun merkezine göre 14 bittir: en derin yakınlaşmada bile yarım pikselden az kayar
+def dugum_yaz(P, KONU, YIL, ATIF, GRUP, BAYRAK, IC, sira, N, K):
+    """Açılış dosyası. Kayıtlar konuya göre dizili olduğundan konu numarası yerine konuların sırası ve boyu yazılır. Okuyan: web/harita.js
+    konu ve ana konu yerleri f4, konunun yayılımı f4, konu boyları u4, konu sırası u2, atıf u2; sonra birer bayt:
+    x ve y'nin alt baytları, üst baytları, yıl (ilk yıldan), alan | bayrak << 3, veri kümesi içinden atıf"""
+    M = P[N:].astype(np.float64); d = P[sira].astype(np.float64) - M[KONU]; bas = np.flatnonzero(np.diff(KONU.astype(np.int64), prepend=-1)); dizi = KONU[bas]
+    assert len(np.unique(dizi)) == len(dizi) == K, "kayıtlar konuya göre dizili değil"
+    yay = np.zeros(K); np.maximum.at(yay, KONU, np.abs(d).max(1)); yay = np.maximum(yay, 1e-9).astype("<f4"); q = np.round(d / yay[KONU, None].astype(np.float64) * INCE).clip(-INCE, INCE).astype(np.int64) + INCE
+    ilk = int(YIL.min()); assert YIL.max() - ilk < 256 and GRUP.max() < 8 and BAYRAK.max() < 32
+    return b"".join(x.tobytes() for x in (P[N:].astype("<f4"), yay, np.diff(np.append(bas, N)).astype("<u4"), np.append(dizi, ilk).astype("<u2"), ATIF.astype("<u2"),
+        *((x).astype(np.uint8) for x in (q[:, 0] & 255, q[:, 1] & 255, q[:, 0] >> 8, q[:, 1] >> 8, YIL.astype(np.int64) - ilk, GRUP | BAYRAK << 3, IC))))
+
+
 def uret(tam, web, yaz=print):
     D = runpy.run_path(str(KOK / "dizin.py")); katla = D["katla"]; duzle, kokle = D["duzle"], D["kokle"]
     J = lambda y: json.loads((tam / y).read_text(encoding="utf-8")); yer = web.with_name(web.name + ".yeni")
@@ -106,8 +119,7 @@ def uret(tam, web, yaz=print):
     kom, atb, wn = yeni[kom[sira]].astype("<u4"), yeni[atb].reshape(-1, 2), wn[sira]; B = {k: [B[k][i] for i in sl] for k in ("b", "y", "k")}; kayit = [Z["kayit"][i] for i in sl]
     kb, kl = grupla(atb[:, 0], atb[:, 1], N); ab, al = grupla(atb[:, 1], atb[:, 0], N)   # kaynakçası, atıf yapanlar
 
-    # açılış: konum, konu, yıl, atıf, alan, bayrak; sonda veri kümesi içinden kaç çalışmanın atıf yaptığı
-    (yer / "dugum.bin").write_bytes(b"".join(x.tobytes() for x in (P[sira], P[N:], KONU[sira], YIL[sira], ATIF[sira], GRUP[sira], BAYRAK[sira], np.minimum(np.diff(ab), 255).astype(np.uint8))))
+    (yer / "dugum.bin").write_bytes(dugum_yaz(P, KONU[sira], YIL[sira], ATIF[sira], GRUP[sira], BAYRAK[sira], np.minimum(np.diff(ab), 255), sira, N, len(O["konu"])))
     (yer / "bag.bin").write_bytes(kom[:, :2].tobytes()); (yer / "atif.bin").write_bytes(atb.astype("<u4").tobytes()); (yer / "sira.bin").write_bytes(yeni.astype("<u4").tobytes())
     for ad, tur in (("doi.bin", "<u4"), ("eklendi.bin", "<u2")): (yer / ad).write_bytes(np.frombuffer((tam / ad).read_bytes(), tur)[sira].tobytes())
     (yer / "kurum.bin").write_bytes(np.array([len(k) for k in B["k"]], np.uint8).tobytes() + b"\0" * (-N % 4) + np.array([x for k in B["k"] for x in k], "<u4").tobytes())
@@ -169,8 +181,9 @@ def uret(tam, web, yaz=print):
     say = np.bincount(a // N, minlength=len(ad)); ab_ = basla(say); f, uz = varintler(bosluk(a % N, ab_) << 3 | m)
     parcala(yer, "adlar", f, topla(uz, ab_), say, {"kok": " ".join(sira_)}); yaz("yazar adları dizini", len(sira_), "ad parçası")
 
-    damga = zlib.crc32(b"".join((tam / a).read_bytes() for a in ("dugum.bin", "dizin.bin", "baslik.json", "yazar.json", "eklendi.bin")))   # veri değişince parçaların adresi de değişir
-    O.update(dilim=dl, dilimY=dy, dilimB=BASLIK, dilimK=KIMLIK, bicim=2, surum=f"{damga:08x}"); Y("ozet.json", O)
+    damga = zlib.crc32(bytes([BICIM]) + b"".join((tam / a).read_bytes() for a in ("dugum.bin", "dizin.bin", "baslik.json", "yazar.json", "eklendi.bin")))   # veri ya da biçim değişince parçaların adresi de değişir
+    O.update(dilim=dl, dilimY=dy, dilimB=BASLIK, dilimK=KIMLIK, bicim=BICIM, surum=f"{damga:08x}"); O.pop("terim")   # terimler yalnızca hesapta gerekir
+    Y("ozet.json", O)
     eski = web.with_name(web.name + ".eski")
     if eski.exists(): shutil.rmtree(eski)
     if web.exists(): web.rename(eski)

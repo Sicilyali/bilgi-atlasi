@@ -13,7 +13,7 @@ OpenAlex ──1-cek.py──> veri/*.json.gz ──2-hesapla.py──> veri/tam
 | File in `web/veri/` | Content | Loaded |
 |---|---|---|
 | `ozet.json` | topics, regions, institution names, file sizes | at start |
-| `dugum.bin` | 17 bytes per record: coordinates, topic, year, citations, field, flags, citations inside the dataset | at start |
+| `dugum.bin` | 9 bytes per record (17 before), read by `web/dugum.js`: coordinates, topic, year, citations, field, flags, citations inside the dataset | at start |
 | `baslik/*.json` | 200 records each: title, authors, institutions, OpenAlex ID, similar works, references, citing works | when a title is shown |
 | `ayrinti/*.json` | excerpt, DOI, journal, volume, keywords | when a record opens or is exported |
 | `dizin.*`, `adlar.*` | word and author-name dictionaries | at the first search |
@@ -64,14 +64,14 @@ To see whether the page itself would hold, every record was copied ten times (1,
 
 | | 0.9.0 | now, 115,583 records | now, 1,155,830 copies |
 |---|---|---|---|
-| Loaded at start | 22 MB | 2.4 MB (1.2 MB compressed) | 20.1 MB (8.6 MB compressed) |
+| Loaded at start (0.10; since halved, see the end) | 22 MB | 2.4 MB (1.2 MB compressed) | 20.1 MB (8.6 MB compressed) |
 | Page ready | – | 0.5–0.8 s | 0.7 s |
 | First search in the map, results visible | – | 0.5 s | 0.4 s |
 | Script memory after five searches | – | – | about 200 MB |
 | Frame while moving | – | – | mostly under 30 ms, up to about 100 ms when many lines are in view |
 | Files for the first connection path (0.10; since reduced, see below) | 15 MB | 20 MB | 167 MB |
 
-Start-up still grows with the record count, by 17 bytes per record. For a slow connection, see the last test below.
+Start-up still grows with the record count, by 9 bytes per record (17 when this was measured). For a slow connection, see the last test below.
 
 ## Computing a larger map: test of 28 December 2026
 Up to 200,000 records every record is compared with every other. Above that, `2-hesapla.py` switches to three approximations; the words `yaklasik` and `kesin` on the command line force one or the other.
@@ -125,6 +125,8 @@ The next path reuses the pieces already loaded. In the tenfold network every rec
 | Page ready | 3.5 s | 3.4 s |
 | First search, a few seconds after the page is ready | 6.2 s | 4.8 s |
 | Opening a link to one long path, until the path shows | over 20 s | 12.4 s |
+
+**Smaller start file.** Most of it was point coordinates, stored far more precisely than a screen can show. Each point is now stored in 14 bits per axis relative to the centre of its topic; the largest shift is 0.000004 on a map two units wide. Topic numbers follow from the record order, so only the order and size of the topics are stored. `ozet.json` no longer carries the term list, which only the computation needs. Start-up data: 1.2 MB instead of 2.4 MB, compressed 0.6 MB instead of 1.2 MB. One after the other on the same simulated connection, the published 0.10.3 was ready in 4.2 s and this version in 2.6 s (one run each; the two files alone, twice each: 3.2 s and 1.7 s).
 
 Tried and dropped: landmark distances (only about 30 % fewer records to read), steering by a table of topic distances (fewer pieces, but paths typically 10 to 25 % more expensive), and stopping early (other, more expensive chains in some cases).
 
